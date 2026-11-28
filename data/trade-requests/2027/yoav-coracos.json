@@ -1279,6 +1279,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-11-28T22-50-30-091Z-af4d5d",
+      "kind": "sell",
+      "playerId": 1966,
+      "playerName": "LeBron James",
+      "playerOwner": "Yoav Coracos",
+      "note": "",
+      "createdAt": "2026-11-28T22:50:30.091Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

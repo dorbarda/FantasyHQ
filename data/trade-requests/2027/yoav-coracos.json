@@ -1289,7 +1289,201 @@
       "note": "",
       "createdAt": "2026-11-28T22:50:30.091Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-11-29T07:49:08.261Z",
+        "inputGeneratedAt": "2026-11-29T07:48:36.436Z",
+        "summary": "LeBron is a fair market sell: he is averaging 52.5 over the last 7 days vs a 42.5 projection, but he is day-to-day and ranks 33 projected. Teams with injured stars or thin depth will pay with two solid players. My favorite is Halevy's Daniels + Okongwu: it adds a center and covers your Banchero, Boozer and Barrett injuries.",
+        "trades": [
+          {
+            "partnerOwner": "Yuval Halevy",
+            "partnerTeamName": "League's American Problem",
+            "give": [
+              {
+                "playerId": 1966,
+                "name": "LeBron James",
+                "proTeam": "PHI",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 40.4,
+                "avgLast15": 48.3,
+                "avgProjected": 42.5,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4869342,
+                "name": "Dyson Daniels",
+                "proTeam": "ATL",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 38.6,
+                "avgLast15": 39,
+                "avgProjected": 35.7,
+                "gamesRestOfRegularSeason": 42,
+                "gamesPlayoffs": 14
+              },
+              {
+                "playerId": 4431680,
+                "name": "Onyeka Okongwu",
+                "proTeam": "ATL",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 31.2,
+                "avgLast15": 28.2,
+                "avgProjected": 34.8,
+                "gamesRestOfRegularSeason": 42,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "sell-high",
+              "depth",
+              "injury-cover"
+            ],
+            "whyForYou": "Sell high: LeBron is at 52.5 over the last 7 days against a 42.5 projection and is day-to-day. Dyson Daniels (38.6 avg) and Onyeka Okongwu (C, 34.8 projected) give you two healthy starters while Banchero, Boozer and Barrett are out.",
+            "whyTheyAccept": "Edwards and Duren are on IR, so Yuval needs a healthy star. LeBron has 15 games in the playoff weeks vs 14 for each of Daniels and Okongwu, and he is a proven scorer.",
+            "dropsNeeded": {
+              "you": 1,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Yotam Goldin",
+            "partnerTeamName": "PlottKe",
+            "give": [
+              {
+                "playerId": 1966,
+                "name": "LeBron James",
+                "proTeam": "PHI",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 40.4,
+                "avgLast15": 48.3,
+                "avgProjected": 42.5,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 5105565,
+                "name": "Donovan Clingan",
+                "proTeam": "POR",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 35.2,
+                "avgLast15": 38.8,
+                "avgProjected": 33.9,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 14
+              },
+              {
+                "playerId": 4395651,
+                "name": "Coby White",
+                "proTeam": "CHA",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 24.1,
+                "avgLast15": 35.7,
+                "avgProjected": 32.9,
+                "gamesRestOfRegularSeason": 44,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "sell-high",
+              "depth",
+              "positional-need"
+            ],
+            "whyForYou": "Selling high on LeBron (52.5 L7 vs 42.5 projected). Donovan Clingan (C, 35.2 avg) and Coby White (L7 43.3) add a center and a guard to your lineup.",
+            "whyTheyAccept": "Cunningham, Haliburton and Kawhi are all out, so Yotam gets a star who plays now for two role players, and LeBron adds 15 playoff-week games vs 14 for Clingan.",
+            "dropsNeeded": {
+              "you": 1,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Gelless",
+            "partnerTeamName": "Flint Tropics 70's Show",
+            "give": [
+              {
+                "playerId": 1966,
+                "name": "LeBron James",
+                "proTeam": "PHI",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 40.4,
+                "avgLast15": 48.3,
+                "avgProjected": 42.5,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4017837,
+                "name": "Ivica Zubac",
+                "proTeam": "IND",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 23.9,
+                "avgLast15": 25.5,
+                "avgProjected": 35.5,
+                "gamesRestOfRegularSeason": 42,
+                "gamesPlayoffs": 13
+              },
+              {
+                "playerId": 3134908,
+                "name": "Jakob Poeltl",
+                "proTeam": "TOR",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 25.7,
+                "avgLast15": 30.5,
+                "avgProjected": 31.7,
+                "gamesRestOfRegularSeason": 43,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "consolidation",
+              "positional-need"
+            ],
+            "whyForYou": "Two centers, Ivica Zubac (35.5 projected) and Jakob Poeltl (38.5 L7), give you size and healthy bodies while your forwards are hurt.",
+            "whyTheyAccept": "Dor is 0-5 and needs a star push. LeBron has 15 playoff-week games vs 13 for Zubac and 14 for Poeltl, and he scores far more than either.",
+            "dropsNeeded": {
+              "you": 1,
+              "partner": 0
+            }
+          }
+        ]
+      }
     }
   ]
 }

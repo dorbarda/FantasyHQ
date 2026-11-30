@@ -1043,6 +1043,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-11-30T10-01-09-762Z-903cc0",
+      "kind": "sell",
+      "playerId": 4065648,
+      "playerName": "Jayson Tatum",
+      "playerOwner": "Omer Rosenberg",
+      "note": "אני רוצה סנטר אימתני",
+      "createdAt": "2026-11-30T10:01:09.762Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

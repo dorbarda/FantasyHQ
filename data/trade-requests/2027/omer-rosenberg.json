@@ -1053,7 +1053,167 @@
       "note": "אני רוצה סנטר אימתני",
       "createdAt": "2026-11-30T10:01:09.762Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-11-30T19:49:37.649Z",
+        "inputGeneratedAt": "2026-11-30T19:49:17.948Z",
+        "summary": "Tatum is a top-20 asset (rank 17 season, 10 projected, 44.9 avg) and 14 playoff games, so he can fetch a real center. Best fit for your note: Sengun (C, 48.4 avg, rank 8) from Yoav Coracos. Embiid is the high-ceiling buy-low option, and Kessler plus Allen is the depth route.",
+        "trades": [
+          {
+            "partnerOwner": "Yoav Coracos",
+            "partnerTeamName": "Team Mamba Forever",
+            "give": [
+              {
+                "playerId": 4065648,
+                "name": "Jayson Tatum",
+                "proTeam": "BOS",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 44.9,
+                "avgLast15": 44.4,
+                "avgProjected": 48.1,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4871144,
+                "name": "Alperen Sengun",
+                "proTeam": "HOU",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 48.4,
+                "avgLast15": 42.3,
+                "avgProjected": 43,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Sengun is a true center averaging 48.4 (rank 8) with 14 playoff games, same as Tatum's 14. You get the big man you asked for and lose almost no scoring.",
+            "whyTheyAccept": "Tatum projects at 48.1 (rank 10) versus Sengun's 43 projection (rank 30), and Yoav's roster has no SF/PF starter beyond a day-to-day LeBron.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 4065648,
+                "name": "Jayson Tatum",
+                "proTeam": "BOS",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 44.9,
+                "avgLast15": 44.4,
+                "avgProjected": 48.1,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3059318,
+                "name": "Joel Embiid",
+                "proTeam": "PHI",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 35.8,
+                "avgLast15": 51,
+                "avgProjected": 45.4,
+                "gamesRestOfRegularSeason": 39,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "angles": [
+              "buy-low"
+            ],
+            "whyForYou": "Embiid averages only 35.8 this season but projects at 45.4 (rank 17), so this is a chance to buy low on a dominant center. He is day-to-day, so it carries risk.",
+            "whyTheyAccept": "Barak gets a healthier star: Tatum has played 18 games at 44.9 and projects at 48.1, while Embiid has missed time and has played just 15 games.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Barda",
+            "partnerTeamName": "Nordau Peaky Blinder🚬",
+            "give": [
+              {
+                "playerId": 4065648,
+                "name": "Jayson Tatum",
+                "proTeam": "BOS",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 44.9,
+                "avgLast15": 44.4,
+                "avgProjected": 48.1,
+                "gamesRestOfRegularSeason": 40,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4433136,
+                "name": "Walker Kessler",
+                "proTeam": "LAL",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 38.6,
+                "avgLast15": 33,
+                "avgProjected": 38.6,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 14
+              },
+              {
+                "playerId": 4066328,
+                "name": "Jarrett Allen",
+                "proTeam": "CLE",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 31.6,
+                "avgLast15": 32.3,
+                "avgProjected": 36.9,
+                "gamesRestOfRegularSeason": 42,
+                "gamesPlayoffs": 12
+              }
+            ],
+            "angles": [
+              "depth",
+              "positional-need"
+            ],
+            "whyForYou": "Kessler (38.6 avg) and Jarrett Allen (31.6 avg) are two centers for one forward, filling the center spot and a second big. Both have 3 games this week.",
+            "whyTheyAccept": "Dor is 2-4 and has no one near Tatum's rank 10 projection; consolidating two centers into one star gives him the top-end scorer he lacks.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          }
+        ]
+      }
     }
   ]
 }

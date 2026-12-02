@@ -8,6 +8,7 @@ import AnalysisTable, { type TeamAnalytics } from '@/components/AnalysisTable';
 import WeeklyHighlights, { type WeeklyScoreEntry } from '@/components/WeeklyHighlights';
 import EfficiencyScatterChart, { type ScatterPoint } from '@/components/EfficiencyScatterChart';
 import LuckDeltaChart, { type LuckDeltaEntry } from '@/components/LuckDeltaChart';
+import PfPaTable, { type PfPaEntry } from '@/components/PfPaTable';
 import CategoryProfileRadar from '@/components/CategoryProfileRadar';
 import { computeCategoryProfile } from '@/lib/category-profile';
 import PowerRankingsTable from '@/components/PowerRankingsTable';
@@ -39,6 +40,7 @@ function computeAnalytics(rows: MatchupDepthRow[]): {
   powerRankings: PowerRankings;
   scatterPoints: ScatterPoint[];
   luckEntries: LuckDeltaEntry[];
+  pfPaEntries: PfPaEntry[];
 } | null {
   const completedRows = rows.filter(r => r.won !== null);
   // Week 1 still in progress — nothing to analyze yet.
@@ -165,7 +167,14 @@ function computeAnalytics(rows: MatchupDepthRow[]): {
     };
   });
 
+  const pfPaEntries: PfPaEntry[] = teams.map(t => ({
+    ownerName: t.ownerName,
+    pointsFor: byTeam[t.teamId].reduce((s, r) => s + r.teamScore, 0),
+    pointsAgainst: byTeam[t.teamId].reduce((s, r) => s + r.opponentScore, 0),
+  }));
+
   return {
+    pfPaEntries,
     teams,
     topScores,
     bottomScores,
@@ -258,7 +267,7 @@ export default async function AnalysisPage() {
     );
   }
 
-  const { teams, topScores, bottomScores, biggestBlowouts, leagueSummary, powerRankings, scatterPoints, luckEntries } = result;
+  const { teams, topScores, bottomScores, biggestBlowouts, leagueSummary, powerRankings, scatterPoints, luckEntries, pfPaEntries } = result;
 
   // Insight cards
   const mostPlayers = [...teams].sort((a, b) => b.avgPlayers - a.avgPlayers)[0];
@@ -316,6 +325,7 @@ export default async function AnalysisPage() {
             Actual wins minus expected wins — positive means you&apos;ve been lucky · ▲▼ = change from last week
           </p>
           <LuckDeltaChart entries={luckEntries} />
+          <PfPaTable entries={pfPaEntries} />
         </section>
       </div>
 

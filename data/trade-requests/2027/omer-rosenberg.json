@@ -1214,6 +1214,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-12-02T10-01-23-671Z-7d7b69",
+      "kind": "buy",
+      "playerId": 4871145,
+      "playerName": "Josh Giddey",
+      "playerOwner": "Ilay Mendel",
+      "note": "",
+      "createdAt": "2026-12-02T10:01:23.671Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

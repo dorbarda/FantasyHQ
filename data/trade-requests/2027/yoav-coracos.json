@@ -1494,7 +1494,169 @@
       "note": "",
       "createdAt": "2026-12-02T05:11:55.483Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-12-02T07:50:32.958Z",
+        "inputGeneratedAt": "2026-12-02T07:50:11.714Z",
+        "summary": "Booker is a top-30 projected player (rank 29) with 15 playoff games, so the market is real, and he is worth a solid starter back, not a pile of depth. Your PF slots are thin with Banchero and Boozer on IR, so I like the Siakam idea most: a straight swap that fills PF and keeps you competitive. Gelless and Halevy are fallback options if you want a center.",
+        "trades": [
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 37.8,
+                "avgLast15": 34.8,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3149673,
+                "name": "Pascal Siakam",
+                "proTeam": "IND",
+                "positions": [
+                  "PF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 36.3,
+                "avgLast15": 34.9,
+                "avgProjected": 41.1,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Pascal Siakam is a PF averaging 36.3 (rank 36 projected), and with Banchero and Boozer on IR you have no healthy PF. You keep a solid starter without a big drop.",
+            "whyTheyAccept": "Barak has Curry on IR and Lillard OUT, so he needs a guard. Booker projects at 43.2 (rank 29), above Siakam's 41.1 (rank 36), and has 15 playoff games.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Gelless",
+            "partnerTeamName": "Flint Tropics 70's Show",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 37.8,
+                "avgLast15": 34.8,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4066261,
+                "name": "Bam Adebayo",
+                "proTeam": "MIA",
+                "positions": [
+                  "PF",
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 41,
+                "avgLast15": 37.6,
+                "avgProjected": 39.6,
+                "gamesRestOfRegularSeason": 42,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Bam Adebayo is a PF/C averaging 41 this season (rank 23), higher than Booker's 37.8. He gives you a second big next to Sengun for the stretch run.",
+            "whyTheyAccept": "Gelless is 1-5 with Harden OUT and needs scoring at guard. Booker projects at 43.2 against Adebayo's 39.6, and has 3 games this week.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Yuval Halevy",
+            "partnerTeamName": "League's American Problem",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 37.8,
+                "avgLast15": 34.8,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4869342,
+                "name": "Dyson Daniels",
+                "proTeam": "ATL",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 38.8,
+                "avgLast15": 42.3,
+                "avgProjected": 35.7,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 14
+              },
+              {
+                "playerId": 4431680,
+                "name": "Onyeka Okongwu",
+                "proTeam": "ATL",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 32,
+                "avgLast15": 28.5,
+                "avgProjected": 34.8,
+                "gamesRestOfRegularSeason": 41,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "depth",
+              "positional-need"
+            ],
+            "whyForYou": "You get Dyson Daniels (38.8 average, rank 29 this season) and Onyeka Okongwu, a real C averaging 32. Two starters for one, and it fixes your center spot.",
+            "whyTheyAccept": "Halevy has Edwards on IR, Brown and Duren OUT, so he needs a star-level player to consolidate. Booker projects at 43.2, well above Daniels at 35.7.",
+            "dropsNeeded": {
+              "you": 1,
+              "partner": 0
+            }
+          }
+        ]
+      }
     }
   ]
 }

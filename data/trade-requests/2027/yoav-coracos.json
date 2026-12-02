@@ -1484,6 +1484,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-12-02T05-11-55-483Z-58085b",
+      "kind": "sell",
+      "playerId": 3136193,
+      "playerName": "Devin Booker",
+      "playerOwner": "Yoav Coracos",
+      "note": "",
+      "createdAt": "2026-12-02T05:11:55.483Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

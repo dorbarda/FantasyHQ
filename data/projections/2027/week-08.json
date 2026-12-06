@@ -1,0 +1,2237 @@
+{
+  "season": 2027,
+  "week": 8,
+  "frozenAt": "2026-12-06T23:05:23.870Z",
+  "days": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "averageSource": "Average over the last 15 days (ESPN projection if no games in that window)",
+  "matchups": [
+    {
+      "home": {
+        "teamId": 9,
+        "teamName": "Inglourious Basterds",
+        "games": 24,
+        "gamesLostToLineupLimit": 1,
+        "projectedPoints": 865.4,
+        "keyPlayers": [
+          {
+            "id": 5041939,
+            "name": "Cooper Flagg",
+            "pos": "SF",
+            "nba": "DAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 55.4,
+            "games": 1,
+            "projected": 55.4
+          },
+          {
+            "id": 3936299,
+            "name": "Jamal Murray",
+            "pos": "PG",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 53,
+            "games": 2,
+            "projected": 106
+          },
+          {
+            "id": 4845367,
+            "name": "Stephon Castle",
+            "pos": "PG",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 46,
+            "games": 2,
+            "projected": 92
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Evan Mobley",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "CJ McCollum",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 4065648,
+            "name": "Jayson Tatum",
+            "pos": "SF",
+            "nba": "BOS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 45.6,
+            "games": 2,
+            "projected": 91.2
+          },
+          {
+            "id": 5041939,
+            "name": "Cooper Flagg",
+            "pos": "SF",
+            "nba": "DAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 55.4,
+            "games": 1,
+            "projected": 55.4
+          },
+          {
+            "id": 3936299,
+            "name": "Jamal Murray",
+            "pos": "PG",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 53,
+            "games": 2,
+            "projected": 106
+          },
+          {
+            "id": 4432158,
+            "name": "Evan Mobley",
+            "pos": "PF",
+            "nba": "CLE",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 43.3,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4845367,
+            "name": "Stephon Castle",
+            "pos": "PG",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 46,
+            "games": 2,
+            "projected": 92
+          },
+          {
+            "id": 4566434,
+            "name": "Franz Wagner",
+            "pos": "SF",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.4,
+            "games": 2,
+            "projected": 80.8
+          },
+          {
+            "id": 5142718,
+            "name": "AJ Dybantsa",
+            "pos": "SF",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 33.8,
+            "games": 2,
+            "projected": 67.6
+          },
+          {
+            "id": 4432165,
+            "name": "Jalen Suggs",
+            "pos": "PG",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 20.8,
+            "games": 1,
+            "projected": 20.8
+          },
+          {
+            "id": 3147657,
+            "name": "Mikal Bridges",
+            "pos": "SG",
+            "nba": "NY",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 28.7,
+            "games": 2,
+            "projected": 57.4
+          },
+          {
+            "id": 6442,
+            "name": "Kyrie Irving",
+            "pos": "PG",
+            "nba": "DAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30.8,
+            "games": 1,
+            "projected": 30.8
+          },
+          {
+            "id": 3202,
+            "name": "Kevin Durant",
+            "pos": "SF",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 34.5,
+            "games": 2,
+            "projected": 69
+          },
+          {
+            "id": 3102530,
+            "name": "Jusuf Nurkic",
+            "pos": "C",
+            "nba": "UTAH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.2,
+            "games": 2,
+            "projected": 52.4
+          },
+          {
+            "id": 2490149,
+            "name": "CJ McCollum",
+            "pos": "PG",
+            "nba": "ATL",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 32.4,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4431736,
+            "name": "Toumani Camara",
+            "pos": "SF",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 23.3,
+            "games": 2,
+            "projected": 46.6
+          },
+          {
+            "id": 4066436,
+            "name": "De'Anthony Melton",
+            "pos": "PG",
+            "nba": "GS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.8,
+            "games": 3,
+            "projected": 95.4
+          }
+        ]
+      },
+      "away": {
+        "teamId": 4,
+        "teamName": "Nordau Peaky Blinder🚬",
+        "games": 21,
+        "gamesLostToLineupLimit": 3,
+        "projectedPoints": 777.6,
+        "keyPlayers": [
+          {
+            "id": 4278073,
+            "name": "Shai Gilgeous-Alexander",
+            "pos": "PG",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51.4,
+            "games": 2,
+            "projected": 102.8
+          },
+          {
+            "id": 4684742,
+            "name": "Ausar Thompson",
+            "pos": "SF",
+            "nba": "DET",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 42.7,
+            "games": 2,
+            "projected": 85.4
+          },
+          {
+            "id": 4277905,
+            "name": "Trae Young",
+            "pos": "PG",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 41.2,
+            "games": 2,
+            "projected": 82.4
+          }
+        ],
+        "injuries": [
+          {
+            "name": "LaMelo Ball",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Jimmy Butler III",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Jaren Jackson Jr.",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 4278073,
+            "name": "Shai Gilgeous-Alexander",
+            "pos": "PG",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51.4,
+            "games": 2,
+            "projected": 102.8
+          },
+          {
+            "id": 4432816,
+            "name": "LaMelo Ball",
+            "pos": "PG",
+            "nba": "MIN",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 34.3,
+            "games": 2,
+            "projected": 68.6
+          },
+          {
+            "id": 4066457,
+            "name": "Austin Reaves",
+            "pos": "PG",
+            "nba": "LAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27.8,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4066328,
+            "name": "Jarrett Allen",
+            "pos": "C",
+            "nba": "CLE",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 34.8,
+            "games": 2,
+            "projected": 69.6
+          },
+          {
+            "id": 4433136,
+            "name": "Walker Kessler",
+            "pos": "C",
+            "nba": "LAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 33,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4066383,
+            "name": "Miles Bridges",
+            "pos": "SF",
+            "nba": "PHX",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.6,
+            "games": 2,
+            "projected": 53.2
+          },
+          {
+            "id": 6430,
+            "name": "Jimmy Butler III",
+            "pos": "SG",
+            "nba": "GS",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 38.8,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 5105623,
+            "name": "Kel'el Ware",
+            "pos": "C",
+            "nba": "MIL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 38.1,
+            "games": 2,
+            "projected": 76.2
+          },
+          {
+            "id": 4277905,
+            "name": "Trae Young",
+            "pos": "PG",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 41.2,
+            "games": 2,
+            "projected": 82.4
+          },
+          {
+            "id": 4277961,
+            "name": "Jaren Jackson Jr.",
+            "pos": "PF",
+            "nba": "UTAH",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 38.1,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 5124612,
+            "name": "VJ Edgecombe",
+            "pos": "SG",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 37.5,
+            "games": 2,
+            "projected": 75
+          },
+          {
+            "id": 4684742,
+            "name": "Ausar Thompson",
+            "pos": "SF",
+            "nba": "DET",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 42.7,
+            "games": 2,
+            "projected": 85.4
+          },
+          {
+            "id": 4395702,
+            "name": "Isaiah Joe",
+            "pos": "SG",
+            "nba": "DET",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.4,
+            "games": 2,
+            "projected": 80.8
+          },
+          {
+            "id": 3138196,
+            "name": "Cameron Johnson",
+            "pos": "SF",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.8,
+            "games": 2,
+            "projected": 53.6
+          },
+          {
+            "id": 5174983,
+            "name": "Aday Mara",
+            "pos": "C",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30,
+            "games": 1,
+            "projected": 30
+          }
+        ]
+      },
+      "actual": null
+    },
+    {
+      "home": {
+        "teamId": 11,
+        "teamName": "League's American Problem",
+        "games": 29,
+        "gamesLostToLineupLimit": 1,
+        "projectedPoints": 928.1,
+        "keyPlayers": [
+          {
+            "id": 4433621,
+            "name": "Jalen Duren",
+            "pos": "C",
+            "nba": "DET",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 42.2,
+            "games": 2,
+            "projected": 84.4
+          },
+          {
+            "id": 4869342,
+            "name": "Dyson Daniels",
+            "pos": "PG",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.7,
+            "games": 2,
+            "projected": 81.4
+          },
+          {
+            "id": 4397002,
+            "name": "Ayo Dosunmu",
+            "pos": "PG",
+            "nba": "MIN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 36,
+            "games": 2,
+            "projected": 72
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Anthony Edwards",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Jalen Duren",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Jaylen Brown",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Caleb Wilson",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 4594268,
+            "name": "Anthony Edwards",
+            "pos": "SG",
+            "nba": "MIN",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 47.2,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4431678,
+            "name": "Tyrese Maxey",
+            "pos": "PG",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 34.4,
+            "games": 2,
+            "projected": 68.8
+          },
+          {
+            "id": 4433621,
+            "name": "Jalen Duren",
+            "pos": "C",
+            "nba": "DET",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 42.2,
+            "games": 2,
+            "projected": 84.4
+          },
+          {
+            "id": 3917376,
+            "name": "Jaylen Brown",
+            "pos": "SG",
+            "nba": "PHI",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 22.5,
+            "games": 2,
+            "projected": 45
+          },
+          {
+            "id": 4869342,
+            "name": "Dyson Daniels",
+            "pos": "PG",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.7,
+            "games": 2,
+            "projected": 81.4
+          },
+          {
+            "id": 5095151,
+            "name": "Caleb Wilson",
+            "pos": "SF",
+            "nba": "CHI",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 34.9,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4431680,
+            "name": "Onyeka Okongwu",
+            "pos": "C",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 24.7,
+            "games": 2,
+            "projected": 49.4
+          },
+          {
+            "id": 5160992,
+            "name": "Alex Sarr",
+            "pos": "PF",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 20.2,
+            "games": 1,
+            "projected": 20.2
+          },
+          {
+            "id": 4709138,
+            "name": "Brandin Podziemski",
+            "pos": "PG",
+            "nba": "GS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.6,
+            "games": 3,
+            "projected": 94.8
+          },
+          {
+            "id": 4397002,
+            "name": "Ayo Dosunmu",
+            "pos": "PG",
+            "nba": "MIN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 36,
+            "games": 2,
+            "projected": 72
+          },
+          {
+            "id": 4395712,
+            "name": "Andrew Nembhard",
+            "pos": "PG",
+            "nba": "IND",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 25,
+            "games": 3,
+            "projected": 75
+          },
+          {
+            "id": 5144091,
+            "name": "Jeremiah Fears",
+            "pos": "PG",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 33.7,
+            "games": 3,
+            "projected": 101.1
+          },
+          {
+            "id": 4397189,
+            "name": "Jalen Smith",
+            "pos": "PF",
+            "nba": "CHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.8,
+            "games": 3,
+            "projected": 107.4
+          },
+          {
+            "id": 4431767,
+            "name": "Christian Braun",
+            "pos": "SG",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.2,
+            "games": 2,
+            "projected": 64.4
+          },
+          {
+            "id": 4873138,
+            "name": "Ace Bailey",
+            "pos": "SF",
+            "nba": "UTAH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.1,
+            "games": 2,
+            "projected": 64.2
+          }
+        ]
+      },
+      "away": {
+        "teamId": 10,
+        "teamName": "Slotzki",
+        "games": 27,
+        "gamesLostToLineupLimit": 1,
+        "projectedPoints": 989.7,
+        "keyPlayers": [
+          {
+            "id": 3032977,
+            "name": "Giannis Antetokounmpo",
+            "pos": "PF",
+            "nba": "MIA",
+            "status": "DAY_TO_DAY",
+            "onIR": false,
+            "avg": 52.4,
+            "games": 3,
+            "projected": 157.2
+          },
+          {
+            "id": 6583,
+            "name": "Anthony Davis",
+            "pos": "PF",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51.5,
+            "games": 2,
+            "projected": 103
+          },
+          {
+            "id": 3136195,
+            "name": "Karl-Anthony Towns",
+            "pos": "C",
+            "nba": "NY",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51,
+            "games": 2,
+            "projected": 102
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Giannis Antetokounmpo",
+            "status": "DAY_TO_DAY",
+            "onIR": false
+          },
+          {
+            "name": "Chet Holmgren",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 3032977,
+            "name": "Giannis Antetokounmpo",
+            "pos": "PF",
+            "nba": "MIA",
+            "status": "DAY_TO_DAY",
+            "onIR": false,
+            "avg": 52.4,
+            "games": 3,
+            "projected": 157.2
+          },
+          {
+            "id": 3934672,
+            "name": "Jalen Brunson",
+            "pos": "PG",
+            "nba": "NY",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 33.7,
+            "games": 2,
+            "projected": 67.4
+          },
+          {
+            "id": 3136195,
+            "name": "Karl-Anthony Towns",
+            "pos": "C",
+            "nba": "NY",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51,
+            "games": 2,
+            "projected": 102
+          },
+          {
+            "id": 6583,
+            "name": "Anthony Davis",
+            "pos": "PF",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 51.5,
+            "games": 2,
+            "projected": 103
+          },
+          {
+            "id": 4066320,
+            "name": "Desmond Bane",
+            "pos": "SG",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30,
+            "games": 2,
+            "projected": 60
+          },
+          {
+            "id": 4396907,
+            "name": "Darius Garland",
+            "pos": "PG",
+            "nba": "LAC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.1,
+            "games": 2,
+            "projected": 62.2
+          },
+          {
+            "id": 4433255,
+            "name": "Chet Holmgren",
+            "pos": "PF",
+            "nba": "OKC",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 37.9,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4279888,
+            "name": "Ja Morant",
+            "pos": "PG",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27.3,
+            "games": 2,
+            "projected": 54.6
+          },
+          {
+            "id": 4251,
+            "name": "Paul George",
+            "pos": "SF",
+            "nba": "BOS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30.7,
+            "games": 2,
+            "projected": 61.4
+          },
+          {
+            "id": 5142620,
+            "name": "Darius Acuff Jr.",
+            "pos": "PG",
+            "nba": "SAC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.7,
+            "games": 2,
+            "projected": 71.4
+          },
+          {
+            "id": 4278053,
+            "name": "Davion Mitchell",
+            "pos": "PG",
+            "nba": "MIA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 36.5,
+            "games": 3,
+            "projected": 109.5
+          },
+          {
+            "id": 4222252,
+            "name": "Isaiah Hartenstein",
+            "pos": "C",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 25.2,
+            "games": 1,
+            "projected": 25.2
+          },
+          {
+            "id": 4433083,
+            "name": "Cam Spencer",
+            "pos": "PG",
+            "nba": "MEM",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.3,
+            "games": 2,
+            "projected": 64.6
+          },
+          {
+            "id": 4433247,
+            "name": "Jonathan Kuminga",
+            "pos": "SF",
+            "nba": "MIN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 25.6,
+            "games": 2,
+            "projected": 51.2
+          }
+        ]
+      },
+      "actual": null
+    },
+    {
+      "home": {
+        "teamId": 6,
+        "teamName": "Libi’s Legacy",
+        "games": 27,
+        "gamesLostToLineupLimit": 0,
+        "projectedPoints": 998.1,
+        "keyPlayers": [
+          {
+            "id": 5104157,
+            "name": "Victor Wembanyama",
+            "pos": "C",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 79.3,
+            "games": 2,
+            "projected": 158.6
+          },
+          {
+            "id": 3934719,
+            "name": "OG Anunoby",
+            "pos": "SF",
+            "nba": "NY",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 43,
+            "games": 2,
+            "projected": 86
+          },
+          {
+            "id": 3907497,
+            "name": "Dejounte Murray",
+            "pos": "PG",
+            "nba": "PHX",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 39,
+            "games": 2,
+            "projected": 78
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Lauri Markkanen",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Dejounte Murray",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "OG Anunoby",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Zach LaVine",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Jrue Holiday",
+            "status": "DAY_TO_DAY",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 5104157,
+            "name": "Victor Wembanyama",
+            "pos": "C",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 79.3,
+            "games": 2,
+            "projected": 158.6
+          },
+          {
+            "id": 4684740,
+            "name": "Amen Thompson",
+            "pos": "SG",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 34.5,
+            "games": 2,
+            "projected": 69
+          },
+          {
+            "id": 3078576,
+            "name": "Derrick White",
+            "pos": "PG",
+            "nba": "BOS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31,
+            "games": 2,
+            "projected": 62
+          },
+          {
+            "id": 4066336,
+            "name": "Lauri Markkanen",
+            "pos": "SF",
+            "nba": "UTAH",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 38.7,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 3907497,
+            "name": "Dejounte Murray",
+            "pos": "PG",
+            "nba": "PHX",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 39,
+            "games": 2,
+            "projected": 78
+          },
+          {
+            "id": 4396971,
+            "name": "Naz Reid",
+            "pos": "PF",
+            "nba": "CHA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.6,
+            "games": 3,
+            "projected": 79.8
+          },
+          {
+            "id": 5037871,
+            "name": "Dylan Harper",
+            "pos": "PG",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 36.8,
+            "games": 2,
+            "projected": 73.6
+          },
+          {
+            "id": 3934719,
+            "name": "OG Anunoby",
+            "pos": "SF",
+            "nba": "NY",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 43,
+            "games": 2,
+            "projected": 86
+          },
+          {
+            "id": 3064440,
+            "name": "Zach LaVine",
+            "pos": "SG",
+            "nba": "SAC",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 24,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 3995,
+            "name": "Jrue Holiday",
+            "pos": "PG",
+            "nba": "POR",
+            "status": "DAY_TO_DAY",
+            "onIR": true,
+            "avg": 29,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 5175737,
+            "name": "Yaxel Lendeborg",
+            "pos": "SF",
+            "nba": "GS",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32,
+            "games": 3,
+            "projected": 96
+          },
+          {
+            "id": 2991230,
+            "name": "Fred VanVleet",
+            "pos": "PG",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.6,
+            "games": 2,
+            "projected": 63.2
+          },
+          {
+            "id": 2991350,
+            "name": "Alex Caruso",
+            "pos": "PG",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.5,
+            "games": 2,
+            "projected": 71
+          },
+          {
+            "id": 4592479,
+            "name": "Julian Champagnie",
+            "pos": "SF",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27.5,
+            "games": 2,
+            "projected": 55
+          },
+          {
+            "id": 2990984,
+            "name": "Buddy Hield",
+            "pos": "SG",
+            "nba": "CHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.3,
+            "games": 3,
+            "projected": 105.9
+          }
+        ]
+      },
+      "away": {
+        "teamId": 2,
+        "teamName": "PlottKe",
+        "games": 29,
+        "gamesLostToLineupLimit": 2,
+        "projectedPoints": 905.5,
+        "keyPlayers": [
+          {
+            "id": 4395651,
+            "name": "Coby White",
+            "pos": "PG",
+            "nba": "CHA",
+            "status": "DAY_TO_DAY",
+            "onIR": false,
+            "avg": 41.6,
+            "games": 3,
+            "projected": 124.8
+          },
+          {
+            "id": 5105565,
+            "name": "Donovan Clingan",
+            "pos": "C",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.8,
+            "games": 2,
+            "projected": 81.6
+          },
+          {
+            "id": 4397688,
+            "name": "Trey Murphy III",
+            "pos": "SG",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 37.3,
+            "games": 3,
+            "projected": 111.9
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Cade Cunningham",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Kawhi Leonard",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Coby White",
+            "status": "DAY_TO_DAY",
+            "onIR": false
+          },
+          {
+            "name": "Norman Powell",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 4432166,
+            "name": "Cade Cunningham",
+            "pos": "PG",
+            "nba": "DET",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 31,
+            "games": 2,
+            "projected": 62
+          },
+          {
+            "id": 4396993,
+            "name": "Tyrese Haliburton",
+            "pos": "PG",
+            "nba": "IND",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26,
+            "games": 3,
+            "projected": 78
+          },
+          {
+            "id": 6450,
+            "name": "Kawhi Leonard",
+            "pos": "SF",
+            "nba": "TOR",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 45.8,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 3064514,
+            "name": "Julius Randle",
+            "pos": "PF",
+            "nba": "BKN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.7,
+            "games": 3,
+            "projected": 107.1
+          },
+          {
+            "id": 4397688,
+            "name": "Trey Murphy III",
+            "pos": "SG",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 37.3,
+            "games": 3,
+            "projected": 111.9
+          },
+          {
+            "id": 5105565,
+            "name": "Donovan Clingan",
+            "pos": "C",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.8,
+            "games": 2,
+            "projected": 81.6
+          },
+          {
+            "id": 4065733,
+            "name": "Ty Jerome",
+            "pos": "PG",
+            "nba": "MEM",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.8,
+            "games": 2,
+            "projected": 59.6
+          },
+          {
+            "id": 4395651,
+            "name": "Coby White",
+            "pos": "PG",
+            "nba": "CHA",
+            "status": "DAY_TO_DAY",
+            "onIR": false,
+            "avg": 41.6,
+            "games": 3,
+            "projected": 124.8
+          },
+          {
+            "id": 3032976,
+            "name": "Rudy Gobert",
+            "pos": "C",
+            "nba": "MIN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30.7,
+            "games": 2,
+            "projected": 61.4
+          },
+          {
+            "id": 4903027,
+            "name": "Cedric Coward",
+            "pos": "SG",
+            "nba": "MEM",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30.8,
+            "games": 2,
+            "projected": 61.6
+          },
+          {
+            "id": 4712849,
+            "name": "Anthony Black",
+            "pos": "PG",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 16.5,
+            "games": 1,
+            "projected": 16.5
+          },
+          {
+            "id": 2595516,
+            "name": "Norman Powell",
+            "pos": "SG",
+            "nba": "CHI",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 36,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4397140,
+            "name": "Kevin Porter Jr.",
+            "pos": "PG",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 6,
+            "games": 1,
+            "projected": 6
+          },
+          {
+            "id": 4591725,
+            "name": "Ryan Rollins",
+            "pos": "PG",
+            "nba": "MIL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27,
+            "games": 2,
+            "projected": 54
+          },
+          {
+            "id": 4432241,
+            "name": "Jamal Shead",
+            "pos": "PG",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27,
+            "games": 3,
+            "projected": 81
+          }
+        ]
+      },
+      "actual": null
+    },
+    {
+      "home": {
+        "teamId": 1,
+        "teamName": "Team Mamba Forever",
+        "games": 28,
+        "gamesLostToLineupLimit": 2,
+        "projectedPoints": 979.6,
+        "keyPlayers": [
+          {
+            "id": 3945274,
+            "name": "Luka Doncic",
+            "pos": "PG",
+            "nba": "LAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 58,
+            "games": 1,
+            "projected": 58
+          },
+          {
+            "id": 1966,
+            "name": "LeBron James",
+            "pos": "SF",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 50.8,
+            "games": 2,
+            "projected": 101.6
+          },
+          {
+            "id": 4871144,
+            "name": "Alperen Sengun",
+            "pos": "C",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 50.3,
+            "games": 2,
+            "projected": 100.6
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Paolo Banchero",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Cameron Boozer",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "RJ Barrett",
+            "status": "OUT",
+            "onIR": false
+          }
+        ],
+        "roster": [
+          {
+            "id": 3945274,
+            "name": "Luka Doncic",
+            "pos": "PG",
+            "nba": "LAL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 58,
+            "games": 1,
+            "projected": 58
+          },
+          {
+            "id": 4871144,
+            "name": "Alperen Sengun",
+            "pos": "C",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 50.3,
+            "games": 2,
+            "projected": 100.6
+          },
+          {
+            "id": 3136193,
+            "name": "Devin Booker",
+            "pos": "PG",
+            "nba": "PHX",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 36.1,
+            "games": 2,
+            "projected": 72.2
+          },
+          {
+            "id": 1966,
+            "name": "LeBron James",
+            "pos": "SF",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 50.8,
+            "games": 2,
+            "projected": 101.6
+          },
+          {
+            "id": 4432573,
+            "name": "Paolo Banchero",
+            "pos": "SF",
+            "nba": "ORL",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 39,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4395725,
+            "name": "Tyler Herro",
+            "pos": "PG",
+            "nba": "MIL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 44.7,
+            "games": 2,
+            "projected": 89.4
+          },
+          {
+            "id": 4433287,
+            "name": "Brandon Miller",
+            "pos": "SG",
+            "nba": "CHA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 24.8,
+            "games": 2,
+            "projected": 49.6
+          },
+          {
+            "id": 5041935,
+            "name": "Cameron Boozer",
+            "pos": "PF",
+            "nba": "MEM",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 34.3,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4395625,
+            "name": "RJ Barrett",
+            "pos": "SG",
+            "nba": "TOR",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 32.6,
+            "games": 3,
+            "projected": 97.8
+          },
+          {
+            "id": 4397136,
+            "name": "Saddiq Bey",
+            "pos": "SF",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 18.8,
+            "games": 2,
+            "projected": 37.6
+          },
+          {
+            "id": 4395630,
+            "name": "Devin Vassell",
+            "pos": "SG",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.3,
+            "games": 2,
+            "projected": 62.6
+          },
+          {
+            "id": 4433249,
+            "name": "Moussa Diabate",
+            "pos": "PF",
+            "nba": "CHA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35.3,
+            "games": 3,
+            "projected": 105.9
+          },
+          {
+            "id": 4576087,
+            "name": "Peyton Watson",
+            "pos": "SF",
+            "nba": "CLE",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 30.2,
+            "games": 2,
+            "projected": 60.4
+          },
+          {
+            "id": 4683678,
+            "name": "Scoot Henderson",
+            "pos": "PG",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 25,
+            "games": 2,
+            "projected": 50
+          },
+          {
+            "id": 3133603,
+            "name": "Kelly Oubre Jr.",
+            "pos": "SG",
+            "nba": "IND",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.3,
+            "games": 3,
+            "projected": 93.9
+          }
+        ]
+      },
+      "away": {
+        "teamId": 5,
+        "teamName": "King Ozniyon",
+        "games": 28,
+        "gamesLostToLineupLimit": 1,
+        "projectedPoints": 972.6,
+        "keyPlayers": [
+          {
+            "id": 3112335,
+            "name": "Nikola Jokic",
+            "pos": "C",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 57,
+            "games": 2,
+            "projected": 114
+          },
+          {
+            "id": 4395724,
+            "name": "Immanuel Quickley",
+            "pos": "PG",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 43.5,
+            "games": 3,
+            "projected": 130.5
+          },
+          {
+            "id": 4683021,
+            "name": "Deni Avdija",
+            "pos": "SF",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 42.5,
+            "games": 2,
+            "projected": 85
+          }
+        ],
+        "injuries": [],
+        "roster": [
+          {
+            "id": 3112335,
+            "name": "Nikola Jokic",
+            "pos": "C",
+            "nba": "DEN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 57,
+            "games": 2,
+            "projected": 114
+          },
+          {
+            "id": 4871145,
+            "name": "Josh Giddey",
+            "pos": "PG",
+            "nba": "CHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 40.2,
+            "games": 3,
+            "projected": 120.6
+          },
+          {
+            "id": 4683021,
+            "name": "Deni Avdija",
+            "pos": "SF",
+            "nba": "POR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 42.5,
+            "games": 2,
+            "projected": 85
+          },
+          {
+            "id": 4066259,
+            "name": "De'Aaron Fox",
+            "pos": "PG",
+            "nba": "SA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 25.3,
+            "games": 2,
+            "projected": 50.6
+          },
+          {
+            "id": 4278039,
+            "name": "Nickeil Alexander-Walker",
+            "pos": "PG",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.2,
+            "games": 2,
+            "projected": 52.4
+          },
+          {
+            "id": 4433627,
+            "name": "Keyonte George",
+            "pos": "PG",
+            "nba": "UTAH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.3,
+            "games": 2,
+            "projected": 64.6
+          },
+          {
+            "id": 4395724,
+            "name": "Immanuel Quickley",
+            "pos": "PG",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 43.5,
+            "games": 3,
+            "projected": 130.5
+          },
+          {
+            "id": 4432639,
+            "name": "Jabari Smith Jr.",
+            "pos": "PF",
+            "nba": "HOU",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.5,
+            "games": 2,
+            "projected": 59
+          },
+          {
+            "id": 5174563,
+            "name": "Kyshawn George",
+            "pos": "SG",
+            "nba": "WSH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 38.4,
+            "games": 2,
+            "projected": 76.8
+          },
+          {
+            "id": 4900671,
+            "name": "Ajay Mitchell",
+            "pos": "PG",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.5,
+            "games": 2,
+            "projected": 59
+          },
+          {
+            "id": 4066648,
+            "name": "Rui Hachimura",
+            "pos": "SF",
+            "nba": "LAC",
+            "status": "ACTIVE",
+            "onIR": true,
+            "avg": 33.8,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 3908845,
+            "name": "John Collins",
+            "pos": "PF",
+            "nba": "DET",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 24.4,
+            "games": 2,
+            "projected": 48.8
+          },
+          {
+            "id": 4395626,
+            "name": "Tre Jones",
+            "pos": "PG",
+            "nba": "CHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.2,
+            "games": 3,
+            "projected": 87.6
+          },
+          {
+            "id": 5105839,
+            "name": "Brice Sensabaugh",
+            "pos": "SG",
+            "nba": "UTAH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 23.7,
+            "games": 1,
+            "projected": 23.7
+          }
+        ]
+      },
+      "actual": null
+    },
+    {
+      "home": {
+        "teamId": 8,
+        "teamName": "Flint Tropics 70's Show",
+        "games": 31,
+        "gamesLostToLineupLimit": 2,
+        "projectedPoints": 1099.6,
+        "keyPlayers": [
+          {
+            "id": 4433134,
+            "name": "Scottie Barnes",
+            "pos": "SG",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 66.3,
+            "games": 3,
+            "projected": 198.9
+          },
+          {
+            "id": 4066261,
+            "name": "Bam Adebayo",
+            "pos": "PF",
+            "nba": "MIA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 44.8,
+            "games": 3,
+            "projected": 134.4
+          },
+          {
+            "id": 4701230,
+            "name": "Jalen Johnson",
+            "pos": "PF",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 41.2,
+            "games": 2,
+            "projected": 82.4
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Kon Knueppel",
+            "status": "OUT",
+            "onIR": true
+          }
+        ],
+        "roster": [
+          {
+            "id": 4701230,
+            "name": "Jalen Johnson",
+            "pos": "PF",
+            "nba": "ATL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 41.2,
+            "games": 2,
+            "projected": 82.4
+          },
+          {
+            "id": 4433134,
+            "name": "Scottie Barnes",
+            "pos": "SG",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 66.3,
+            "games": 3,
+            "projected": 198.9
+          },
+          {
+            "id": 3992,
+            "name": "James Harden",
+            "pos": "PG",
+            "nba": "CLE",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31,
+            "games": 2,
+            "projected": 62
+          },
+          {
+            "id": 4066261,
+            "name": "Bam Adebayo",
+            "pos": "PF",
+            "nba": "MIA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 44.8,
+            "games": 3,
+            "projected": 134.4
+          },
+          {
+            "id": 5061575,
+            "name": "Kon Knueppel",
+            "pos": "SG",
+            "nba": "CHA",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 35.2,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 4278104,
+            "name": "Michael Porter Jr.",
+            "pos": "SF",
+            "nba": "BKN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32,
+            "games": 3,
+            "projected": 96
+          },
+          {
+            "id": 4017837,
+            "name": "Ivica Zubac",
+            "pos": "C",
+            "nba": "IND",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 21.3,
+            "games": 2,
+            "projected": 42.6
+          },
+          {
+            "id": 4711294,
+            "name": "Matas Buzelis",
+            "pos": "SF",
+            "nba": "CHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.8,
+            "games": 3,
+            "projected": 98.4
+          },
+          {
+            "id": 5041955,
+            "name": "Darryn Peterson",
+            "pos": "PG",
+            "nba": "UTAH",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.6,
+            "games": 2,
+            "projected": 59.2
+          },
+          {
+            "id": 3134908,
+            "name": "Jakob Poeltl",
+            "pos": "C",
+            "nba": "TOR",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 32.2,
+            "games": 3,
+            "projected": 96.6
+          },
+          {
+            "id": 4278585,
+            "name": "Collin Gillespie",
+            "pos": "PG",
+            "nba": "PHX",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.3,
+            "games": 1,
+            "projected": 26.3
+          },
+          {
+            "id": 5082206,
+            "name": "Brayden Burries",
+            "pos": "SG",
+            "nba": "MIL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 27,
+            "games": 2,
+            "projected": 54
+          },
+          {
+            "id": 4869780,
+            "name": "Derik Queen",
+            "pos": "PF",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 28.8,
+            "games": 3,
+            "projected": 86.4
+          },
+          {
+            "id": 4277847,
+            "name": "Wendell Carter Jr.",
+            "pos": "C",
+            "nba": "ORL",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 31.2,
+            "games": 2,
+            "projected": 62.4
+          }
+        ]
+      },
+      "away": {
+        "teamId": 3,
+        "teamName": "Team Miller",
+        "games": 27,
+        "gamesLostToLineupLimit": 3,
+        "projectedPoints": 1012.5,
+        "keyPlayers": [
+          {
+            "id": 3059318,
+            "name": "Joel Embiid",
+            "pos": "C",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 49.8,
+            "games": 2,
+            "projected": 99.6
+          },
+          {
+            "id": 3908809,
+            "name": "Donovan Mitchell",
+            "pos": "PG",
+            "nba": "CLE",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 48,
+            "games": 2,
+            "projected": 96
+          },
+          {
+            "id": 4395628,
+            "name": "Zion Williamson",
+            "pos": "PF",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 47.5,
+            "games": 3,
+            "projected": 142.5
+          }
+        ],
+        "injuries": [
+          {
+            "name": "Stephen Curry",
+            "status": "OUT",
+            "onIR": true
+          },
+          {
+            "name": "Damian Lillard",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Jaden McDaniels",
+            "status": "OUT",
+            "onIR": false
+          },
+          {
+            "name": "Paul Reed",
+            "status": "DAY_TO_DAY",
+            "onIR": false
+          }
+        ],
+        "roster": [
+          {
+            "id": 3908809,
+            "name": "Donovan Mitchell",
+            "pos": "PG",
+            "nba": "CLE",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 48,
+            "games": 2,
+            "projected": 96
+          },
+          {
+            "id": 3155942,
+            "name": "Domantas Sabonis",
+            "pos": "PF",
+            "nba": "SAC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35,
+            "games": 2,
+            "projected": 70
+          },
+          {
+            "id": 3975,
+            "name": "Stephen Curry",
+            "pos": "PG",
+            "nba": "GS",
+            "status": "OUT",
+            "onIR": true,
+            "avg": 43,
+            "games": 0,
+            "projected": 0
+          },
+          {
+            "id": 3149673,
+            "name": "Pascal Siakam",
+            "pos": "PF",
+            "nba": "IND",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 34.8,
+            "games": 3,
+            "projected": 104.4
+          },
+          {
+            "id": 4395628,
+            "name": "Zion Williamson",
+            "pos": "PF",
+            "nba": "NO",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 47.5,
+            "games": 3,
+            "projected": 142.5
+          },
+          {
+            "id": 6606,
+            "name": "Damian Lillard",
+            "pos": "PG",
+            "nba": "POR",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 33,
+            "games": 2,
+            "projected": 66
+          },
+          {
+            "id": 3059318,
+            "name": "Joel Embiid",
+            "pos": "C",
+            "nba": "PHI",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 49.8,
+            "games": 2,
+            "projected": 99.6
+          },
+          {
+            "id": 3062679,
+            "name": "Josh Hart",
+            "pos": "SG",
+            "nba": "NY",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 35,
+            "games": 2,
+            "projected": 70
+          },
+          {
+            "id": 4431671,
+            "name": "Jaden McDaniels",
+            "pos": "SF",
+            "nba": "MIN",
+            "status": "OUT",
+            "onIR": false,
+            "avg": 42.3,
+            "games": 2,
+            "projected": 84.6
+          },
+          {
+            "id": 3913176,
+            "name": "Brandon Ingram",
+            "pos": "SF",
+            "nba": "LAC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 29.4,
+            "games": 2,
+            "projected": 58.8
+          },
+          {
+            "id": 4278562,
+            "name": "Paul Reed",
+            "pos": "PF",
+            "nba": "DET",
+            "status": "DAY_TO_DAY",
+            "onIR": false,
+            "avg": 27.2,
+            "games": 1,
+            "projected": 27.2
+          },
+          {
+            "id": 4432194,
+            "name": "Day'Ron Sharpe",
+            "pos": "C",
+            "nba": "BKN",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 39.2,
+            "games": 3,
+            "projected": 117.6
+          },
+          {
+            "id": 3133626,
+            "name": "Kenrich Williams",
+            "pos": "SF",
+            "nba": "OKC",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 26.2,
+            "games": 1,
+            "projected": 26.2
+          },
+          {
+            "id": 6475,
+            "name": "Klay Thompson",
+            "pos": "SG",
+            "nba": "MIA",
+            "status": "ACTIVE",
+            "onIR": false,
+            "avg": 24.8,
+            "games": 2,
+            "projected": 49.6
+          }
+        ]
+      },
+      "actual": null
+    }
+  ]
+}

@@ -1667,7 +1667,155 @@
       "note": "",
       "createdAt": "2026-12-13T06:27:41.984Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-12-13T07:50:14.086Z",
+        "inputGeneratedAt": "2026-12-13T07:49:51.684Z",
+        "summary": "Booker is a fair-value piece, not a star sale: 36.8 avg this season against a 43.2 projection (league rank 39 / 29), with 15 playoff games, the most of any team. His price is a solid starter, not a big return. My favorite is Booker for Domantas Sabonis from Barak Miller: Sabonis averages 35 against a 46.7 projection, so you buy low on a big man while Booker gives Miller an upgrade in the playoff weeks.",
+        "trades": [
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 36.8,
+                "avgLast15": 32,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3155942,
+                "name": "Domantas Sabonis",
+                "proTeam": "SAC",
+                "positions": [
+                  "PF",
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 35,
+                "avgLast15": 22,
+                "avgProjected": 46.7,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "buy-low",
+              "positional-need"
+            ],
+            "whyForYou": "You buy low on Sabonis: 35 avg this season against a 46.7 projection (projected rank 12). He is PF/C and your bigs are thin: Sengun is your only true center. If he returns to projection, you gain more than Booker's 36.8 avg.",
+            "whyTheyAccept": "Booker is projected 43.2 and plays 15 playoff games against 14 for Sabonis. Miller has Mitchell, Curry and Embiid, so a PG/SG scorer fits, and Sabonis (avg 35, L7 17) has not been producing for him.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Gelless",
+            "partnerTeamName": "Flint Tropics 70's Show",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 36.8,
+                "avgLast15": 32,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4066261,
+                "name": "Bam Adebayo",
+                "proTeam": "MIA",
+                "positions": [
+                  "PF",
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 41,
+                "avgLast15": 37.6,
+                "avgProjected": 39.6,
+                "gamesRestOfRegularSeason": 38,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Bam Adebayo is PF/C and averages 41 against Booker's 36.8, with a steady 39.6 projection. It gives you a second big next to Sengun and a higher floor now. You lose two playoff games (13 vs 15).",
+            "whyTheyAccept": "Gelless is 1-6 and needs points: Booker is projected 43.2 against Bam's 39.6 and has 15 playoff games against 13. Jalen Johnson is OUT, so a scoring guard helps right away.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Barda",
+            "partnerTeamName": "Nordau Peaky Blinder🚬",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 36.8,
+                "avgLast15": 32,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4433136,
+                "name": "Walker Kessler",
+                "proTeam": "LAL",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 37.9,
+                "avgLast15": 34.2,
+                "avgProjected": 38.6,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Walker Kessler is a center averaging 37.9, slightly above Booker's 36.8, and he adds a real center next to Sengun. He has 14 playoff games against Booker's 15.",
+            "whyTheyAccept": "Barda has LaMelo Ball OUT and is 3-4, so he needs guard scoring. Booker's 43.2 projection and 15 playoff games beat Kessler's 38.6 projection and 14 games.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          }
+        ]
+      }
     }
   ]
 }

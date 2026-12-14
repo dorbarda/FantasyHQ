@@ -1826,7 +1826,122 @@
       "note": "",
       "createdAt": "2026-12-14T14:20:07.640Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-12-14T19:50:11.863Z",
+        "inputGeneratedAt": "2026-12-14T19:49:43.527Z",
+        "summary": "Scottie Barnes (Dor Gelless) is red hot: 65.3 over the last 7 days and 52.3 on the season, but projected at only 43.7. Dor Gelless is 2-6, so he may like selling at the peak. Expect to pay with real value: either a star-for-star swap (Sengun) or two solid starters for one (Booker + Herro). I like the Sengun swap most.",
+        "trades": [
+          {
+            "partnerOwner": "Dor Gelless",
+            "partnerTeamName": "Flint Tropics 70's Show",
+            "give": [
+              {
+                "playerId": 4871144,
+                "name": "Alperen Sengun",
+                "proTeam": "HOU",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 49,
+                "avgLast15": 51,
+                "avgProjected": 43,
+                "gamesRestOfRegularSeason": 36,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4433134,
+                "name": "Scottie Barnes",
+                "proTeam": "TOR",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 52.3,
+                "avgLast15": 66.8,
+                "avgProjected": 43.7,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "positional-need"
+            ],
+            "whyForYou": "Alperen Sengun (49 on the season, rank 8) for Barnes (52.3, rank 5) is a clean star-for-star swap, and the playoff games are the same, 14 each. RJ Barrett (SG/SF) is OUT, so Barnes fills that hole. Sengun being day-to-day is the only risk.",
+            "whyTheyAccept": "Dor Gelless sells Barnes while he scores 65.3 over the last 7 days but projects at 43.7, and gets Sengun, 49 on the season and projected 43 with a better season rank than his projection suggests. He is 2-6, so a steady star beats a hot streak.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Dor Gelless",
+            "partnerTeamName": "Flint Tropics 70's Show",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 36.8,
+                "avgLast15": 30.3,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 36,
+                "gamesPlayoffs": 15
+              },
+              {
+                "playerId": 4395725,
+                "name": "Tyler Herro",
+                "proTeam": "MIL",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 35.3,
+                "avgLast15": 31.6,
+                "avgProjected": 38.8,
+                "gamesRestOfRegularSeason": 35,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4433134,
+                "name": "Scottie Barnes",
+                "proTeam": "TOR",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 52.3,
+                "avgLast15": 66.8,
+                "avgProjected": 43.7,
+                "gamesRestOfRegularSeason": 37,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "angles": [
+              "consolidation"
+            ],
+            "whyForYou": "Two starters for one star. You have Luka Doncic OUT and Paolo Banchero on IR, so you need a top scorer. Barnes at 52.3 beats Devin Booker at 36.8 and Tyler Herro at 35.3.",
+            "whyTheyAccept": "Dor Gelless gets Devin Booker (projected 43.2) and Tyler Herro (projected 38.8) for Barnes (projected 43.7): two starters for one, with Jalen Johnson and Kon Knueppel stuck on IR, and he cashes in on Barnes's 65.3 last-7 spike.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 1
+            }
+          }
+        ]
+      }
     }
   ]
 }

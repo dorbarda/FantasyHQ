@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "week": 8,
-  "updatedAt": "2026-12-14T00:10:43.253Z",
+  "updatedAt": "2026-12-14T04:01:55.441Z",
   "days": [
     {
       "date": "2026-12-07",
@@ -59,8 +59,8 @@
         "points": 155
       },
       {
-        "played": 4,
-        "points": 94
+        "played": 7,
+        "points": 180
       }
     ],
     "2": [
@@ -119,8 +119,8 @@
         "points": 218
       },
       {
-        "played": 4,
-        "points": 101
+        "played": 7,
+        "points": 204
       }
     ],
     "4": [
@@ -150,7 +150,7 @@
       },
       {
         "played": 4,
-        "points": 109
+        "points": 97
       }
     ],
     "5": [
@@ -180,7 +180,7 @@
       },
       {
         "played": 5,
-        "points": 92
+        "points": 123
       }
     ],
     "6": [
@@ -209,8 +209,8 @@
         "points": 272
       },
       {
-        "played": 4,
-        "points": 107
+        "played": 7,
+        "points": 302
       }
     ],
     "8": [
@@ -239,8 +239,8 @@
         "points": 133
       },
       {
-        "played": 6,
-        "points": 220
+        "played": 8,
+        "points": 326
       }
     ],
     "9": [
@@ -269,8 +269,8 @@
         "points": 336
       },
       {
-        "played": 2,
-        "points": 75
+        "played": 3,
+        "points": 135
       }
     ],
     "10": [
@@ -299,8 +299,8 @@
         "points": 370
       },
       {
-        "played": 0,
-        "points": 0
+        "played": 3,
+        "points": 112
       }
     ],
     "11": [
@@ -329,8 +329,8 @@
         "points": 302
       },
       {
-        "played": 2,
-        "points": 24
+        "played": 3,
+        "points": 53
       }
     ]
   },

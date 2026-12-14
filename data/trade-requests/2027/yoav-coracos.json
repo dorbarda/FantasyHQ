@@ -1816,6 +1816,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-12-14T14-20-07-640Z-44decc",
+      "kind": "buy",
+      "playerId": 4433134,
+      "playerName": "Scottie Barnes",
+      "playerOwner": "Dor Gelless",
+      "note": "",
+      "createdAt": "2026-12-14T14:20:07.640Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

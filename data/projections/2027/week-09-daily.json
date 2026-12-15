@@ -1,14 +1,82 @@
 {
   "season": 2027,
   "week": 9,
-  "updatedAt": "2026-12-14T20:01:37.673Z",
-  "days": [],
-  "teams": {},
+  "updatedAt": "2026-12-15T04:01:45.019Z",
+  "days": [
+    {
+      "date": "2026-12-14",
+      "scoringPeriodId": 56
+    }
+  ],
+  "teams": {
+    "1": [
+      {
+        "played": 7,
+        "points": 209
+      }
+    ],
+    "2": [
+      {
+        "played": 9,
+        "points": 294
+      }
+    ],
+    "3": [
+      {
+        "played": 9,
+        "points": 252
+      }
+    ],
+    "4": [
+      {
+        "played": 10,
+        "points": 275
+      }
+    ],
+    "5": [
+      {
+        "played": 10,
+        "points": 238
+      }
+    ],
+    "6": [
+      {
+        "played": 9,
+        "points": 229
+      }
+    ],
+    "8": [
+      {
+        "played": 10,
+        "points": 246
+      }
+    ],
+    "9": [
+      {
+        "played": 8,
+        "points": 343
+      }
+    ],
+    "10": [
+      {
+        "played": 10,
+        "points": 320
+      }
+    ],
+    "11": [
+      {
+        "played": 9,
+        "points": 252
+      }
+    ]
+  },
   "matchups": [
     {
       "homeTeamId": 10,
       "awayTeamId": 9,
-      "homeWinProb": [],
+      "homeWinProb": [
+        null
+      ],
       "changes": [
         {
           "at": "2026-12-14T09:01:36.051Z",
@@ -34,7 +102,9 @@
     {
       "homeTeamId": 2,
       "awayTeamId": 4,
-      "homeWinProb": [],
+      "homeWinProb": [
+        null
+      ],
       "changes": [
         {
           "at": "2026-12-14T15:01:53.594Z",
@@ -54,7 +124,9 @@
     {
       "homeTeamId": 11,
       "awayTeamId": 8,
-      "homeWinProb": [],
+      "homeWinProb": [
+        null
+      ],
       "changes": [
         {
           "at": "2026-12-14T08:03:05.560Z",
@@ -69,7 +141,9 @@
     {
       "homeTeamId": 5,
       "awayTeamId": 3,
-      "homeWinProb": [],
+      "homeWinProb": [
+        null
+      ],
       "changes": [
         {
           "at": "2026-12-14T18:01:38.485Z",
@@ -84,7 +158,9 @@
     {
       "homeTeamId": 6,
       "awayTeamId": 1,
-      "homeWinProb": [],
+      "homeWinProb": [
+        null
+      ],
       "changes": [
         {
           "at": "2026-12-14T07:28:22.711Z",

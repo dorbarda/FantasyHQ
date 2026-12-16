@@ -1,11 +1,15 @@
 {
   "season": 2027,
   "week": 9,
-  "updatedAt": "2026-12-15T23:54:07.128Z",
+  "updatedAt": "2026-12-16T03:58:34.814Z",
   "days": [
     {
       "date": "2026-12-14",
       "scoringPeriodId": 56
+    },
+    {
+      "date": "2026-12-15",
+      "scoringPeriodId": 57
     }
   ],
   "teams": {
@@ -13,60 +17,100 @@
       {
         "played": 7,
         "points": 215
+      },
+      {
+        "played": 3,
+        "points": 58
       }
     ],
     "2": [
       {
         "played": 9,
         "points": 331
+      },
+      {
+        "played": 0,
+        "points": 0
       }
     ],
     "3": [
       {
         "played": 9,
         "points": 279
+      },
+      {
+        "played": 1,
+        "points": 48
       }
     ],
     "4": [
       {
         "played": 10,
         "points": 326
+      },
+      {
+        "played": 1,
+        "points": 33
       }
     ],
     "5": [
       {
         "played": 10,
         "points": 257
+      },
+      {
+        "played": 0,
+        "points": 0
       }
     ],
     "6": [
       {
         "played": 9,
         "points": 244
+      },
+      {
+        "played": 2,
+        "points": 64
       }
     ],
     "8": [
       {
         "played": 10,
         "points": 262
+      },
+      {
+        "played": 1,
+        "points": 43
       }
     ],
     "9": [
       {
         "played": 8,
         "points": 350
+      },
+      {
+        "played": 3,
+        "points": 91
       }
     ],
     "10": [
       {
         "played": 10,
         "points": 320
+      },
+      {
+        "played": 0,
+        "points": 0
       }
     ],
     "11": [
       {
         "played": 9,
         "points": 277
+      },
+      {
+        "played": 1,
+        "points": 23
       }
     ]
   },
@@ -75,13 +119,15 @@
       "homeTeamId": 10,
       "awayTeamId": 9,
       "homeWinProb": [
-        0.073
+        0.073,
+        null
       ],
       "dayMoves": [
         {
           "9": 1,
           "10": 3
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -109,13 +155,15 @@
       "homeTeamId": 2,
       "awayTeamId": 4,
       "homeWinProb": [
-        0.029
+        0.029,
+        null
       ],
       "dayMoves": [
         {
           "2": 1,
           "4": 2
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -137,12 +185,14 @@
       "homeTeamId": 11,
       "awayTeamId": 8,
       "homeWinProb": [
-        0.136
+        0.136,
+        null
       ],
       "dayMoves": [
         {
           "11": 1
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -177,7 +227,8 @@
       "homeTeamId": 5,
       "awayTeamId": 3,
       "homeWinProb": [
-        0.683
+        0.683,
+        null
       ],
       "changes": [
         {
@@ -194,13 +245,15 @@
       "homeTeamId": 6,
       "awayTeamId": 1,
       "homeWinProb": [
-        0.786
+        0.786,
+        null
       ],
       "dayMoves": [
         {
           "1": 1,
           "6": 4
-        }
+        },
+        null
       ],
       "changes": [
         {

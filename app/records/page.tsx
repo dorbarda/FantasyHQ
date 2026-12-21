@@ -1,7 +1,8 @@
 import { hasEspnCredentials } from '@/lib/espn';
 import { getAllRecords } from '@/lib/espn-records';
 import { readSnapshot, formatSnapshotDate } from '@/lib/snapshots';
-import { RecordsData } from '@/lib/types';
+import { canonicalOwner } from '@/lib/owners';
+import type { MatchupDepthData, RecordsData } from '@/lib/types';
 import SuperlativesGrid from '@/components/SuperlativesGrid';
 import H2HMatrix from '@/components/H2HMatrix';
 import HallOfFame from '@/components/HallOfFame';
@@ -42,6 +43,12 @@ export default async function RecordsPage() {
     );
   }
 
+  // Each owner's current team picks the portrait; old team names have none.
+  const teams = Object.fromEntries(
+    (readSnapshot<MatchupDepthData>('matchup-depth')?.data.rows ?? [])
+      .map((r) => [canonicalOwner(r.ownerName), r.teamName]),
+  );
+
   return (
     <div className="min-h-screen bg-background px-4 sm:px-6 lg:px-8 py-6">
       {/* Header */}
@@ -49,35 +56,24 @@ export default async function RecordsPage() {
         <h1 className="type-page-title text-foreground">Records</h1>
         <p className="type-page-subtitle mt-1">
           All-time stats across every season
-          {asOf && <span className="text-muted"> · updated {formatSnapshotDate(asOf)}</span>}
+          {asOf && <span> · updated {formatSnapshotDate(asOf)}</span>}
         </p>
       </div>
 
       {/* ── Hall of Fame ──────────────────────────────────────── */}
-      <section className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
-          Hall of Fame
-        </p>
-        <HallOfFame careers={data.hallOfFame} />
+      <section className="mb-7">
+        <HallOfFame careers={data.hallOfFame} teams={teams} />
       </section>
-
-      <div className="border-b border-border mb-5" />
 
       {/* ── All-Time Records ──────────────────────────────────── */}
-      <section className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
-          All-Time Records
-        </p>
-        <SuperlativesGrid superlatives={data.superlatives} />
+      <section className="mb-7">
+        <h2 className="type-section-label">All-time records</h2>
+        <p className="text-[12px] text-on-page mb-3">Weekly score records count one-week matchups only.</p>
+        <SuperlativesGrid superlatives={data.superlatives} teams={teams} />
       </section>
-
-      <div className="border-b border-border mb-5" />
 
       {/* ── Head-to-Head Matrix ───────────────────────────────── */}
       <section>
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
-          Head-to-Head · All Time
-        </p>
         <H2HMatrix h2hMap={data.h2hMap} ownerNames={data.ownerNames} />
       </section>
     </div>

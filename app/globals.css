@@ -2,12 +2,11 @@
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
-/* Inter ships no Hebrew subset, so Hebrew would otherwise fall back to a
-   different system font on every device. Heebo covers Hebrew and sits
-   comfortably next to Inter. */
+@import '@fontsource/inter/800.css';
 @import '@fontsource/heebo/400.css';
 @import '@fontsource/heebo/500.css';
 @import '@fontsource/heebo/700.css';
+@import '@fontsource/heebo/800.css';
 
 @tailwind base;
 @tailwind components;
@@ -28,122 +27,35 @@
    ──────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Neutral ramp — surfaces */
-  --background:           #F8FAFC;
-  --surface:              #FFFFFF;
-  --surface-secondary:    #F1F5F9;
-  --border:               #E2E8F0;
-  --border-strong:        #CBD5E1;
-
-  /* Neutral ramp — text */
-  --foreground:           #0F172A;
-  --foreground-strong:    #334155;
-  --foreground-secondary: #475569;
-  --foreground-tertiary:  #55637A;
-  --foreground-muted:     #64748B;
-
-  /* Panel — always-dark surface (sidebar, hero cards) */
-  --panel:                #0B1628;
-  --panel-secondary:      #1E3A5F;
-  --panel-border:         #1E3050;
-  --panel-text:           #CBD5E1;
-  --panel-text-muted:     #94A3B8;
-  --panel-text-strong:    #F0F4F8;
-
-  /* Accent */
-  --accent:               #C8956C;
-  --accent-hover:         #D4A77C;
-  --accent-light:         rgba(200, 149, 108, 0.15);
-  --accent-text:          #8A5A2B;
-
-  /* Semantic status — `-bright` variants are tuned for dark surfaces */
-  --positive:             #10B981;
-  --positive-strong:      #047857;
-  --positive-bright:      #34D399;
-  --positive-surface:     #DCFCE7;
-  --positive-text:        #14532D;
-  --negative:             #EF4444;
-  --negative-bright:      #F87171;
-  --negative-surface:     #FEF2F2;
-  --negative-text:        #7F1D1D;
-  --warning:              #F59E0B;
-  --warning-bright:       #FB923C;
-  --warning-surface:      #FEF3C7;
-  --warning-text:         #92400E;
-  --info:                 #3B82F6;
-  --info-bright:          #60A5FA;
-  --info-surface:         #EFF6FF;
-
-  /* Medals */
-  --gold:                 #EAB308;
-  --gold-surface:         #FEF9C3;
-  --silver:               #94A3B8;
-  --bronze:               #FDBA74;
-  --bronze-surface:       #FDF6F0;
-  --gold-text:            #A16207;
-  --silver-text:          #64748B;
-  --bronze-text:          #92400E;
-
-  /* Win probability chart — left / right team. Same in both themes:
-     passes the dataviz palette checks on the light and dark surfaces. */
-  --wp-left:              #B8763E;
-  --wp-right:             #3B82F6;
+--background:#F2F8F8; --surface:#FFFFFF; --surface-secondary:#EBF4F4; --border:#D6E6E6; --border-strong:#A9C6C6;
+--foreground:#0F2A30; --foreground-strong:#1A3B42; --foreground-secondary:#2A474E; --foreground-tertiary:#334F56; --foreground-muted:#45626A;
+--panel:#0E3A42; --panel-secondary:#1A525C; --panel-border:#1A525C; --panel-text:#D5E9E9; --panel-text-muted:#A3C4C6; --panel-text-strong:#FFFFFF;
+--accent:#F4B63A; --accent-hover:#FFC85A; --accent-light:#FCE9BF; --accent-text:#6E4A00;
+--positive:#0F9D6E; --positive-strong:#056247; --positive-bright:#34D399; --positive-surface:#DCFCE7; --positive-text:#14532D;
+--negative:#D93636; --negative-bright:#F87171; --negative-surface:#FDECEC; --negative-text:#7F1D1D;
+--warning:#D98A00; --warning-bright:#FB923C; --warning-surface:#FEF3C7; --warning-text:#7A3D06;
+--info:#2F6DA8; --info-bright:#8FC0EA; --info-surface:#E4EEF7;
+--gold:#E0A400; --gold-surface:#FCF0C3; --silver:#94A3B8; --bronze:#FDBA74; --bronze-surface:#FBEFE3; --gold-text:#7A5300; --silver-text:#46566C; --bronze-text:#8A3B0C;
+/* Stickers: the winning side is hot (mustard), the other cold (blue). */
+--hot:#F4B63A; --cold:#8ECBC6; --neutral-pic:#DCEAEA; --on-pic:#0F2A30; --card-shadow:#D3E4E4; --on-page:#0F2A30;
+/* One-hue scale: higher than the other teams that week = hotter. */
+--heat-1:#FFF4D9; --heat-2:#FBE0A4; --heat-3:#F8C964; --heat-4:#EDA422;
+--wp-left:#A8701C; --wp-right:#2F6DA8;
 }
 
 :root[data-theme="dark"] {
-  /* Surfaces get lighter as they come forward, mirroring the light ramp */
-  --background:           #0A101C;
-  --surface:              #141D2E;
-  --surface-secondary:    #1C2739;
-  --border:               #27354B;
-  --border-strong:        #3A4A63;
-
-  /* Text ramp inverts */
-  --foreground:           #E8EDF5;
-  --foreground-strong:    #CBD5E1;
-  --foreground-secondary: #AEBACB;
-  --foreground-tertiary:  #93A2B8;
-  --foreground-muted:     #8291AB;
-
-  /* Panels sit above the background so cards still read as raised */
-  --panel:                #16213A;
-  --panel-secondary:      #24406A;
-  --panel-border:         #2A3C5C;
-  --panel-text:           #C3CFE0;
-  --panel-text-muted:     #93A2B8;
-  --panel-text-strong:    #F0F4F8;
-
-  /* Accent brightens slightly to hold contrast on dark ground */
-  --accent:               #D9A87E;
-  --accent-hover:         #E5BB94;
-  --accent-light:         rgba(217, 168, 126, 0.18);
-  --accent-text:          #E0B48A;
-
-  --positive:             #34D399;
-  --positive-strong:      #34D399;
-  --positive-bright:      #6EE7B7;
-  --positive-surface:     rgba(52, 211, 153, 0.15);
-  --positive-text:        #86EFAC;
-  --negative:             #F87171;
-  --negative-bright:      #FCA5A5;
-  --negative-surface:     rgba(248, 113, 113, 0.15);
-  --negative-text:        #FCA5A5;
-  --warning:              #FBBF24;
-  --warning-bright:       #FCD34D;
-  --warning-surface:      rgba(251, 191, 36, 0.15);
-  --warning-text:         #FCD34D;
-  --info:                 #60A5FA;
-  --info-bright:          #93C5FD;
-  --info-surface:         rgba(96, 165, 250, 0.15);
-
-  --gold:                 #FACC15;
-  --gold-surface:         rgba(250, 204, 21, 0.14);
-  --silver:               #94A3B8;
-  --bronze:               #FDBA74;
-  --bronze-surface:       rgba(253, 186, 116, 0.12);
-  --gold-text:            #FACC15;
-  --silver-text:          #CBD5E1;
-  --bronze-text:          #FDBA74;
+--background:#0B1D21; --surface:#122A30; --surface-secondary:#18353C; --border:#234850; --border-strong:#356670;
+--foreground:#EEF3F9; --foreground-strong:#D7E0EB; --foreground-secondary:#C5D1E0; --foreground-tertiary:#B7C5D6; --foreground-muted:#ABBACD;
+--panel:#08262C; --panel-secondary:#1A525C; --panel-border:#1A525C; --panel-text:#D5E9E9; --panel-text-muted:#A3C4C6; --panel-text-strong:#FFFFFF;
+--accent:#F4B63A; --accent-hover:#FFC85A; --accent-light:rgba(244,182,58,0.2); --accent-text:#F8C964;
+--positive:#34D399; --positive-strong:#5EE0AE; --positive-bright:#6EE7B7; --positive-surface:rgba(52,211,153,0.16); --positive-text:#A7F3D0;
+--negative:#F87171; --negative-bright:#FCA5A5; --negative-surface:rgba(248,113,113,0.16); --negative-text:#FECACA;
+--warning:#FBBF24; --warning-bright:#FCD34D; --warning-surface:rgba(251,191,36,0.16); --warning-text:#FDE68A;
+--info:#8FC0EA; --info-bright:#B5D6F2; --info-surface:rgba(143,192,234,0.16);
+--gold:#FACC15; --gold-surface:rgba(250,204,21,0.16); --silver:#94A3B8; --bronze:#FDBA74; --bronze-surface:rgba(253,186,116,0.14); --gold-text:#FDE047; --silver-text:#D7E0EB; --bronze-text:#FDBA74;
+--hot:#F4B63A; --cold:#8ECBC6; --neutral-pic:#DCEAEA; --on-pic:#0F2A30; --card-shadow:#051114; --on-page:#FFFFFF;
+--heat-1:#3B3A36; --heat-2:#5C4A24; --heat-3:#7E5C14; --heat-4:#9A6700;
+--wp-left:#E0A030; --wp-right:#7FB4E0;
 }
 
 /* ─── Type scale ─────────────────────────────────────────────────────────────
@@ -153,14 +65,14 @@
 
 @layer components {
   .type-page-title {
-    font-size: 28px;
-    line-height: 1.1;
-    font-weight: 900;
+    font-size: 36px;
+    line-height: 1.05;
+    font-weight: 800;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
   @media (min-width: 640px) {
-    .type-page-title { font-size: 32px; }
+    .type-page-title { font-size: 52px; }
   }
   .type-page-subtitle {
     font-size: 14px;
@@ -168,11 +80,43 @@
     color: var(--foreground-secondary);
   }
   .type-section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--foreground-muted);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  /* A white card with a hard shadow, like a sticker in an album. */
+  .sticker {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 2px 0 var(--card-shadow);
+  }
+  /* A "checklist sheet": dense lists and tables, dark title bar. */
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 0 var(--card-shadow);
+  }
+  main .bg-surface.border.rounded-lg,
+  main .bg-surface.border.rounded-xl,
+  main .bg-surface.border.rounded-2xl {
+    border-color: var(--border);
+    box-shadow: 0 2px 0 var(--card-shadow);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    color: #fff;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 15px;
   }
   .type-stat {
     font-variant-numeric: tabular-nums;
@@ -182,7 +126,7 @@
   /* Hebrew display text (award names). Pair with dir="rtl" on the same
      element so adjacent numbers and punctuation don't reorder. */
   .type-he {
-    font-family: 'Heebo', 'Inter', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700;
     letter-spacing: 0;
   }
@@ -191,7 +135,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Heebo', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -23,7 +23,7 @@ function ResultBadge({ rank, isChampion, isRunnerUp, isThird, isLast }: {
   if (isChampion) return <span className="text-[10px] font-bold text-warning-text bg-warning-surface border border-warning-bright rounded-full px-1.5 py-0.5">🏆 Champion</span>;
   if (isRunnerUp) return <span className="text-[10px] font-bold text-secondary bg-surface-secondary border border-border-strong rounded-full px-1.5 py-0.5">🥈 Runner-up</span>;
   if (isThird)   return <span className="text-[10px] font-bold text-warning-text bg-bronze-surface border border-bronze rounded-full px-1.5 py-0.5">🥉 3rd</span>;
-  if (isLast)    return <span className="text-[10px] font-bold text-negative bg-negative-surface border border-negative-bright rounded-full px-1.5 py-0.5">🚽 Last</span>;
+  if (isLast)    return <span className="text-[10px] font-bold text-negative-text bg-negative-surface border border-negative-bright rounded-full px-1.5 py-0.5">🚽 Last</span>;
   return <span className="text-[10px] text-muted">#{rank}</span>;
 }
 
@@ -168,20 +168,20 @@ function TeamExportSection({
           <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-muted mb-2">Head-to-Head Highlights</p>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <p className="text-[9px] font-semibold text-positive uppercase mb-1.5">👑 Best vs.</p>
+              <p className="text-[9px] font-semibold text-positive-strong uppercase mb-1.5">👑 Best vs.</p>
               {bestOpponents.map(e => (
                 <div key={e.opponent} className="flex justify-between items-center py-0.5 border-b border-surface-secondary">
                   <span className="text-[11px] text-foreground truncate pr-2">{e.opponent}</span>
-                  <span className="text-[11px] font-mono text-positive shrink-0">{e.wins}–{e.losses}</span>
+                  <span className="text-[11px] font-mono text-positive-strong shrink-0">{e.wins}–{e.losses}</span>
                 </div>
               ))}
             </div>
             <div>
-              <p className="text-[9px] font-semibold text-negative-bright uppercase mb-1.5">😬 Worst vs.</p>
+              <p className="text-[9px] font-semibold text-negative-text uppercase mb-1.5">😬 Worst vs.</p>
               {worstOpponents.map(e => (
                 <div key={e.opponent} className="flex justify-between items-center py-0.5 border-b border-surface-secondary">
                   <span className="text-[11px] text-foreground truncate pr-2">{e.opponent}</span>
-                  <span className="text-[11px] font-mono text-negative-bright shrink-0">{e.wins}–{e.losses}</span>
+                  <span className="text-[11px] font-mono text-negative-text shrink-0">{e.wins}–{e.losses}</span>
                 </div>
               ))}
             </div>
@@ -214,11 +214,11 @@ function TeamExportSection({
           <div className="grid grid-cols-5 gap-2">
             {favourites.map((p, i) => (
               <div key={p.playerName} className="bg-background border border-border rounded-lg p-2 text-center">
-                <p className="text-[10px] font-black text-accent">#{i + 1}</p>
+                <p className="text-[10px] font-black text-accent-text">#{i + 1}</p>
                 <PlayerHeadshot playerId={p.playerId} name={p.playerName} size={32} className="mx-auto my-1" />
                 <p className="text-[11px] font-bold text-foreground leading-tight mt-0.5">{p.playerName}</p>
                 <p className="text-[9px] text-tertiary mt-0.5">{p.position}{p.proTeam !== '—' ? ` · ${p.proTeam}` : ''}</p>
-                <p className="text-[13px] font-black text-accent mt-1">{p.draftCount}×</p>
+                <p className="text-[13px] font-black text-accent-text mt-1">{p.draftCount}×</p>
               </div>
             ))}
           </div>

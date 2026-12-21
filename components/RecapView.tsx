@@ -101,7 +101,7 @@ export default function RecapView({
           {prevWeek ? (
             <Link
               href={`/recap/${prevWeek}`}
-              className="text-[13px] font-semibold text-accent-text hover:text-accent transition-colors inline-flex items-center min-h-[32px]"
+              className="text-[13px] font-semibold text-accent-text hover:text-accent-text transition-colors inline-flex items-center min-h-[32px]"
             >
               ← Week {prevWeek}
             </Link>
@@ -109,7 +109,7 @@ export default function RecapView({
           {nextWeek ? (
             <Link
               href={`/recap/${nextWeek}`}
-              className="text-[13px] font-semibold text-accent-text hover:text-accent transition-colors inline-flex items-center min-h-[32px]"
+              className="text-[13px] font-semibold text-accent-text hover:text-accent-text transition-colors inline-flex items-center min-h-[32px]"
             >
               Week {nextWeek} →
             </Link>

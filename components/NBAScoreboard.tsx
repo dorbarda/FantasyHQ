@@ -2,7 +2,7 @@ import type { NBAGame } from '@/lib/types';
 import NbaLogo from '@/components/NbaLogo';
 
 function statusStyle(status: NBAGame['status']) {
-  if (status === 'live') return 'text-positive-bright font-semibold';
+  if (status === 'live') return 'text-positive-strong font-semibold';
   return 'text-secondary';
 }
 
@@ -64,16 +64,16 @@ function GameCard({ game }: { game: NBAGame }) {
   );
 }
 
-export default function NBAScoreboard({ games }: { games: NBAGame[] }) {
+export default function NBAScoreboard({ games }: { games: NBAGame[] | null }) {
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'short', month: 'short', day: 'numeric',
   });
 
-  if (games.length === 0) {
+  if (!games || games.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-surface px-4 py-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-1">NBA Today</p>
-        <p className="text-[13px] text-muted">No games scheduled.</p>
+        <p className="text-[13px] text-muted">{games ? 'No games scheduled.' : 'Could not load games. Try again in a few minutes.'}</p>
       </div>
     );
   }
@@ -98,7 +98,7 @@ export default function NBAScoreboard({ games }: { games: NBAGame[] }) {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-positive-bright" />
           </span>
-          <span className="text-[11px] font-semibold text-positive-bright">{live.length} game{live.length > 1 ? 's' : ''} live</span>
+          <span className="text-[11px] font-semibold text-positive-strong">{live.length} game{live.length > 1 ? 's' : ''} live</span>
         </div>
       )}
 

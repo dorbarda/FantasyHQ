@@ -27,7 +27,7 @@ export default function HomeChapterNav({ chapters }: { chapters: { id: string; l
   return (
     <nav
       aria-label="Home sections"
-      className="sticky top-14 md:top-0 z-30 bg-background/90 backdrop-blur border-b border-border"
+      className="sticky top-14 md:top-16 z-30 bg-background/90 backdrop-blur border-b border-border"
     >
       <div className="flex gap-2 px-4 sm:px-6 py-2.5 overflow-x-auto">
         {chapters.map(c => (

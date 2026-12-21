@@ -1,4 +1,6 @@
-import { getNBAScoreboard, getNBAConferenceStandings, getNBAStatLeaders } from '@/lib/nba';
+import { getNBAConferenceStandings, getNBAStatLeaders } from '@/lib/nba';
+import { fetchScoreboard, toNbaGame } from '@/lib/nba-scoreboard';
+import { nbaDate } from '@/lib/espn-schedule';
 import type { NBAGame, NBAConferenceStanding, NBAStatLeadersData } from '@/lib/types';
 import NBAScoreboard from '@/components/NBAScoreboard';
 import NBAConferenceStandings from '@/components/NBAConferenceStandings';
@@ -8,13 +10,13 @@ import { CURRENT_SEASON_DISPLAY } from '@/lib/season';
 export const dynamic = 'force-dynamic';
 
 export default async function NBALivePage() {
-  let games: NBAGame[] = [];
+  let games: NBAGame[] | null = null;
   let east: NBAConferenceStanding[] = [];
   let west: NBAConferenceStanding[] = [];
   let statLeaders: NBAStatLeadersData = { pts: [], reb: [], ast: [], stl: [], blk: [], tpm: [] };
 
   const [gamesResult, standingsResult, leadersResult] = await Promise.allSettled([
-    getNBAScoreboard(),
+    fetchScoreboard(nbaDate(Date.now())).then((g) => g?.map(toNbaGame) ?? null),
     getNBAConferenceStandings(),
     getNBAStatLeaders(),
   ]);
@@ -26,7 +28,7 @@ export default async function NBALivePage() {
   }
   if (leadersResult.status === 'fulfilled') statLeaders = leadersResult.value;
 
-  const liveCount = games.filter((g) => g.status === 'live').length;
+  const liveCount = (games ?? []).filter((g) => g.status === 'live').length;
 
   return (
     <div className="min-h-screen bg-background px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -44,7 +46,7 @@ export default async function NBALivePage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-positive-bright" />
             </span>
-            <span className="text-[12px] font-semibold text-positive-bright">
+            <span className="text-[12px] font-semibold text-positive-strong">
               {liveCount} game{liveCount > 1 ? 's' : ''} live
             </span>
           </div>

@@ -10,11 +10,11 @@ import PlayerHeadshot from '@/components/PlayerHeadshot';
 
 const GRADE_STYLES: Record<DraftGrade, string> = {
   'A+': 'bg-positive-bright text-white',
-  'A':  'bg-positive-bright/20 text-positive-bright',
-  'B':  'bg-accent/15 text-accent',
+  'A':  'bg-positive-bright/20 text-positive-strong',
+  'B':  'bg-accent/15 text-accent-text',
   'C':  'bg-tertiary/10 text-muted',
-  'D':  'bg-warning-bright/15 text-warning-bright',
-  'F':  'bg-negative-bright/15 text-negative-bright',
+  'D':  'bg-warning-bright/15 text-warning-text',
+  'F':  'bg-negative-bright/15 text-negative-text',
   'INJ': 'bg-tertiary/10 text-muted',
   '?':  'bg-tertiary/10 text-muted',
 };

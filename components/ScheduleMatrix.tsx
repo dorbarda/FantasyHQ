@@ -4,8 +4,8 @@ import NbaLogo from '@/components/NbaLogo';
 /** Game count drives the colour — that's the question the grid answers. */
 function countColor(games: number, maxGames: number): string {
   if (games === 0) return 'text-muted';
-  if (games >= maxGames && maxGames > 0) return 'text-positive-bright';
-  if (games <= 2) return 'text-negative-bright';
+  if (games >= maxGames && maxGames > 0) return 'text-positive-strong';
+  if (games <= 2) return 'text-negative-text';
   return 'text-foreground';
 }
 
@@ -27,9 +27,9 @@ function SummaryTile({ label, value, detail, tone }: {
   tone: 'positive' | 'negative' | 'warning';
 }) {
   const toneClass =
-    tone === 'positive' ? 'text-positive-bright'
-    : tone === 'negative' ? 'text-negative-bright'
-    : 'text-warning-bright';
+    tone === 'positive' ? 'text-positive-strong'
+    : tone === 'negative' ? 'text-negative-text'
+    : 'text-warning-text';
 
   return (
     <div className="bg-surface border border-border rounded-xl px-4 py-3 min-w-0">
@@ -120,7 +120,7 @@ export default function ScheduleMatrix({ week }: { week: ScheduleWeek }) {
                       {cell ? (
                         <span
                           className={`inline-flex flex-col items-center leading-tight ${
-                            cell.isBackToBack ? 'text-warning-bright' : 'text-foreground'
+                            cell.isBackToBack ? 'text-warning-text' : 'text-foreground'
                           }`}
                           title={
                             `${cell.isHome ? 'vs' : 'at'} ${cell.opponent}` +
@@ -148,7 +148,7 @@ export default function ScheduleMatrix({ week }: { week: ScheduleWeek }) {
                     </span>
                   </td>
                   <td className="px-2 py-2 text-center">
-                    <span className={`text-[13px] tabular-nums ${row.backToBacks > 0 ? 'text-warning-bright font-semibold' : 'text-muted'}`}>
+                    <span className={`text-[13px] tabular-nums ${row.backToBacks > 0 ? 'text-warning-text font-semibold' : 'text-muted'}`}>
                       {row.backToBacks || '—'}
                     </span>
                   </td>
@@ -164,11 +164,11 @@ export default function ScheduleMatrix({ week }: { week: ScheduleWeek }) {
             <span className="text-foreground font-medium">@BOS</span> = away
           </span>
           <span className="text-[11px] text-muted">
-            <span className="text-warning-bright font-semibold">b2b</span> = second of consecutive days
+            <span className="text-warning-text font-semibold">b2b</span> = second of consecutive days
           </span>
           <span className="text-[11px] text-muted">
-            GP = games this week, <span className="text-positive-bright font-semibold">green</span> for
-            the most, <span className="text-negative-bright font-semibold">red</span> for two or fewer
+            GP = games this week, <span className="text-positive-strong font-semibold">green</span> for
+            the most, <span className="text-negative-text font-semibold">red</span> for two or fewer
           </span>
         </div>
       </div>

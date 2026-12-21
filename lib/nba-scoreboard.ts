@@ -3,6 +3,7 @@
  * Parsing is pure and tested; the fetch is cached 5 minutes.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { NBAGame } from './types';
 
 export interface ScoreboardTeam {
   /** ESPN pro team id — the same id fantasy rosters use (proTeamId). */
@@ -92,15 +93,38 @@ export function nextDate(date: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-export async function getScoreboard(date: string): Promise<ScoreboardGame[]> {
+/** null = could not load, so a failure is not shown as a day without games. */
+export async function fetchScoreboard(date: string): Promise<ScoreboardGame[] | null> {
   try {
     const res = await fetch(
       `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${date.replace(/-/g, '')}`,
-      { next: { revalidate: 300 } },
+      { next: { revalidate: 60 } },
     );
-    if (!res.ok) return [];
+    if (!res.ok) return null;
     return parseScoreboard(await res.json());
   } catch {
-    return [];
+    return null;
   }
+}
+
+export async function getScoreboard(date: string): Promise<ScoreboardGame[]> {
+  return (await fetchScoreboard(date)) ?? [];
+}
+
+/** The shape the NBA Live page renders. */
+export function toNbaGame(g: ScoreboardGame): NBAGame {
+  const team = (t: ScoreboardTeam) => {
+    const [wins, losses] = t.record.split('-').map(Number);
+    return { tricode: t.abbrev, city: '', name: '', score: t.score ?? 0, wins: wins || 0, losses: losses || 0 };
+  };
+  const status = g.state === 'in' ? 'live' : g.state === 'post' ? 'final' : 'pre';
+  return {
+    gameId: g.id,
+    status,
+    statusText: status === 'pre' ? `${israelDay(g.start)} ${israelTime(g.start)} Israel time` : g.detail,
+    period: 0,
+    gameTimeUTC: g.start,
+    homeTeam: team(g.home),
+    awayTeam: team(g.away),
+  };
 }

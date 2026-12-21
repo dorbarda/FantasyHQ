@@ -1,6 +1,8 @@
 import { hasEspnCredentials, getStandings, getPlayoffBracket } from '@/lib/espn';
 import standingsJson from '@/data/standings.json';
-import type { StandingEntry, PlayoffBracketData } from '@/lib/types';
+import { readSnapshot } from '@/lib/snapshots';
+import { computePowerRankings } from '@/lib/power-rankings';
+import type { MatchupDepthData, StandingEntry, PlayoffBracketData } from '@/lib/types';
 import StandingsTable from '@/components/StandingsTable';
 import PlayoffBracket from '@/components/PlayoffBracket';
 import SeasonTopWeeklyScores from '@/components/SeasonTopWeeklyScores';
@@ -28,6 +30,13 @@ export default async function LeaguePage() {
     bracket = result.value.bracket;
   }
 
+  // ESPN has no power rank mid-season, so use the site's own (same as Home).
+  const depth = readSnapshot<MatchupDepthData>('matchup-depth');
+  const power = new Map(
+    (depth ? computePowerRankings(depth.data.rows).entries : []).map((e) => [e.teamId, e.rank]),
+  );
+  standings = standings.map((s) => ({ ...s, powerRank: power.get(s.teamId) }));
+
   const played = Math.max(0, ...standings.map((s) => s.wins + s.losses));
   const week: number | null = played > 0 ? played : null; // null = pre-season
 
@@ -44,17 +53,9 @@ export default async function LeaguePage() {
         <PlayoffBracket data={bracket} />
       ) : (
         <>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-end justify-between gap-3 mb-4">
             <h1 className="type-page-title text-foreground">Standings</h1>
-            <div className="flex items-center gap-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-positive-bright" />
-              </span>
-              <span className="text-[12px] font-semibold text-positive-bright">
-                {week === null ? 'Pre-season' : `Live · Week ${week}`}
-              </span>
-            </div>
+            <p className="text-[14px] font-medium text-on-page">{week === null ? 'Pre-season' : `After week ${week}`}</p>
           </div>
           <StandingsTable standings={standings} />
           {(topWeeklyScores.length > 0 || topManagerWeeks.length > 0) && (

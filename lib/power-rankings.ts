@@ -99,3 +99,8 @@ export function computePowerRankings(rows: MatchupDepthRow[], window = 3): Power
 
   return { entries, recentWeeks, priorWeeks };
 }
+
+export function weekRange(weeks: number[]): string {
+  if (!weeks.length) return '';
+  return weeks.length === 1 ? `Wk ${weeks[0]}` : `Wk ${weeks[0]}–${weeks[weeks.length - 1]}`;
+}

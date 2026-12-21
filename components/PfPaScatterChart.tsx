@@ -88,7 +88,7 @@ export default function PfPaScatterChart({ entries }: Props) {
                   <p className="font-semibold text-foreground mb-1">{d.name}</p>
                   <p className="text-muted">PF: <span className="text-foreground tabular-nums">{d.x.toLocaleString()}</span></p>
                   <p className="text-muted">PA: <span className="text-foreground tabular-nums">{d.y.toLocaleString()}</span></p>
-                  <p className={`font-semibold ${d.diff >= 0 ? 'text-positive-bright' : 'text-negative-bright'}`}>
+                  <p className={`font-semibold ${d.diff >= 0 ? 'text-positive-strong' : 'text-negative-text'}`}>
                     Diff: {d.diff > 0 ? '+' : ''}{d.diff.toLocaleString()}
                   </p>
                 </div>

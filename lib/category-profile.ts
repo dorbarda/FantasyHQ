@@ -1,9 +1,9 @@
 /**
- * Category profile — the 7 categories shown on the Analysis page radar:
+ * Category profile — the 7 categories of the Analysis page:
  * FG% (FGM/FGA), FT% (FTM/FTA), REB, AST, STOCKS (STL+BLK), PTS, TO.
  *
  * Built from SeasonStats totals. Each category is ranked across the league
- * (ties share a rank) and turned into a 0-100 score for the radar, where
+ * (ties share a rank) and turned into a 0-100 score, where
  * 100 = league leader. TO is the one category where lower is better.
  */
 import type { SeasonStats } from './types';
@@ -20,7 +20,7 @@ const LOWER_IS_BETTER: ReadonlySet<ProfileKey> = new Set<ProfileKey>(['to']);
 export interface ProfileStat {
   value: number;
   rank: number;   // 1 = best; tied teams share a rank
-  score: number;  // 0-100 radar score, 100 = league leader
+  score: number;  // 0-100 score, 100 = league leader
 }
 
 export interface TeamProfile {

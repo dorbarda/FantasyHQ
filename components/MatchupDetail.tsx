@@ -74,7 +74,7 @@ function KeyPlayers({ team }: { team: TeamProjection }) {
             <p className="text-[13px] font-medium text-foreground truncate">{p.name}</p>
             <p className="text-[11px] text-secondary tabular-nums">
               {p.pos} · <NbaLogo team={p.nba} size={12} className="mr-0.5 -mt-0.5" />{p.nba} · avg {fmt(p.avg)} ·{' '}
-              <span className={p.games <= 2 ? 'text-warning font-semibold' : 'text-foreground font-semibold'}>
+              <span className={p.games <= 2 ? 'text-warning-text font-semibold' : 'text-foreground font-semibold'}>
                 {p.games} {p.games === 1 ? 'game' : 'games'}
               </span>
             </p>
@@ -202,7 +202,7 @@ export default function MatchupDetail({ matchup, projection, notes, isPreview, d
         )}
 
         {isPreview && projection && (
-          <p className="text-center text-[11px] text-warning mt-1">
+          <p className="text-center text-[11px] text-warning-text mt-1">
             Preview from today&apos;s rosters — saved for real on the Sunday before the week.
           </p>
         )}
@@ -244,7 +244,7 @@ export default function MatchupDetail({ matchup, projection, notes, isPreview, d
                 <ul className="space-y-1.5">
                   {notes.map(n => (
                     <li key={n} className="text-[13px] text-foreground leading-snug flex gap-2">
-                      <span className="text-warning">•</span>
+                      <span className="text-warning-text">•</span>
                       <span>{n}</span>
                     </li>
                   ))}

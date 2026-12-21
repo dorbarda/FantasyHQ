@@ -55,7 +55,7 @@ function FinalStandings({ pool }: { pool: PlayoffYearData }) {
                 {exactCountMap[s.ownerName]} exact
               </span>
               {s.fine && (
-                <span className="text-[11px] text-negative tabular-nums">({s.fine.points})</span>
+                <span className="text-[11px] text-negative-text tabular-nums">({s.fine.points})</span>
               )}
               <span className="text-[18px] font-black tabular-nums text-foreground">{s.total}</span>
             </div>
@@ -94,7 +94,7 @@ function ResultsSection({ title, items }: {
                     {item.score}
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-positive bg-positive-surface rounded-lg px-3 py-1">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-positive-strong bg-positive-surface rounded-lg px-3 py-1">
                   ✓ <NbaLogo team={item.winner} size={16} />{item.winner}
                 </span>
               </div>

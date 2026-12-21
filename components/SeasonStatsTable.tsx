@@ -16,7 +16,7 @@ export default function SeasonStatsTable({ stats }: SeasonStatsTableProps) {
               </th>
               {['FGM','FGA','FTM','FTA','3PM','REB','AST','STL','BLK','TO','TD','PTS'].map(col => (
                 <th key={col} className={`px-2 py-2 text-[11px] font-semibold uppercase tracking-widest text-right ${
-                  col === 'PTS' ? 'text-accent' : 'text-muted'
+                  col === 'PTS' ? 'text-accent-text' : 'text-muted'
                 }`}>
                   {col}
                 </th>
@@ -46,9 +46,9 @@ export default function SeasonStatsTable({ stats }: SeasonStatsTableProps) {
                 <td className="px-2 py-2 text-[13px] font-medium text-foreground text-right tabular-nums">{row.ast.toLocaleString()}</td>
                 <td className="px-2 py-2 text-[13px] font-medium text-foreground text-right tabular-nums">{row.stl.toLocaleString()}</td>
                 <td className="px-2 py-2 text-[13px] font-medium text-foreground text-right tabular-nums">{row.blk.toLocaleString()}</td>
-                <td className="px-2 py-2 text-[13px] font-medium text-negative-bright text-right tabular-nums">{row.to.toLocaleString()}</td>
+                <td className="px-2 py-2 text-[13px] font-medium text-negative-text text-right tabular-nums">{row.to.toLocaleString()}</td>
                 <td className="px-2 py-2 text-[13px] font-medium text-foreground text-right tabular-nums">{row.td}</td>
-                <td className="px-2 py-2 text-[13px] font-bold text-accent text-right tabular-nums">{row.pts.toLocaleString()}</td>
+                <td className="px-2 py-2 text-[13px] font-bold text-accent-text text-right tabular-nums">{row.pts.toLocaleString()}</td>
               </tr>
             ))}
           </tbody>

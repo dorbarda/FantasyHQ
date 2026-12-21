@@ -100,7 +100,7 @@ function LeaderboardTab() {
                 <td className="px-4 py-3 font-black text-[18px] text-foreground">
                   <span>{s.total}</span>
                   {s.fine && (
-                    <span className="ml-1.5 text-[11px] font-semibold text-negative">
+                    <span className="ml-1.5 text-[11px] font-semibold text-negative-text">
                       ({s.fine.points})
                     </span>
                   )}
@@ -161,7 +161,7 @@ function ResultsSection({ title, items, isPlayIn }: {
                       {item.score}
                     </span>
                   )}
-                  <span className="text-[12px] font-semibold text-positive bg-positive-surface rounded-lg px-3 py-1">
+                  <span className="text-[12px] font-semibold text-positive-strong bg-positive-surface rounded-lg px-3 py-1">
                     ✓ {item.winner}
                   </span>
                 </div>
@@ -234,7 +234,7 @@ function RulesTab() {
               {bonusRows.map((row, i) => (
                 <tr key={i} className={`border-b border-surface-secondary last:border-0 ${i % 2 === 0 ? 'bg-surface' : 'bg-background'}`}>
                   <td className="px-4 py-3 text-foreground">{row.bet}</td>
-                  <td className="px-4 py-3 text-right font-bold text-accent">{row.pts}</td>
+                  <td className="px-4 py-3 text-right font-bold text-accent-text">{row.pts}</td>
                 </tr>
               ))}
             </tbody>
@@ -259,9 +259,9 @@ function RulesTab() {
               {seriesRows.map((row, i) => (
                 <tr key={i} className={`border-b border-surface-secondary last:border-0 ${i % 2 === 0 ? 'bg-surface' : 'bg-background'}`}>
                   <td className="px-4 py-3 font-semibold text-foreground">{row.round}</td>
-                  <td className="px-4 py-3 text-center font-bold text-positive">{row.correct}</td>
+                  <td className="px-4 py-3 text-center font-bold text-positive-strong">{row.correct}</td>
                   <td className="px-4 py-3 text-center font-bold text-gold">{row.exact}</td>
-                  <td className="px-4 py-3 text-center font-bold text-warning">{row.wrong43}</td>
+                  <td className="px-4 py-3 text-center font-bold text-warning-text">{row.wrong43}</td>
                 </tr>
               ))}
             </tbody>
@@ -283,9 +283,9 @@ function RulesTab() {
         <div className="flex flex-wrap gap-3">
           {[
             { label: 'Exact (winner + score)', style: 'bg-gold-surface border-2 border-gold text-warning-text' },
-            { label: 'Correct winner',         style: 'bg-positive-surface text-positive' },
+            { label: 'Correct winner',         style: 'bg-positive-surface text-positive-strong' },
             { label: '4-3 wrong winner',       style: 'bg-warning-surface text-warning-text' },
-            { label: 'Wrong',                  style: 'bg-negative-surface text-negative' },
+            { label: 'Wrong',                  style: 'bg-negative-surface text-negative-text' },
             { label: 'Pending',                style: 'bg-surface border border-border text-secondary' },
           ].map(({ label, style }) => (
             <span key={label} className={`text-[12px] font-medium rounded px-2.5 py-1 ${style}`}>{label}</span>
@@ -375,9 +375,9 @@ function HistoryTab() {
             <div className="flex-1 flex items-center gap-3 bg-warning-surface border border-warning/30 rounded-xl px-4 py-3">
               <span className="text-[28px] shrink-0">🏆</span>
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-widest text-warning mb-0.5">Fantasy Champion</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-warning-text mb-0.5">Fantasy Champion</p>
                 <p className="text-[16px] font-black text-foreground truncate">{entry.fantasyWinner.ownerName}</p>
-                <p className="text-[12px] font-semibold text-warning">
+                <p className="text-[12px] font-semibold text-warning-text">
                   {entry.fantasyWinner.points} pts · {entry.fantasyWinner.exactScores} exact
                 </p>
               </div>

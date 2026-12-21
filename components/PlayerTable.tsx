@@ -48,7 +48,7 @@ export default function PlayerTable({ players }: PlayerTableProps) {
           <span className="text-[13px] font-medium text-foreground text-right tabular-nums">{player.reb.toFixed(1)}</span>
           <span className="text-[13px] font-medium text-foreground text-right tabular-nums">{player.ast.toFixed(1)}</span>
           <span className="text-[13px] font-medium text-foreground text-right tabular-nums">{player.tpm.toFixed(1)}</span>
-          <span className="text-[13px] font-bold text-accent text-right tabular-nums">{player.fp.toFixed(1)}</span>
+          <span className="text-[13px] font-bold text-accent-text text-right tabular-nums">{player.fp.toFixed(1)}</span>
         </div>
       ))}
     </div>

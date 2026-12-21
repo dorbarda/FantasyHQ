@@ -5,7 +5,8 @@ export interface Streak {
 
 export interface StandingEntry {
   rank: number;
-  powerRank: number;
+  /** The site's own power ranking; absent until weeks have been played. */
+  powerRank?: number;
   teamId: string;
   teamName: string;
   ownerName: string;

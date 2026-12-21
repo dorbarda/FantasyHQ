@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
+import Logo from './Logo';
 import { TRADES_PUBLIC } from '@/lib/trades-launch';
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ const NAV_GROUPS = [
     label: 'LEAGUE',
     items: [
       { href: '/',              label: 'Home',        Icon: HomeIcon     },
-      { href: '/league',        label: 'League',      Icon: LeagueIcon   },
+      { href: '/league',        label: 'Standings',   Icon: LeagueIcon   },
       { href: '/matchups',      label: 'Matchups',    Icon: MatchupsIcon },
       { href: '/schedule',      label: 'Schedule',    Icon: ScheduleIcon },
       { href: '/matchup-depth', label: 'Depth',       Icon: DepthIcon    },
@@ -209,18 +209,19 @@ const NAV_GROUPS = [
   },
 ];
 
-// Bottom nav (mobile): the main pages, with "More" in the middle — it opens
-// the drawer with every page, like the desktop sidebar.
-const BOTTOM_LEFT = [
-  { href: '/',         label: 'Home',     Icon: HomeIcon     },
-  { href: '/matchups', label: 'Matchups', Icon: MatchupsIcon },
+// The main pages get their own tab; everything else sits under "More".
+const trades = TRADES_PUBLIC ? [{ href: '/trades', label: 'Trades', Icon: TradesIcon }] : [];
+const TOP_LINKS = [
+  { href: '/',              label: 'Home',      Icon: HomeIcon     },
+  { href: '/matchups',      label: 'Matchups',  Icon: MatchupsIcon },
+  { href: '/league',        label: 'Standings', Icon: LeagueIcon   },
+  ...trades,
+  { href: '/recap',         label: 'Recap',     Icon: RecapIcon    },
+  { href: '/records',       label: 'Records',   Icon: RecordsIcon  },
+  { href: '/matchup-depth', label: 'Depth',     Icon: DepthIcon    },
 ];
-const BOTTOM_RIGHT = [
-  { href: '/schedule', label: 'Schedule', Icon: ScheduleIcon },
-  TRADES_PUBLIC
-    ? { href: '/trades', label: 'Trades', Icon: TradesIcon }
-    : { href: '/league', label: 'League', Icon: LeagueIcon },
-];
+const BOTTOM_LEFT = TOP_LINKS.slice(0, 3);
+const BOTTOM_RIGHT = trades.length ? trades : [{ href: '/schedule', label: 'Schedule', Icon: ScheduleIcon }];
 
 function MoreIcon() {
   return (
@@ -236,54 +237,46 @@ function MoreIcon() {
 const isActivePath = (href: string, pathname: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
-// ─── Sidebar (desktop) ────────────────────────────────────────────────────────
+// ─── Top bar (desktop) ───────────────────────────────────────────────────────
 
-function DesktopSidebar({ pathname }: { pathname: string }) {
+const topLinkClass = (active: boolean) =>
+  `px-3 py-2 rounded-[5px] text-[15px] font-medium whitespace-nowrap ${
+    active ? 'bg-accent text-on-pic' : 'text-panel-text hover:bg-white/10'
+  }`;
+
+function DesktopBar({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  const moreActive = !TOP_LINKS.some(i => isActivePath(i.href, pathname));
   return (
-    <aside className="hidden md:flex fixed top-0 left-0 h-screen w-[220px] bg-panel border-r border-panel-border flex-col z-50 overflow-y-auto">
-      {/* Logo */}
-      <div className="px-4 py-5 border-b border-panel-border shrink-0">
-        <Image src="/logo.png" alt="Fantasy HQ" width={140} height={52} className="object-contain" priority />
-      </div>
-
-      {/* Nav */}
-      <nav className="flex-1 px-2 py-3 space-y-5">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.label}>
-            <p className="px-2 mb-1 text-[11px] font-semibold tracking-[0.14em] text-panel-text-muted uppercase">
-              {group.label}
-            </p>
-            <ul className="space-y-0.5">
-              {group.items.map(({ href, label, Icon }) => {
-                const isActive = href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
-                return (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className={`flex items-center gap-2.5 px-2 py-2 rounded-md text-[13px] font-medium transition-all duration-150 ${
-                        isActive
-                          ? 'bg-panel-secondary text-panel-text-strong border-l-2 border-accent pl-[6px]'
-                          : 'text-panel-text hover:bg-white/5 hover:text-panel-text-strong'
-                      }`}
-                    >
-                      <span className={isActive ? 'text-accent' : 'text-tertiary'}>
-                        <Icon />
-                      </span>
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+    <header className="hidden md:flex fixed top-0 inset-x-0 h-16 bg-panel items-center justify-between gap-4 px-6 z-50">
+      <Link href="/"><Logo size={34} onPanel /></Link>
+      <nav className="flex items-center gap-0.5">
+        {TOP_LINKS.map(({ href, label }) => (
+          // Narrower screens keep the first links; the rest stay under More.
+          <Link key={href} href={href} className={`${topLinkClass(isActivePath(href, pathname))} hidden lg:block [&:nth-child(-n+4)]:block`}>
+            {label}
+          </Link>
         ))}
+        <button onClick={() => setOpen(o => !o)} aria-expanded={open} className={topLinkClass(moreActive)}>More</button>
+        <ThemeToggle compact />
       </nav>
-
-      <div className="px-4 py-3 border-t border-panel-border shrink-0">
-        <ThemeToggle />
-        <p className="text-[11px] text-panel-text-muted mt-2">© {new Date().getFullYear()} Fantasy HQ</p>
-      </div>
-    </aside>
+      {open && (
+        <>
+          <div className="fixed inset-0 top-16" onClick={() => setOpen(false)} />
+          <div className="absolute right-4 top-14 w-[460px] max-h-[75vh] overflow-y-auto grid grid-cols-2 gap-4 p-4 rounded-lg bg-panel border border-panel-border shadow-xl">
+            {NAV_GROUPS.map(group => (
+              <div key={group.label}>
+                <p className="px-2 mb-1 text-[11px] font-semibold tracking-[0.14em] text-panel-text-muted uppercase">{group.label}</p>
+                {group.items.map(({ href, label }) => (
+                  <Link key={href} href={href} className={`block ${topLinkClass(isActivePath(href, pathname))}`}>{label}</Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </header>
   );
 }
 
@@ -306,7 +299,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       {/* Top bar */}
       <header className="md:hidden fixed top-0 left-0 right-0 h-14 bg-panel border-b border-panel-border flex items-center justify-between px-4 z-50">
         <Link href="/">
-          <Image src="/logo.png" alt="Fantasy HQ" width={100} height={38} className="object-contain" priority />
+          <Logo size={32} onPanel />
         </Link>
         <div className="flex items-center gap-1">
         <ThemeToggle compact />
@@ -334,7 +327,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       <div className={`md:hidden fixed top-0 right-0 h-full w-[280px] bg-panel border-l border-panel-border z-[70] flex flex-col transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         {/* Drawer header */}
         <div className="flex items-center justify-between px-4 py-4 border-b border-panel-border">
-          <Image src="/logo.png" alt="Fantasy HQ" width={100} height={38} className="object-contain" />
+          <Logo size={32} onPanel />
           <button
             onClick={() => setOpen(false)}
             className="p-2 rounded-md hover:bg-white/5 text-panel-text transition-colors"
@@ -385,21 +378,21 @@ function MobileNav({ pathname }: { pathname: string }) {
       </div>
 
       {/* Bottom navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-panel border-t border-panel-border z-50 flex">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-panel z-50 flex gap-1 px-1 py-1">
         {BOTTOM_LEFT.map(item => <BottomLink key={item.href} {...item} pathname={pathname} />)}
+        {BOTTOM_RIGHT.map(item => <BottomLink key={item.href} {...item} pathname={pathname} />)}
         <button
           onClick={() => setOpen(true)}
           aria-label="More pages"
           className={`flex-1 flex flex-col items-center gap-1 py-2 transition-colors ${
             // Lit while the drawer is open, or on a page that has no tab of its own.
             open || ![...BOTTOM_LEFT, ...BOTTOM_RIGHT].some(i => isActivePath(i.href, pathname))
-              ? 'text-accent' : 'text-panel-text-muted hover:text-panel-text'
+              ? 'bg-accent text-on-pic rounded-md' : 'text-panel-text'
           }`}
         >
           <MoreIcon />
-          <span className="text-[10px] font-semibold">More</span>
+          <span className="text-[11px] font-semibold">More</span>
         </button>
-        {BOTTOM_RIGHT.map(item => <BottomLink key={item.href} {...item} pathname={pathname} />)}
       </nav>
     </>
   );
@@ -410,11 +403,11 @@ function BottomLink({ href, label, Icon, pathname }: { href: string; label: stri
     <Link
       href={href}
       className={`flex-1 flex flex-col items-center gap-1 py-2 transition-colors ${
-        isActivePath(href, pathname) ? 'text-accent' : 'text-panel-text-muted hover:text-panel-text'
+        isActivePath(href, pathname) ? 'bg-accent text-on-pic rounded-md' : 'text-panel-text'
       }`}
     >
       <Icon />
-      <span className="text-[10px] font-semibold">{label}</span>
+      <span className="text-[11px] font-semibold">{label}</span>
     </Link>
   );
 }
@@ -425,7 +418,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   return (
     <>
-      <DesktopSidebar pathname={pathname} />
+      <DesktopBar pathname={pathname} />
       <MobileNav pathname={pathname} />
     </>
   );

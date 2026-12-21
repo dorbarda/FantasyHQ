@@ -49,7 +49,7 @@ export default function RecapCard({ award }: { award: Award }) {
               <p className="text-[15px] font-bold text-foreground truncate">{w.ownerName}</p>
               <p className="text-[11px] text-muted leading-snug">{detailOf(award, w)}</p>
             </div>
-            <span className="text-[20px] font-black tabular-nums text-accent shrink-0">
+            <span className="text-[20px] font-black tabular-nums text-accent-text shrink-0">
               {formatValue(w)}
             </span>
           </div>

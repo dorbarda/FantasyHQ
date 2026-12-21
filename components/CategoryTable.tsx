@@ -7,11 +7,11 @@ interface CategoryTableProps {
 
 function rankColor(rank: number, total: number): string {
   const pct = rank / total;
-  if (pct <= 0.2) return 'bg-positive-bright/20 text-positive-bright font-semibold';
-  if (pct <= 0.4) return 'bg-positive-bright/10 text-positive-bright font-semibold';
+  if (pct <= 0.2) return 'bg-positive-bright/20 text-positive-strong font-semibold';
+  if (pct <= 0.4) return 'bg-positive-bright/10 text-positive-strong font-semibold';
   if (pct <= 0.6) return 'text-muted';
-  if (pct <= 0.8) return 'bg-negative-bright/10 text-negative-bright font-semibold';
-  return 'bg-negative-bright/20 text-negative-bright font-semibold';
+  if (pct <= 0.8) return 'bg-negative-bright/10 text-negative-text font-semibold';
+  return 'bg-negative-bright/20 text-negative-text font-semibold';
 }
 
 function CatCell({ stat, total, isTO = false }: {
@@ -97,7 +97,7 @@ export default function CategoryTable({ standings, teamCount }: CategoryTablePro
                 const leader = standings.find(s => s[cat.key].rank === 1);
                 return (
                   <td key={cat.key} className="px-1 py-2 text-center">
-                    <span className="text-[11px] font-semibold text-positive-bright">
+                    <span className="text-[11px] font-semibold text-positive-strong">
                       {leader ? leader.teamName.split(' ')[0] : '—'}
                     </span>
                   </td>

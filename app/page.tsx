@@ -51,9 +51,9 @@ function nightLabel(date: string): string {
 // ─── Chapters ─────────────────────────────────────────────────────────────────
 
 const CHAPTERS = [
+  { id: 'highlights', label: '🎬 Highlights' },
   { id: 'fantasy', label: '🏆 Fantasy' },
   { id: 'nba', label: '🏀 NBA' },
-  { id: 'highlights', label: '🎬 Highlights' },
 ];
 
 /** One "chapter" of the scrolling home page: big header, content, link to the next one. */
@@ -223,12 +223,23 @@ export default async function HomePage() {
 
       <HomeChapterNav chapters={CHAPTERS} />
 
-      {/* 1 · Fantasy */}
+      {/* 1 · Highlights */}
+      <Chapter id="highlights" title="Highlights" subtitle="Last night's best plays" next={CHAPTERS[1]}>
+        {clips.length > 0 ? (
+          <RecapHighlights clips={clips} showTitle={false} />
+        ) : (
+          <div className="rounded-2xl bg-surface border border-border p-8 text-center">
+            <p className="text-[13px] text-secondary">No clips for last night yet.</p>
+          </div>
+        )}
+      </Chapter>
+
+      {/* 2 · Fantasy */}
       <Chapter
         id="fantasy"
         title="Last night in our league"
         subtitle={night ? `Last night · ${nightLabel(night.date)} · Week ${week}` : `Week ${week}`}
-        next={CHAPTERS[1]}
+        next={CHAPTERS[2]}
       >
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
           <div className="min-w-0 space-y-6">
@@ -258,28 +269,16 @@ export default async function HomePage() {
         </div>
       </Chapter>
 
-      {/* 2 · NBA */}
+      {/* 3 · NBA */}
       <Chapter
         id="nba"
         title="Tonight in the NBA"
         subtitle="Last night's scores and the next games, in Israel time"
-        next={CHAPTERS[2]}
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start max-w-[1100px]">
           <LastNightNba games={nbaLastNight} dateLabel={night ? nightLabel(night.date) : ''} />
           <NextNbaGames games={nbaNext} rostered={tonight?.rostered ?? null} />
         </div>
-      </Chapter>
-
-      {/* 3 · Highlights */}
-      <Chapter id="highlights" title="Highlights" subtitle="Last night's best plays">
-        {clips.length > 0 ? (
-          <RecapHighlights clips={clips} showTitle={false} />
-        ) : (
-          <div className="rounded-2xl bg-surface border border-border p-8 text-center">
-            <p className="text-[13px] text-secondary">No clips for last night yet.</p>
-          </div>
-        )}
       </Chapter>
     </div>
   );

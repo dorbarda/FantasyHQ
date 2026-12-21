@@ -11,7 +11,7 @@ import PlayerHeadshot from '@/components/PlayerHeadshot';
 
 interface Props {
   matchup: Matchup;
-  /** Frozen start-of-week numbers, sides matching `matchup`; null if the week wasn't frozen. */
+  /** Frozen start-of-week numbers (today's projection until the matchup starts), sides matching `matchup`; null if the week wasn't frozen. */
   projection: { home: TeamProjection; away: TeamProjection } | null;
   notes: string[];
   isPreview: boolean;

@@ -8,20 +8,20 @@ export default function HallOfFame({ careers }: HallOfFameProps) {
   return (
     <div className="border border-border rounded-lg overflow-hidden bg-surface">
       {/* Column headers */}
-      <div className="grid grid-cols-[1fr_60px_72px_56px_72px_72px] gap-x-2 px-4 py-2 border-b border-border bg-surface-secondary">
+      <div className="grid grid-cols-[1fr_36px_56px_52px] sm:grid-cols-[1fr_60px_72px_56px_72px_72px] gap-x-2 px-4 py-2 border-b border-border bg-surface-secondary">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">Owner</span>
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Titles</span>
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">W–L</span>
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Win%</span>
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Avg/Wk</span>
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Best</span>
+        <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Avg/Wk</span>
+        <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Best</span>
       </div>
 
       {careers.map((c, idx) => (
         <div
           key={c.ownerName}
           className={`
-            grid grid-cols-[1fr_60px_72px_56px_72px_72px] gap-x-2 items-center px-4 py-2.5
+            grid grid-cols-[1fr_36px_56px_52px] sm:grid-cols-[1fr_60px_72px_56px_72px_72px] gap-x-2 items-center px-4 py-2.5
             transition-colors hover:bg-surface
             ${idx < careers.length - 1 ? 'border-b border-border' : ''}
           `}
@@ -63,12 +63,12 @@ export default function HallOfFame({ careers }: HallOfFameProps) {
           </span>
 
           {/* Avg weekly score */}
-          <span className="text-[13px] font-medium text-foreground text-right tabular-nums">
+          <span className="hidden sm:block text-[13px] font-medium text-foreground text-right tabular-nums">
             {c.avgWeeklyScore.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
           </span>
 
           {/* Best season record */}
-          <span className="text-[13px] font-medium text-muted text-right tabular-nums">
+          <span className="hidden sm:block text-[13px] font-medium text-muted text-right tabular-nums">
             {c.bestSeasonRecord}
           </span>
         </div>

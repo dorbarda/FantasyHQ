@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { longPeriods, oneWeekOnly } from './matchup-length';
 import type {
   RecordsData, Superlative, H2HRecord, OwnerCareer, HistoryMatchup,
 } from './types';
@@ -42,6 +43,8 @@ interface SeasonMatchup {
   home: { teamName: string; ownerName: string; score: number };
   away: { teamName: string; ownerName: string; score: number };
   margin: number;
+  /** Spanned two weeks. */
+  isLong: boolean;
   winner: 'home' | 'away';
 }
 
@@ -107,6 +110,7 @@ async function fetchSeason(year: number): Promise<{ matchups: SeasonMatchup[]; s
   }
 
   // Matchups
+  const long = longPeriods(schedule);
   const matchups: SeasonMatchup[] = [];
   for (const m of schedule) {
     const home = m.home || {};
@@ -137,6 +141,7 @@ async function fetchSeason(year: number): Promise<{ matchups: SeasonMatchup[]; s
       home: { teamName: homeInfo.teamName, ownerName: homeInfo.ownerName, score: homeScore },
       away: { teamName: awayInfo.teamName, ownerName: awayInfo.ownerName, score: awayScore },
       margin,
+      isLong: long.has(m.matchupPeriodId),
       winner: homeScore >= awayScore ? 'home' : 'away',
     });
   }
@@ -150,7 +155,7 @@ function computeSuperlatives(
   matchups: SeasonMatchup[],
   summaries: SeasonSummary[]
 ): Superlative[] {
-  const played = matchups.filter(m => m.home.score > 0 && m.away.score > 0);
+  const played = oneWeekOnly(matchups).filter(m => m.home.score > 0 && m.away.score > 0);
 
   // Helper: pick team (home or away) from a matchup
   const hi = (m: SeasonMatchup) => m.home.score >= m.away.score ? m.home : m.away;
@@ -301,16 +306,15 @@ function computeHallOfFame(
 
     let totalWins = 0;
     let totalLosses = 0;
-    let totalScore = 0;
-    let weekCount = 0;
-
     for (const m of ownerMatchups) {
-      const isHome = m.home.ownerName === owner;
-      const won = isHome ? m.winner === 'home' : m.winner === 'away';
+      const won = m.home.ownerName === owner ? m.winner === 'home' : m.winner === 'away';
       if (won) totalWins++; else totalLosses++;
-      totalScore += isHome ? m.home.score : m.away.score;
-      weekCount++;
     }
+
+    // Average week: two-week matchups would inflate it.
+    const weekly = oneWeekOnly(ownerMatchups).map(m => (m.home.ownerName === owner ? m.home : m.away).score);
+    const totalScore = weekly.reduce((sum, v) => sum + v, 0);
+    const weekCount = weekly.length;
 
     // Championships
     const championships = summaries.filter(s => s.championOwner === owner).length;

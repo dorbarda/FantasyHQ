@@ -9,6 +9,7 @@ import type {
   TransactionPlayer, FantasyTeamActivity, TransactionsData,
   TradeEvent, TradedPlayer,
 } from './types';
+import { parseStreak } from './standings';
 import { computeFP, extractSeasonStats, extractPerGameStats } from './scoring';
 
 import { CURRENT_SEASON } from './season';
@@ -155,33 +156,21 @@ export async function getStandings(): Promise<StandingEntry[]> {
   return teams
     .map((team: any) => {
       const record = team.record?.overall || {};
-      const streak = record.streak || {};
       const ownerName = resolveOwnerName(team.name || '', team.owners || [], memberMap);
       const moves =
         team.transactionCounter?.acquisitionTotal ??
         team.transactionCounter?.acquisitions ??
         0;
 
-      // ESPN power rank: try several known field names
-      const powerRank =
-        team.rankCalculatedFinal ??
-        team.currentProjectedRank ??
-        team.playoffSeed ??
-        0;
-
       return {
         rank: team.playoffSeed || 0,
-        powerRank,
         teamId: `team${team.id}`,
         teamName: team.name || `Team ${team.id}`,
         ownerName,
         wins: record.wins || 0,
         losses: record.losses || 0,
         points: Math.round((record.pointsFor || 0) * 10) / 10,
-        streak: {
-          type: (streak.type === 'WIN' ? 'W' : 'L') as 'W' | 'L',
-          count: streak.length || 0,
-        },
+        streak: parseStreak(record),
         moves,
       };
     })

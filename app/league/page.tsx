@@ -1,6 +1,8 @@
 import { hasEspnCredentials, getStandings, getPlayoffBracket } from '@/lib/espn';
 import standingsJson from '@/data/standings.json';
-import type { StandingEntry, PlayoffBracketData } from '@/lib/types';
+import { readSnapshot } from '@/lib/snapshots';
+import { computePowerRankings } from '@/lib/power-rankings';
+import type { MatchupDepthData, StandingEntry, PlayoffBracketData } from '@/lib/types';
 import StandingsTable from '@/components/StandingsTable';
 import PlayoffBracket from '@/components/PlayoffBracket';
 import SeasonTopWeeklyScores from '@/components/SeasonTopWeeklyScores';
@@ -27,6 +29,13 @@ export default async function LeaguePage() {
     standings = result.value.standings;
     bracket = result.value.bracket;
   }
+
+  // ESPN has no power rank mid-season, so use the site's own (same as Home).
+  const depth = readSnapshot<MatchupDepthData>('matchup-depth');
+  const power = new Map(
+    (depth ? computePowerRankings(depth.data.rows).entries : []).map((e) => [e.teamId, e.rank]),
+  );
+  standings = standings.map((s) => ({ ...s, powerRank: power.get(s.teamId) }));
 
   const played = Math.max(0, ...standings.map((s) => s.wins + s.losses));
   const week: number | null = played > 0 ? played : null; // null = pre-season

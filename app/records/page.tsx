@@ -68,6 +68,7 @@ export default async function RecordsPage() {
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
           All-Time Records
         </p>
+        <p className="text-[12px] text-muted mb-3">Weekly score records count one-week matchups only.</p>
         <SuperlativesGrid superlatives={data.superlatives} />
       </section>
 

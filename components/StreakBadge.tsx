@@ -5,6 +5,7 @@ interface StreakBadgeProps {
 }
 
 export default function StreakBadge({ streak }: StreakBadgeProps) {
+  if (streak.count === 0) return <span className="text-[11px] text-muted">—</span>;
   const isWin = streak.type === 'W';
   return (
     <span

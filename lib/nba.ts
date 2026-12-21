@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { NBAGame, NBAConferenceStanding, NBAStatLeader, NBAStatLeadersData } from './types';
+import type { NBAConferenceStanding, NBAStatLeader, NBAStatLeadersData } from './types';
 import { CURRENT_SEASON, CURRENT_SEASON_LABEL } from './season';
 
 const NBA_HEADERS = {
@@ -27,46 +27,6 @@ async function fetchWithTimeout(url: string, options: RequestInit, ms = 5000): P
   }
 }
 
-export async function getNBAScoreboard(): Promise<NBAGame[]> {
-  try {
-    const res = await fetch(
-      'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json',
-      {
-        headers: NBA_HEADERS,
-        next: { revalidate: 60 }, // 1-minute cache — live games update frequently
-      }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    const games: any[] = data.scoreboard?.games ?? [];
-
-    return games.map((g: any): NBAGame => ({
-      gameId: g.gameId,
-      status: g.gameStatus === 1 ? 'pre' : g.gameStatus === 2 ? 'live' : 'final',
-      statusText: g.gameStatusText ?? '',
-      period: g.period ?? 0,
-      gameTimeUTC: g.gameTimeUTC ?? '',
-      homeTeam: {
-        tricode: g.homeTeam.teamTricode,
-        city: g.homeTeam.teamCity,
-        name: g.homeTeam.teamName,
-        score: g.homeTeam.score ?? 0,
-        wins: g.homeTeam.wins ?? 0,
-        losses: g.homeTeam.losses ?? 0,
-      },
-      awayTeam: {
-        tricode: g.awayTeam.teamTricode,
-        city: g.awayTeam.teamCity,
-        name: g.awayTeam.teamName,
-        score: g.awayTeam.score ?? 0,
-        wins: g.awayTeam.wins ?? 0,
-        losses: g.awayTeam.losses ?? 0,
-      },
-    }));
-  } catch {
-    return [];
-  }
-}
 
 export async function getNBAConferenceStandings(): Promise<{
   east: NBAConferenceStanding[];

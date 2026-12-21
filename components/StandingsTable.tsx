@@ -11,21 +11,21 @@ export default function StandingsTable({ standings }: StandingsTableProps) {
   return (
     <div className="border border-border rounded-lg overflow-hidden bg-surface">
       {/* Header */}
-      <div className="grid grid-cols-[28px_28px_36px_1fr_72px_64px_64px] gap-x-2 px-4 py-2 border-b border-border bg-surface-secondary">
+      <div className="grid grid-cols-[20px_28px_1fr_44px_68px] sm:grid-cols-[28px_28px_36px_1fr_72px_64px_64px] gap-x-2 px-4 py-2 border-b border-border bg-surface-secondary">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">#</span>
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">PR</span>
+        <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-muted">PR</span>
         <span />
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">Team</span>
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">W–L</span>
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">PTS</span>
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Streak</span>
+        <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-muted text-right">Streak</span>
       </div>
 
       {standings.map((entry, idx) => (
         <div
           key={entry.teamId}
           className={`
-            grid grid-cols-[28px_28px_36px_1fr_72px_64px_64px] gap-x-2 items-center px-4 py-2.5
+            grid grid-cols-[20px_28px_1fr_44px_68px] sm:grid-cols-[28px_28px_36px_1fr_72px_64px_64px] gap-x-2 items-center px-4 py-2.5
             transition-colors cursor-default hover:bg-surface
             ${idx < standings.length - 1 ? 'border-b border-border' : ''}
           `}
@@ -36,12 +36,13 @@ export default function StandingsTable({ standings }: StandingsTableProps) {
           </span>
 
           {/* Power rank */}
-          <span className={`text-[13px] font-semibold tracking-tight ${
-            entry.powerRank <= 3 ? 'text-positive-bright' :
-            entry.powerRank >= 8 ? 'text-negative-bright' :
+          <span className={`hidden sm:block text-[13px] font-semibold tracking-tight ${
+            entry.powerRank === undefined ? 'text-muted' :
+            entry.powerRank <= 3 ? 'text-positive-strong' :
+            entry.powerRank >= 8 ? 'text-negative-text' :
             'text-muted'
           }`}>
-            {entry.powerRank}
+            {entry.powerRank ?? '—'}
           </span>
 
           {/* Avatar */}
@@ -63,6 +64,7 @@ export default function StandingsTable({ standings }: StandingsTableProps) {
           {/* W-L */}
           <span className="text-[13px] font-medium text-foreground text-right tabular-nums">
             {entry.wins}–{entry.losses}
+            <span className="block sm:hidden mt-0.5"><StreakBadge streak={entry.streak} /></span>
           </span>
 
           {/* Points */}
@@ -71,7 +73,7 @@ export default function StandingsTable({ standings }: StandingsTableProps) {
           </span>
 
           {/* Streak */}
-          <div className="flex justify-end">
+          <div className="hidden sm:flex justify-end">
             <StreakBadge streak={entry.streak} />
           </div>
         </div>
@@ -80,7 +82,7 @@ export default function StandingsTable({ standings }: StandingsTableProps) {
       {/* Legend */}
       <div className="px-4 py-2 border-t border-border bg-surface-secondary flex items-center gap-3">
         <span className="text-[11px] text-muted"><span className="font-semibold">#</span> = Standing rank</span>
-        <span className="text-[11px] text-muted"><span className="font-semibold">PR</span> = Power rank</span>
+        <span className="hidden sm:inline text-[11px] text-muted"><span className="font-semibold">PR</span> = Power rank (points per player, last 3 weeks)</span>
       </div>
     </div>
   );

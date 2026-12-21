@@ -64,16 +64,16 @@ function GameCard({ game }: { game: NBAGame }) {
   );
 }
 
-export default function NBAScoreboard({ games }: { games: NBAGame[] }) {
+export default function NBAScoreboard({ games }: { games: NBAGame[] | null }) {
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'short', month: 'short', day: 'numeric',
   });
 
-  if (games.length === 0) {
+  if (!games || games.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-surface px-4 py-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-1">NBA Today</p>
-        <p className="text-[13px] text-muted">No games scheduled.</p>
+        <p className="text-[13px] text-muted">{games ? 'No games scheduled.' : 'Could not load games. Try again in a few minutes.'}</p>
       </div>
     );
   }

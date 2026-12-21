@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeAnalysis, shortWeekNote } from '../analysis';
+import { computeAnalysis, pointsPerPlayer, shortWeekNote } from '../analysis';
 import type { MatchupDepthRow } from '../types';
 
 function row(teamId: string, week: number, teamScore: number, totalPlayers: number, opponentScore: number, days = [5, 5]): MatchupDepthRow {
@@ -25,6 +25,10 @@ describe('computeAnalysis', () => {
 
   it('luck is wins minus deserved wins, with the value a week ago', () => {
     expect(team('A')).toMatchObject({ wins: 1, expectedWins: 1, luck: 0, lastWeekLuck: 0 });
+  });
+
+  it('leaves weeks with no roster data out of points per player', () => {
+    expect(pointsPerPlayer([row('A', 1, 1000, 10, 0), { ...row('A', 2, 900, 1, 0), totalPlayers: 0 }])).toBe(100);
   });
 
   it('sorts teams by average weekly score and keeps every week for the form line', () => {

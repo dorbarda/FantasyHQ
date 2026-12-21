@@ -37,12 +37,12 @@ interface TeamSummary {
 }
 
 function buildTeamSummaries(rows: MatchupDepthRow[]): TeamSummary[] {
-  const map: Record<string, { scorePPs: number[]; efficiencies: number[]; players: number[]; scores: number[]; wins: number; losses: number }> = {};
+  const map: Record<string, { rows: MatchupDepthRow[]; efficiencies: number[]; players: number[]; scores: number[]; wins: number; losses: number }> = {};
 
   for (const r of rows) {
     const key = ownerFirst(r.ownerName);
-    if (!map[key]) map[key] = { scorePPs: [], efficiencies: [], players: [], scores: [], wins: 0, losses: 0 };
-    if (r.scorePP > 0)    map[key].scorePPs.push(r.scorePP);
+    if (!map[key]) map[key] = { rows: [], efficiencies: [], players: [], scores: [], wins: 0, losses: 0 };
+    map[key].rows.push(r);
     if (r.efficiency > 0) map[key].efficiencies.push(r.efficiency);
     if (r.totalPlayers > 0) map[key].players.push(r.totalPlayers);
     map[key].scores.push(r.teamScore);
@@ -55,7 +55,7 @@ function buildTeamSummaries(rows: MatchupDepthRow[]): TeamSummary[] {
     const weeks = d.wins + d.losses;
     return {
       owner,
-      avgScorePP:    Math.round(avg(d.scorePPs) * 10) / 10,
+      avgScorePP:    Math.round(pointsPerPlayer(d.rows) * 10) / 10,
       avgEfficiency: Math.round(avg(d.efficiencies) * 1000) / 1000,
       avgPlayers:    Math.round(avg(d.players) * 10) / 10,
       avgScore:      Math.round(avg(d.scores) * 10) / 10,
@@ -213,18 +213,19 @@ function PlayersLineChart({
 // ─── Team Season Summary Bars ─────────────────────────────────────────────────
 
 import { BarChart, Bar } from 'recharts';
+import { pointsPerPlayer } from '@/lib/analysis';
 
 function TeamSummaryChart({ summaries }: { summaries: TeamSummary[] }) {
   const data = summaries.map(s => ({
     owner: s.owner,
-    'Avg Score/PP': s.avgScorePP,
+    'Score/PP': s.avgScorePP,
     'Win %': s.winRate,
   }));
 
   return (
     <div className="bg-surface border border-border rounded-xl p-5">
       <h3 className="text-[13px] font-bold text-foreground mb-1">Season Ranking</h3>
-      <p className="text-[11px] text-muted mb-4">Avg Score/PP · Win % — sorted by Score/PP</p>
+      <p className="text-[11px] text-muted mb-4">Score/PP (all points ÷ all players) · Win % — sorted by Score/PP</p>
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={data} layout="vertical" margin={{ top: 4, right: 48, left: 8, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" horizontal={false} />
@@ -232,7 +233,7 @@ function TeamSummaryChart({ summaries }: { summaries: TeamSummary[] }) {
           <YAxis type="category" dataKey="owner" tick={{ fontSize: 10, fill: 'var(--foreground-secondary)' }} width={70} />
           <Tooltip contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid var(--border)' }} />
           <Legend wrapperStyle={{ fontSize: 10 }} />
-          <Bar dataKey="Avg Score/PP" fill="#6366F1" radius={[0, 4, 4, 0]} />
+          <Bar dataKey="Score/PP" fill="#6366F1" radius={[0, 4, 4, 0]} />
           <Bar dataKey="Win %" fill="#10B981" radius={[0, 4, 4, 0]} />
         </BarChart>
       </ResponsiveContainer>
@@ -317,7 +318,7 @@ function PlayersScorePPScatter({ rows }: { rows: MatchupDepthRow[] }) {
     }));
 
   const avgPlayers = data.length ? data.reduce((s, d) => s + d.x, 0) / data.length : 0;
-  const avgScorePP = data.length ? data.reduce((s, d) => s + d.y, 0) / data.length : 0;
+  const avgScorePP = pointsPerPlayer(rows);
 
   return (
     <div className="bg-surface border border-border rounded-xl p-5">

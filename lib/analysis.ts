@@ -52,6 +52,13 @@ export interface Analysis {
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 const mean = (values: number[]) => (values.length ? sum(values) / values.length : 0);
 
+/** All points ÷ all players who played. Weeks with no roster data are left out of both. */
+export function pointsPerPlayer(rows: MatchupDepthRow[]): number {
+  const counted = rows.filter(r => r.totalPlayers > 0);
+  const players = sum(counted.map(r => r.totalPlayers));
+  return players > 0 ? sum(counted.map(r => r.teamScore)) / players : 0;
+}
+
 export function computeAnalysis(rows: MatchupDepthRow[]): Analysis | null {
   const done = rows.filter(r => r.won !== null);
   if (done.length === 0) return null;
@@ -71,7 +78,6 @@ export function computeAnalysis(rows: MatchupDepthRow[]): Analysis | null {
     const average = mean(scores);
     const best = mine.reduce((a, b) => (b.teamScore > a.teamScore ? b : a));
     const worst = mine.reduce((a, b) => (b.teamScore < a.teamScore ? b : a));
-    const players = sum(mine.map(r => r.totalPlayers));
     const wins = mine.filter(r => r.won).length;
     const expectedWins = expected(teamId, weeks);
     const earlier = weeks.filter(w => w < latest);
@@ -88,7 +94,7 @@ export function computeAnalysis(rows: MatchupDepthRow[]): Analysis | null {
       worstWeek: worst.matchupPeriod,
       swing: Math.sqrt(mean(scores.map(s => (s - average) ** 2))),
       playersPerDay: mean(mine.map(r => r.totalPlayers / (r.dailyPlayers.length || 1))),
-      perPlayer: players > 0 ? sum(scores) / players : 0,
+      perPlayer: pointsPerPlayer(mine),
       pointsFor: sum(scores),
       pointsAgainst: sum(mine.map(r => r.opponentScore)),
       expectedWins,

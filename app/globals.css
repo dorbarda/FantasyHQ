@@ -1,9 +1,12 @@
-@import '@fontsource/rubik/400.css';
-@import '@fontsource/rubik/500.css';
-@import '@fontsource/rubik/600.css';
-@import '@fontsource/rubik/700.css';
-@import '@fontsource/rubik/800.css';
-@import '@fontsource/rubik/900.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/heebo/400.css';
+@import '@fontsource/heebo/500.css';
+@import '@fontsource/heebo/700.css';
+@import '@fontsource/heebo/800.css';
 
 @tailwind base;
 @tailwind components;
@@ -24,9 +27,9 @@
    ──────────────────────────────────────────────────────────────────────────── */
 
 :root {
---background:#B9C6D2; --surface:#FFFFFF; --surface-secondary:#EDF1F5; --border:#D3DBE3; --border-strong:#AAB8C6;
---foreground:#13233A; --foreground-strong:#22344F; --foreground-secondary:#2E405A; --foreground-tertiary:#36475F; --foreground-muted:#3F4F66;
---panel:#13233A; --panel-secondary:#24395A; --panel-border:#24395A; --panel-text:#D5DEE9; --panel-text-muted:#A8B8CB; --panel-text-strong:#FFFFFF;
+--background:#F2F8F8; --surface:#FFFFFF; --surface-secondary:#EBF4F4; --border:#D6E6E6; --border-strong:#A9C6C6;
+--foreground:#0F2A30; --foreground-strong:#1A3B42; --foreground-secondary:#2A474E; --foreground-tertiary:#334F56; --foreground-muted:#45626A;
+--panel:#0E3A42; --panel-secondary:#1A525C; --panel-border:#1A525C; --panel-text:#D5E9E9; --panel-text-muted:#A3C4C6; --panel-text-strong:#FFFFFF;
 --accent:#F4B63A; --accent-hover:#FFC85A; --accent-light:#FCE9BF; --accent-text:#6E4A00;
 --positive:#0F9D6E; --positive-strong:#056247; --positive-bright:#34D399; --positive-surface:#DCFCE7; --positive-text:#14532D;
 --negative:#D93636; --negative-bright:#F87171; --negative-surface:#FDECEC; --negative-text:#7F1D1D;
@@ -34,23 +37,23 @@
 --info:#2F6DA8; --info-bright:#8FC0EA; --info-surface:#E4EEF7;
 --gold:#E0A400; --gold-surface:#FCF0C3; --silver:#94A3B8; --bronze:#FDBA74; --bronze-surface:#FBEFE3; --gold-text:#7A5300; --silver-text:#46566C; --bronze-text:#8A3B0C;
 /* Stickers: the winning side is hot (mustard), the other cold (blue). */
---hot:#F4B63A; --cold:#93B7D3; --neutral-pic:#DCE4EB; --on-pic:#13233A; --card-shadow:#8A9CAE; --on-page:#13233A;
+--hot:#F4B63A; --cold:#8ECBC6; --neutral-pic:#DCEAEA; --on-pic:#0F2A30; --card-shadow:#D3E4E4; --on-page:#0F2A30;
 /* One-hue scale: higher than the other teams that week = hotter. */
 --heat-1:#FFF4D9; --heat-2:#FBE0A4; --heat-3:#F8C964; --heat-4:#EDA422;
 --wp-left:#A8701C; --wp-right:#2F6DA8;
 }
 
 :root[data-theme="dark"] {
---background:#22344C; --surface:#172538; --surface-secondary:#1E2F47; --border:#31476A; --border-strong:#46618A;
+--background:#0B1D21; --surface:#122A30; --surface-secondary:#18353C; --border:#234850; --border-strong:#356670;
 --foreground:#EEF3F9; --foreground-strong:#D7E0EB; --foreground-secondary:#C5D1E0; --foreground-tertiary:#B7C5D6; --foreground-muted:#ABBACD;
---panel:#101C2E; --panel-secondary:#24395A; --panel-border:#24395A; --panel-text:#D5DEE9; --panel-text-muted:#A8B8CB; --panel-text-strong:#FFFFFF;
+--panel:#08262C; --panel-secondary:#1A525C; --panel-border:#1A525C; --panel-text:#D5E9E9; --panel-text-muted:#A3C4C6; --panel-text-strong:#FFFFFF;
 --accent:#F4B63A; --accent-hover:#FFC85A; --accent-light:rgba(244,182,58,0.2); --accent-text:#F8C964;
 --positive:#34D399; --positive-strong:#5EE0AE; --positive-bright:#6EE7B7; --positive-surface:rgba(52,211,153,0.16); --positive-text:#A7F3D0;
 --negative:#F87171; --negative-bright:#FCA5A5; --negative-surface:rgba(248,113,113,0.16); --negative-text:#FECACA;
 --warning:#FBBF24; --warning-bright:#FCD34D; --warning-surface:rgba(251,191,36,0.16); --warning-text:#FDE68A;
 --info:#8FC0EA; --info-bright:#B5D6F2; --info-surface:rgba(143,192,234,0.16);
 --gold:#FACC15; --gold-surface:rgba(250,204,21,0.16); --silver:#94A3B8; --bronze:#FDBA74; --bronze-surface:rgba(253,186,116,0.14); --gold-text:#FDE047; --silver-text:#D7E0EB; --bronze-text:#FDBA74;
---hot:#F4B63A; --cold:#93B7D3; --neutral-pic:#DCE4EB; --on-pic:#13233A; --card-shadow:#0C1626; --on-page:#FFFFFF;
+--hot:#F4B63A; --cold:#8ECBC6; --neutral-pic:#DCEAEA; --on-pic:#0F2A30; --card-shadow:#051114; --on-page:#FFFFFF;
 --heat-1:#3B3A36; --heat-2:#5C4A24; --heat-3:#7E5C14; --heat-4:#9A6700;
 --wp-left:#E0A030; --wp-right:#7FB4E0;
 }
@@ -64,8 +67,8 @@
   .type-page-title {
     font-size: 36px;
     line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.035em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   @media (min-width: 640px) {
@@ -78,13 +81,14 @@
   }
   .type-section-label {
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--foreground);
   }
   /* A white card with a hard shadow, like a sticker in an album. */
   .sticker {
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 6px;
     box-shadow: 0 2px 0 var(--card-shadow);
@@ -92,6 +96,7 @@
   /* A "checklist sheet": dense lists and tables, dark title bar. */
   .sheet {
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 0 var(--card-shadow);
@@ -99,7 +104,7 @@
   main .bg-surface.border.rounded-lg,
   main .bg-surface.border.rounded-xl,
   main .bg-surface.border.rounded-2xl {
-    border-color: transparent;
+    border-color: var(--border);
     box-shadow: 0 2px 0 var(--card-shadow);
   }
   .sheet-head {
@@ -110,7 +115,7 @@
     background: var(--panel);
     color: #fff;
     padding: 10px 14px;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 15px;
   }
   .type-stat {
@@ -121,7 +126,7 @@
   /* Hebrew display text (award names). Pair with dir="rtl" on the same
      element so adjacent numbers and punctuation don't reorder. */
   .type-he {
-    font-family: 'Rubik', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700;
     letter-spacing: 0;
   }
@@ -130,7 +135,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Rubik', sans-serif;
+  font-family: 'Inter', 'Heebo', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

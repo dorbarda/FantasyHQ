@@ -24,6 +24,8 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Heaviest weights are capped: 900 was hard to read, especially at small sizes.
+      fontWeight: { extrabold: "700", black: "800" },
       colors: {
         // Surfaces
         background: token("--background"),

@@ -27,8 +27,10 @@ const fmtChange = (c: number) => `${c > 0 ? '▲' : '▼'} ${Math.abs(c).toFixed
 
 /** ▲/▼ change label at the outer end of each bar. */
 function ChangeLabel(props: any) {
-  const { x, y, width, height, index, entries } = props;
-  const e: LuckDeltaEntry | undefined = entries[index];
+  // Match by name, not by index: recharts draws no bar for a delta of exactly 0,
+  // which shifts the index of every bar below it.
+  const { x, y, width, height, value, entries } = props;
+  const e: LuckDeltaEntry | undefined = entries.find((d: LuckDeltaEntry) => d.ownerName === value);
   if (!e || e.change == null || Math.abs(e.change) < 0.05) return null;
   const left = Math.min(x, x + width);
   const right = Math.max(x, x + width);
@@ -112,7 +114,7 @@ export default function LuckDeltaChart({ entries }: Props) {
             );
           }}
         />
-        <Bar dataKey="luckDelta" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+        <Bar dataKey="luckDelta" minPointSize={2} radius={[0, 4, 4, 0]} isAnimationActive={false}>
           {sorted.map((entry) => (
             <Cell
               key={entry.ownerName}
@@ -120,7 +122,7 @@ export default function LuckDeltaChart({ entries }: Props) {
               fillOpacity={0.85}
             />
           ))}
-          <LabelList dataKey="luckDelta" content={(p: any) => <ChangeLabel {...p} entries={sorted} />} />
+          <LabelList dataKey="ownerName" content={(p: any) => <ChangeLabel {...p} entries={sorted} />} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>

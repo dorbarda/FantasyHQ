@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
+import Logo from './Logo';
 import { TRADES_PUBLIC } from '@/lib/trades-launch';
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -243,7 +243,7 @@ function DesktopSidebar({ pathname }: { pathname: string }) {
     <aside className="hidden md:flex fixed top-0 left-0 h-screen w-[220px] bg-panel border-r border-panel-border flex-col z-50 overflow-y-auto">
       {/* Logo */}
       <div className="px-4 py-5 border-b border-panel-border shrink-0">
-        <Image src="/logo.png" alt="Fantasy HQ" width={140} height={52} className="object-contain" priority />
+        <Logo size={40} onPanel />
       </div>
 
       {/* Nav */}
@@ -306,7 +306,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       {/* Top bar */}
       <header className="md:hidden fixed top-0 left-0 right-0 h-14 bg-panel border-b border-panel-border flex items-center justify-between px-4 z-50">
         <Link href="/">
-          <Image src="/logo.png" alt="Fantasy HQ" width={100} height={38} className="object-contain" priority />
+          <Logo size={32} onPanel />
         </Link>
         <div className="flex items-center gap-1">
         <ThemeToggle compact />
@@ -334,7 +334,7 @@ function MobileNav({ pathname }: { pathname: string }) {
       <div className={`md:hidden fixed top-0 right-0 h-full w-[280px] bg-panel border-l border-panel-border z-[70] flex flex-col transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         {/* Drawer header */}
         <div className="flex items-center justify-between px-4 py-4 border-b border-panel-border">
-          <Image src="/logo.png" alt="Fantasy HQ" width={100} height={38} className="object-contain" />
+          <Logo size={32} onPanel />
           <button
             onClick={() => setOpen(false)}
             className="p-2 rounded-md hover:bg-white/5 text-panel-text transition-colors"

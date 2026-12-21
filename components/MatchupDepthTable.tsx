@@ -5,15 +5,15 @@ import type { MatchupDepthData } from '@/lib/types';
 function heatColor(value: number, min: number, max: number): string {
   if (max === min) return '';
   const pct = (value - min) / (max - min);
-  if (pct >= 0.7) return 'bg-positive-bright/10 text-positive-bright';
+  if (pct >= 0.7) return 'bg-positive-surface text-positive-text';
   if (pct >= 0.4) return 'bg-surface-secondary text-muted';
-  return 'bg-negative-bright/8 text-negative-bright';
+  return 'bg-negative-surface text-negative-text';
 }
 
 function WL({ won }: { won: boolean | null }) {
   if (won === null) return <span className="text-secondary text-[11px]">—</span>;
   return (
-    <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${won ? 'bg-positive-bright/15 text-positive-bright' : 'bg-negative-bright/10 text-negative-bright'}`}>
+    <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${won ? 'bg-positive-surface text-positive-text' : 'bg-negative-surface text-negative-text'}`}>
       {won ? 'W' : 'L'}
     </span>
   );
@@ -36,13 +36,6 @@ export default function MatchupDepthTable({ data }: Props) {
       </div>
     );
   }
-
-  const allTotals     = rows.map(r => r.totalPlayers);
-  const allScorePP    = rows.map(r => r.scorePP);
-  const allEfficiency = rows.map(r => r.efficiency);
-  const minTotal = Math.min(...allTotals), maxTotal = Math.max(...allTotals);
-  const minSPP   = Math.min(...allScorePP), maxSPP   = Math.max(...allScorePP);
-  const minEff   = Math.min(...allEfficiency), maxEff = Math.max(...allEfficiency);
 
   const dayLabels = Array.from({ length: daysPerMatchup }, (_, i) => `D${i + 1}`);
 
@@ -69,6 +62,12 @@ export default function MatchupDepthTable({ data }: Props) {
           <tbody>
             {[...completedPeriods].reverse().map(period => {
               const periodRows = rows.filter(r => r.matchupPeriod === period);
+              // Colours compare teams inside this week only, so a short or
+              // heavy NBA week does not tint every team the same way.
+              const range = (values: number[]) => [Math.min(...values), Math.max(...values)] as const;
+              const [minTotal, maxTotal] = range(periodRows.map(r => r.totalPlayers));
+              const [minSPP, maxSPP] = range(periodRows.map(r => r.scorePP));
+              const [minEff, maxEff] = range(periodRows.map(r => r.efficiency));
               return periodRows.map((row, rowIdx) => (
                 <tr
                   key={`${period}-${row.teamId}`}
@@ -95,7 +94,7 @@ export default function MatchupDepthTable({ data }: Props) {
                   {/* Daily player counts */}
                   {Array.from({ length: daysPerMatchup }, (_, i) => {
                     const val = row.dailyPlayers[i] ?? 0;
-                    const allVals = rows.flatMap(r => r.dailyPlayers[i] ?? 0);
+                    const allVals = periodRows.map(r => r.dailyPlayers[i] ?? 0);
                     const mn = Math.min(...allVals), mx = Math.max(...allVals);
                     return (
                       <td key={i} className="px-1 py-2 text-center">
@@ -164,8 +163,8 @@ export default function MatchupDepthTable({ data }: Props) {
         <span><strong>Score/PP</strong> = Team Score ÷ Players Played</span>
         <span><strong>Efficiency</strong> = Score/PP ÷ Players Played</span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 rounded bg-positive-bright/20" /> high
-          <span className="inline-block w-3 h-3 rounded bg-negative-bright/10 ml-1" /> low
+          <span className="inline-block w-3 h-3 rounded bg-positive-surface" /> high in that week
+          <span className="inline-block w-3 h-3 rounded bg-negative-surface ml-1" /> low in that week
         </span>
         {rows.some(r => r.totalPlayers === 0) && (
           <span className="text-warning-bright">— = per-day roster data unavailable (team totals still shown)</span>

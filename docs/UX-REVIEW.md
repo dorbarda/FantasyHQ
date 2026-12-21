@@ -128,7 +128,7 @@ Surprises & busts (top 3, "show all")
 **Job:** where am I, and am I in the playoffs?
 
 - 🔴 Names, power rank and streak are broken (items 1 and 3 above).
-- 🟠 Add a playoff line after 6th place, and a "games back" column.
+- 🟠 Add a playoff line after 8th place, and a "games back" column.
 - 🟠 On desktop there is a big empty gap between the name and the numbers. Fill
   it with points against, last 5 results and this week's opponent.
 - 🟠 The phone Top 10 Players table shows only the first letter of names. Hide
@@ -140,7 +140,7 @@ Phone:
 1  (o) Inglourious Basterds    8–1
        Omer R. · 12,776        W3 *
 ------------ playoff line ------------
-7  (o) Team Miller             4–5
+9  (o) Flint Tropics 70's      3–6
 * streak is an example, not real data
 ```
 
@@ -285,10 +285,12 @@ Phone:
 4. **Data pages:** Analysis, Depth, Draft, Moves.
 5. **History pages:** Teams, Records, History, Playoffs.
 
-## 5. Questions for Dor
+## 5. Decisions (21 Dec 2026)
 
-1. What are the correct league rules (scoring, playoff weeks, prizes, move limit)?
-2. Do 6 teams still go to the playoffs? The playoff line depends on it.
-3. Which name do we keep: "shaqtin hq" or "Fantasy HQ"?
-4. Should "fake 23" move to "Past teams"?
-5. Is the Depth efficiency formula what you want?
+| Question | Answer | Status |
+|---|---|---|
+| League rules | From the ESPN league settings | Rules page updated. Prizes and code of conduct are not in ESPN, still to confirm |
+| Playoff teams | **8** (round 1 is 2 weeks) | Playoff line in Standings goes after 8th place |
+| Name | **Fantasy HQ** | New wordmark, readable on dark |
+| "fake 23" | Move to "Past teams" | Done on Teams |
+| Depth efficiency | Keep the formula, colour inside each week | Done |

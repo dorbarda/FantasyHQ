@@ -1,70 +1,76 @@
 {
-  "lastUpdated": "October 2024",
+  "lastUpdated": "December 2026",
   "sections": [
     {
       "title": "League Format",
       "rules": [
-        "10-team private league on ESPN Fantasy Basketball.",
-        "Head-to-head (H2H) Each Category scoring format — 9 categories per week.",
-        "Regular season runs from Week 1 through Week 21.",
-        "Top 6 teams qualify for playoffs (Weeks 22–24).",
-        "Each week matchup runs Monday through Sunday."
+        "10-team private league on ESPN Fantasy Basketball, in two divisions (East and West).",
+        "Head-to-head points: the team with more fantasy points wins the week.",
+        "18 regular season matchups, 1 week each.",
+        "8 teams qualify for the playoffs.",
+        "Matchup tie breaker: blocks (BLK)."
       ]
     },
     {
-      "title": "Scoring Categories",
+      "title": "Scoring",
       "rules": [
-        "Points (PTS)",
-        "Rebounds (REB)",
-        "Assists (AST)",
-        "Steals (STL)",
-        "Blocks (BLK)",
-        "3-Pointers Made (3PM)",
-        "Field Goal % (FG%) — minimum 15 attempts",
-        "Free Throw % (FT%) — minimum 10 attempts",
-        "Turnovers (TO) — lower is better"
+        "Points (PTS): +1",
+        "Field goals made (FGM): +2",
+        "Field goals attempted (FGA): −1",
+        "Free throws made (FTM): +1",
+        "Free throws attempted (FTA): −1",
+        "Three-pointers made (3PM): +1",
+        "Rebounds (REB): +1",
+        "Assists (AST): +2",
+        "Steals (STL): +4",
+        "Blocks (BLK): +4",
+        "Turnovers (TO): −2",
+        "Ejections (EJ): −5",
+        "Technical fouls (TF): −2",
+        "Triple-double (TD): +5",
+        "Quadruple-double (QD): +100"
       ]
     },
     {
       "title": "Roster",
       "rules": [
-        "13 active roster spots per team.",
-        "Positions: PG, SG, SF, PF, C, G, F, UTIL, UTIL, BN, BN, BN, BN.",
-        "2 Injured Reserve (IR) spots available.",
+        "13 roster spots: 10 starters and 3 bench.",
+        "Starters: PG, SG, SF, PF, C, G, F and 3 UTIL.",
+        "2 Injured Reserve (IR) spots.",
         "A player placed on IR must have official IR/IL status.",
-        "Daily lineup changes allowed — lock at game start time."
+        "Daily lineup changes; each player locks at the scheduled start of his game.",
+        "No games-played limit."
       ]
     },
     {
       "title": "Draft",
       "rules": [
-        "Live snake draft before the season starts.",
-        "Draft order determined by reverse standings from previous season.",
-        "New managers (first season) pick randomly within the bottom half.",
-        "13 rounds, 10 picks per round = 130 total picks.",
-        "Each pick has a 120-second clock during live draft."
+        "Snake draft, 13 rounds, 130 picks.",
+        "Draft order is set by the League Manager.",
+        "2 minutes per pick.",
+        "Draft picks cannot be traded.",
+        "2026-27 draft: October 17, 2026. No keepers."
       ]
     },
     {
       "title": "Transactions & Waivers",
       "rules": [
-        "Waiver claims process every Wednesday morning at 5:00 AM.",
-        "Waiver priority resets using Continual Rolling List (CRL) order.",
-        "Free agents (post-waiver) can be picked up at any time.",
-        "Maximum 100 transactions per season per team.",
-        "Trades must be accepted within 48 hours or they expire.",
-        "2-day trade review period — league can veto by majority vote."
+        "Player pickups use waivers, with a 1-day waiver period.",
+        "Waiver order resets every week to the inverse order of the standings.",
+        "Up to 7 acquisitions per 7-day matchup; no season limit.",
+        "No limit on the number of trades.",
+        "1-day trade review period; 4 votes veto a trade.",
+        "Trade deadline: March 8, 2027 at 12:00 (GMT+2)."
       ]
     },
     {
       "title": "Playoffs",
       "rules": [
-        "Top 6 teams enter playoffs after Week 21.",
-        "Seeds 1 and 2 receive a first-round bye.",
-        "Bracket: (3v6) and (4v5) in Week 22, winners face 1 and 2 in Week 23.",
-        "Championship in Week 24.",
-        "Playoff seeding determined by regular season record, then total points.",
-        "No trades allowed after Week 19 (trade deadline)."
+        "8 teams. Seeding tie breaker: total points for.",
+        "Quarter-finals last 2 weeks.",
+        "Semi-finals and final last 1 week each.",
+        "No reseeding between rounds.",
+        "The teams outside the playoffs play a consolation ladder."
       ]
     },
     {

@@ -50,6 +50,18 @@ export default async function TeamsPage() {
     };
   });
 
+  // Current = played in the newest season on record; everyone else is past.
+  // Without game data (an older snapshot) everyone counts as current.
+  const games = records.matchups ?? [];
+  const latestYear = Math.max(...games.map(m => m.year));
+  const currentOwners = new Set(
+    games.filter(m => m.year === latestYear).flatMap(m => [m.home.ownerName, m.away.ownerName])
+  );
+  const current = teams.filter(t => !games.length || currentOwners.has(t.ownerName));
+  const past = teams.filter(t => !current.includes(t));
+  const groups = [{ title: null, list: current }, { title: 'Past teams', list: past }]
+    .filter(g => g.list.length > 0);
+
   return (
     <div className="min-h-screen bg-background px-4 sm:px-6 lg:px-8 py-6">
       {/* Header */}
@@ -57,7 +69,7 @@ export default async function TeamsPage() {
         <div>
           <h1 className="type-page-title text-foreground">Teams</h1>
           <p className="type-page-subtitle mt-1">
-            {teams.length} franchises · select a team to view their profile
+            {current.length} active teams · select a team to view their profile
           </p>
         </div>
         <Link
@@ -74,8 +86,11 @@ export default async function TeamsPage() {
       </div>
 
       {/* Team grid */}
+      {groups.map(group => (
+      <section key={group.title ?? 'current'} className="mb-8">
+      {group.title && <h2 className="type-section-label mb-3">{group.title}</h2>}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        {teams.map(team => (
+        {group.list.map(team => (
           <Link
             key={team.slug}
             href={`/teams/${team.slug}`}
@@ -127,6 +142,8 @@ export default async function TeamsPage() {
           </Link>
         ))}
       </div>
+      </section>
+      ))}
     </div>
   );
 }

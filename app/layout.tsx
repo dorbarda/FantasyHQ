@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     description: 'Private NBA fantasy basketball league dashboard',
     url: BASE_URL,
     siteName: 'Fantasy HQ',
-    images: [{ url: '/logo.png' }],
+    images: [{ url: '/logo-mark.png' }],
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Fantasy HQ',
     description: 'Private NBA fantasy basketball league dashboard',
-    images: ['/logo.png'],
+    images: ['/logo-mark.png'],
   },
 };
 

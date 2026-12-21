@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { hasEspnCredentials, getMatchups } from '@/lib/espn';
+import Logo from '@/components/Logo';
 import matchupsJson from '@/data/matchups.json';
 import type { MatchupsData } from '@/lib/types';
 import OwnerAvatar from '@/components/OwnerAvatar';
@@ -244,7 +244,7 @@ export default async function HomePage() {
       {/* Header */}
       <div className="px-4 sm:px-6 pt-6 pb-4">
         <div className="flex items-center gap-4">
-          <Image src="/logo.png" alt="Fantasy HQ" width={160} height={60} className="object-contain" priority />
+          <Logo size={44} />
           <div className="h-8 w-px bg-border" />
           <div>
             <p className="text-[13px] font-semibold text-foreground">

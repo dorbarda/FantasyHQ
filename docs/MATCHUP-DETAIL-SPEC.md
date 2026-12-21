@@ -26,7 +26,7 @@ Logos, team names, owners, records. Score row:
 
 | State | Score shows |
 | --- | --- |
-| Not started | Our projected points |
+| Not started | Our projected points, from today's rosters (so they agree with the win %) |
 | Live | Actual points (big) + start-of-week projection (small) |
 | Final | Actual points, winner in bold, + "Projected at start: X – Y" |
 
@@ -80,7 +80,9 @@ Up to 3 short notes, built from the numbers above. Examples of the kinds of note
 
 Built: `lib/week-projections.ts` (logic + tests), `scripts/freeze-week-projections.mts`,
 Action `week-projections.yml` — Sundays 17:00 UTC (19:00/20:00 Israel) + 20:00 UTC
-catch-up. Picks the next week that hasn't started; never overwrites.
+catch-up. Picks the week starting today or tomorrow, only before its first game
+(a late GitHub run on Monday must not freeze the week after); never overwrites.
+Week 10 (2026-27) was frozen a week early that way and re-frozen on 2026-12-21, before its first game.
 Week 1 (2026-27) was frozen on 2026-10-19, the day before opening night.
 
 ## 5. Win probability (card chart)
@@ -125,7 +127,7 @@ is computed on the first run after all its games are over, then kept.
 1. ~~Projection logic + Sunday freeze job.~~ Done. Reuse it for suggestions #1–#2.
 2. ~~Pop-up on `/matchups` reading the frozen file + live ESPN scores.~~ Done
    (`components/MatchupGrid.tsx`, `components/MatchupDetail.tsx`). Cards before
-   kick-off now show the frozen projection, and Battle of the Week uses it.
+   kick-off show today's projection (the frozen one if ESPN fails), and Battle of the Week uses it.
    Not yet: "Games left" tile, all-time H2H, your team on the left (needs to know who's viewing).
 3. ~~Fill `actual` when a week ends.~~ Done — the daily snapshot Action runs
    `freeze-week-projections.mts --results-only` every morning and fills final

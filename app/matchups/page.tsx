@@ -36,15 +36,18 @@ export default async function MatchupsPage({
     data = matchupsJson as MatchupsData;
   }
 
-  // Start-of-week numbers frozen on Sunday. Before games start they are the
-  // projection on the cards too — ESPN's live projection is 0 until then.
+  // Start-of-week numbers frozen on Sunday.
   // A future week has no frozen file yet: preview it from today's rosters.
   const isFutureWeek = data.week > data.currentWeek;
   const frozen = readWeekProjection(data.week) ?? (isFutureWeek ? await previewWeekProjection(data.week) : null);
+  // Until a matchup starts, its card and pop-up show today's projection, not the
+  // frozen one: the win % follows today's rosters, and the two must agree.
+  const waiting = !isFutureWeek && data.matchups.some(m => !m.isLive && !m.isFinal);
+  const current = waiting ? await previewWeekProjection(data.week, true) : null;
   const daily = isFutureWeek ? null : readWeekDaily(data.week);
   const details: Record<string, MatchupDetailData> = {};
   for (const m of data.matchups) {
-    const projection = findMatchupProjection(frozen, espnId(m.home.teamId), espnId(m.away.teamId));
+    const projection = findMatchupProjection(m.isLive || m.isFinal ? frozen : current ?? frozen, espnId(m.home.teamId), espnId(m.away.teamId));
     details[m.id] = {
       projection,
       notes: projection ? watchNotes(projection.home, projection.away) : [],

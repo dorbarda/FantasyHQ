@@ -241,6 +241,31 @@ export function projectRestOfWeek(
   };
 }
 
+/**
+ * The week the Sunday job should freeze now: the one starting today or
+ * tomorrow (US day) whose first game hasn't tipped off. Null when there is
+ * none — GitHub can run the job hours late, and on a Monday "the next week
+ * that hasn't started" is a whole week too early.
+ */
+export function weekToFreeze(
+  weeks: Record<number, number[]>,
+  schedules: ProTeamSchedule[],
+  nowMs: number,
+): number | null {
+  const index = buildDateIndex(schedules);
+  const today = nbaDate(nowMs);
+  const tomorrow = nbaDate(nowMs + 86_400_000);
+  for (const week of Object.keys(weeks).map(Number).sort((a, b) => a - b)) {
+    const first = index.dateFor(weeks[week][0]);
+    if (first !== today && first !== tomorrow) continue;
+    const days = new Set(weeks[week]);
+    const started = schedules.some(s => s.games.some(g =>
+      days.has(g.scoringPeriodId) && g.dateMs !== null && g.dateMs <= nowMs));
+    if (!started) return week;
+  }
+  return null;
+}
+
 /** All of one week's head-to-head matchups from an ESPN mTeam+mRoster+mMatchup response. */
 export function buildWeekProjection(
   league: any,

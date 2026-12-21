@@ -14,7 +14,8 @@
  * is never overwritten (without --force), because the point is to compare the
  * start-of-week picture with how the week ends. Spec: docs/MATCHUP-DETAIL-SPEC.md.
  *
- * Without --week it picks the next week that hasn't started yet.
+ * Without --week it picks the week starting today or tomorrow, if its first
+ * game hasn't tipped off (weekToFreeze) — never one further ahead.
  * Requires ESPN_S2, SWID, LEAGUE_ID (and SEASON) in the environment or .env.local.
  */
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -43,7 +44,7 @@ if (!ESPN_S2 || !SWID || !LEAGUE_ID) {
 // Import AFTER env is loaded — these modules read process.env at load time.
 const { CURRENT_SEASON } = await import('../lib/season');
 const { getScheduleSeason, weeksOf, buildDateIndex, nbaDate } = await import('../lib/espn-schedule');
-const { buildWeekProjection, fillActuals } = await import('../lib/week-projections');
+const { buildWeekProjection, fillActuals, weekToFreeze } = await import('../lib/week-projections');
 
 const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/${CURRENT_SEASON}` +
   `/segments/0/leagues/${LEAGUE_ID}?view=mTeam&view=mRoster&view=mMatchup`;
@@ -87,13 +88,9 @@ const weeks = weeksOf(season);
 const index = buildDateIndex(season.schedules);
 const today = nbaDate(Date.now());
 
-/** The first week whose first day is after today — next Monday's matchup. */
-const week = weekArg ?? Number(
-  Object.keys(weeks).map(Number).sort((a, b) => a - b)
-    .find(w => (index.dateFor(weeks[w][0]) ?? '') > today)
-);
+const week = weekArg ?? weekToFreeze(weeks, season.schedules, Date.now());
 if (!week || !weeks[week]) {
-  console.log(`⏳ No upcoming week to freeze (today ${today}).`);
+  console.log(`⏳ No week about to start (today ${today}).`);
   process.exit(0);
 }
 

@@ -1228,9 +1228,11 @@ export async function getRules(): Promise<RulesData> {
 /**
  * The raw league with every roster — input for a live week preview
  * (lib/week-projections.ts) when a week hasn't been frozen yet.
+ * `scoringPeriodId`: rosters as of that day (default: ESPN's today).
  */
-export async function getLeagueRosters(): Promise<any> {
-  const league = await espnFetch('?view=mTeam&view=mRoster&view=mMatchup');
+export async function getLeagueRosters(scoringPeriodId?: number): Promise<any> {
+  const league = await espnFetch('?view=mTeam&view=mRoster&view=mMatchup' +
+    (scoringPeriodId ? `&scoringPeriodId=${scoringPeriodId}` : ''));
   await attachInjuryDetails([league], (params, headers) => espnFetch(params, headers));
   return league;
 }

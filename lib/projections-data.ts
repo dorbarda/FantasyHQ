@@ -31,17 +31,19 @@ export function readWeekDaily(week: number, season = CURRENT_SEASON): WeekDaily 
 }
 
 /**
- * A week that hasn't been frozen yet (a future week): the same numbers,
- * computed now from today's rosters. Not saved — rosters can still change.
+ * A week that hasn't started: the same numbers as the frozen file, computed
+ * now from today's rosters. Not saved — rosters can still change.
+ * `asOfFirstDay`: use the rosters of the week's first day, so pickups that
+ * only take effect then count (same as the win % — update-week-daily.mts).
  */
-export async function previewWeekProjection(week: number): Promise<WeekProjection | null> {
+export async function previewWeekProjection(week: number, asOfFirstDay = false): Promise<WeekProjection | null> {
   if (!hasEspnCredentials()) return null;
   try {
     const season = await loadScheduleSeason();
     const scoringPeriods = season ? weeksOf(season)[week] : undefined;
     if (!season || !scoringPeriods?.length) return null;
     const index = buildDateIndex(season.schedules);
-    const league = await getLeagueRosters();
+    const league = await getLeagueRosters(asOfFirstDay ? scoringPeriods[0] : undefined);
     return buildWeekProjection(
       league, week, scoringPeriods, scoringPeriods.map(sp => index.dateFor(sp)!),
       season.schedules, CURRENT_SEASON, new Date().toISOString(),

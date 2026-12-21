@@ -288,7 +288,7 @@ function computeH2H(matchups: SeasonMatchup[]): {
 
 // ─── Hall of Fame ─────────────────────────────────────────────────────────────
 
-function computeHallOfFame(
+export function computeHallOfFame(
   matchups: SeasonMatchup[],
   summaries: SeasonSummary[]
 ): OwnerCareer[] {
@@ -336,7 +336,7 @@ function computeHallOfFame(
       championships,
       totalWins,
       totalLosses,
-      winPct: weekCount > 0 ? Math.round((totalWins / weekCount) * 1000) / 10 : 0,
+      winPct: ownerMatchups.length > 0 ? Math.round((totalWins / ownerMatchups.length) * 1000) / 10 : 0,
       avgWeeklyScore: weekCount > 0 ? Math.round((totalScore / weekCount) * 10) / 10 : 0,
       seasonsPlayed,
       bestSeasonRecord: bestSeason ? `${bestSeason.wins}–${bestSeason.losses}` : '—',

@@ -22,13 +22,13 @@ function TeamRow({
           {team.seed > 0 ? `#${team.seed}` : ''}
         </span>
         <div className="min-w-0">
-          <p className={`text-[13px] font-semibold truncate ${isWinner ? 'text-positive-bright' : 'text-foreground'}`}>
+          <p className={`text-[13px] font-semibold truncate ${isWinner ? 'text-positive-strong' : 'text-foreground'}`}>
             {team.ownerName.split(' ')[0]}
           </p>
           <p className="text-[10px] text-secondary truncate">{team.teamName}</p>
         </div>
       </div>
-      <span className={`text-[14px] font-bold tabular-nums shrink-0 ${isWinner ? 'text-positive-bright' : 'text-foreground'}`}>
+      <span className={`text-[14px] font-bold tabular-nums shrink-0 ${isWinner ? 'text-positive-strong' : 'text-foreground'}`}>
         {team.score > 0 ? team.score.toFixed(1) : '—'}
       </span>
     </div>
@@ -52,7 +52,7 @@ function MatchupCard({ matchup, label }: { matchup: BracketMatchup; label?: stri
     >
       {label && (
         <div className={`px-3 py-1 text-[10px] font-semibold uppercase tracking-widest
-          ${isCurrentRound ? 'bg-accent/10 text-accent' : 'bg-surface-secondary text-muted'}
+          ${isCurrentRound ? 'bg-accent/10 text-accent-text' : 'bg-surface-secondary text-muted'}
         `}>
           {label}
         </div>
@@ -72,7 +72,7 @@ function MatchupCard({ matchup, label }: { matchup: BracketMatchup; label?: stri
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent" />
           </span>
-          <span className="text-[10px] font-semibold text-accent">Live</span>
+          <span className="text-[10px] font-semibold text-accent-text">Live</span>
         </div>
       )}
     </div>
@@ -127,7 +127,7 @@ export default function PlayoffBracket({ data }: { data: PlayoffBracketData }) {
       <div className="flex items-center gap-3 mb-5">
         <h2 className="text-[22px] font-bold tracking-tight text-foreground">Playoff Bracket</h2>
         {data.isPlayoffs && (
-          <span className="flex items-center gap-1.5 text-[12px] font-semibold text-accent">
+          <span className="flex items-center gap-1.5 text-[12px] font-semibold text-accent-text">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
@@ -164,7 +164,7 @@ export default function PlayoffBracket({ data }: { data: PlayoffBracketData }) {
                 <div className="flex items-center pl-4 self-stretch">
                   <div className="flex items-center gap-3 bg-positive-bright/10 border border-positive/30 rounded-lg px-4 py-3">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-widest text-positive-bright">Champion</p>
+                      <p className="text-[11px] font-semibold uppercase tracking-widest text-positive-strong">Champion</p>
                       <p className="text-[15px] font-bold text-foreground">{champion.ownerName.split(' ')[0]}</p>
                       <p className="text-[11px] text-muted">{champion.teamName}</p>
                     </div>
@@ -212,7 +212,7 @@ export default function PlayoffBracket({ data }: { data: PlayoffBracketData }) {
                   <span className="text-secondary font-semibold">#{team.seed}</span>
                   <span className="text-foreground">{team.ownerName.split(' ')[0]}</span>
                   {champion?.teamId === team.teamId && (
-                    <span className="text-[10px] font-semibold text-positive-bright">Champion</span>
+                    <span className="text-[10px] font-semibold text-positive-strong">Champion</span>
                   )}
                 </div>
               ))}

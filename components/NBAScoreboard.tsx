@@ -2,7 +2,7 @@ import type { NBAGame } from '@/lib/types';
 import NbaLogo from '@/components/NbaLogo';
 
 function statusStyle(status: NBAGame['status']) {
-  if (status === 'live') return 'text-positive-bright font-semibold';
+  if (status === 'live') return 'text-positive-strong font-semibold';
   return 'text-secondary';
 }
 
@@ -98,7 +98,7 @@ export default function NBAScoreboard({ games }: { games: NBAGame[] | null }) {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-positive-bright" />
           </span>
-          <span className="text-[11px] font-semibold text-positive-bright">{live.length} game{live.length > 1 ? 's' : ''} live</span>
+          <span className="text-[11px] font-semibold text-positive-strong">{live.length} game{live.length > 1 ? 's' : ''} live</span>
         </div>
       )}
 

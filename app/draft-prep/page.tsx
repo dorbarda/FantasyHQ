@@ -23,12 +23,12 @@ function CountdownCard({ drafted }: { drafted: boolean | null }) {
   if (!prep.draftDate) {
     return (
       <div className="rounded-2xl overflow-hidden bg-panel text-white px-6 py-8 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent mb-2">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent-text mb-2">
           Draft Night
         </p>
         <p className="text-[24px] font-black">Date TBD</p>
         <p className="text-[13px] text-muted mt-2">
-          Commissioner sets it in <code className="text-accent">data/draft-prep.json</code>
+          Commissioner sets it in <code className="text-accent-text">data/draft-prep.json</code>
         </p>
       </div>
     );
@@ -40,7 +40,7 @@ function CountdownCard({ drafted }: { drafted: boolean | null }) {
   if (isDone) {
     return (
       <div className="rounded-2xl overflow-hidden bg-panel text-white px-6 py-8 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent mb-2">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent-text mb-2">
           Draft Night
         </p>
         <p className="text-[24px] font-black">The draft is done ✅</p>
@@ -67,13 +67,13 @@ function CountdownCard({ drafted }: { drafted: boolean | null }) {
 
   return (
     <div className="rounded-2xl overflow-hidden bg-panel text-white px-6 py-8 text-center">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-accent mb-2">
+      <p className="text-[11px] font-semibold uppercase tracking-widest text-accent-text mb-2">
         Draft Night
       </p>
       <p className="text-[48px] font-black leading-none tabular-nums">
         {daysLeft}
       </p>
-      <p className="text-[13px] font-semibold text-accent mt-1">
+      <p className="text-[13px] font-semibold text-accent-text mt-1">
         day{daysLeft !== 1 ? 's' : ''} to go
       </p>
       <p className="text-[14px] text-border mt-4">{dateLabel} · {timeLabel}</p>
@@ -98,7 +98,7 @@ function DraftOrderCard() {
         <div className="divide-y divide-surface-secondary">
           {prep.draftOrder.map((owner, i) => (
             <div key={owner} className="flex items-center gap-3 px-5 py-2.5">
-              <span className="text-[13px] font-black tabular-nums text-accent w-7">#{i + 1}</span>
+              <span className="text-[13px] font-black tabular-nums text-accent-text w-7">#{i + 1}</span>
               <span className="text-[14px] font-semibold text-foreground">{owner}</span>
             </div>
           ))}
@@ -120,7 +120,7 @@ function NotesCard() {
       <ul className="px-5 py-4 flex flex-col gap-2">
         {prep.notes.map((note, i) => (
           <li key={i} className="text-[13px] text-secondary flex gap-2">
-            <span className="text-accent shrink-0">•</span>
+            <span className="text-accent-text shrink-0">•</span>
             {note}
           </li>
         ))}
@@ -172,7 +172,7 @@ function ScoutingGrid() {
             className="bg-surface border border-border rounded-xl px-4 py-4 hover:border-accent transition-colors group"
           >
             <span className="text-[20px]">{link.emoji}</span>
-            <p className="text-[14px] font-bold text-foreground mt-2 group-hover:text-accent transition-colors">
+            <p className="text-[14px] font-bold text-foreground mt-2 group-hover:text-accent-text transition-colors">
               {link.title}
             </p>
             <p className="text-[12px] text-muted mt-0.5">{link.desc}</p>

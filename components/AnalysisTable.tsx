@@ -71,13 +71,13 @@ export default function AnalysisTable({ teams }: { teams: TeamAnalytics[] }) {
 
   const Th = ({ label, sortId, title }: { label: string; sortId: SortKey; title?: string }) => (
     <th
-      className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-widest text-muted cursor-pointer hover:text-accent select-none whitespace-nowrap"
+      className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-widest text-muted cursor-pointer hover:text-accent-text select-none whitespace-nowrap"
       onClick={() => handleSort(sortId)}
       title={title}
     >
       {label}
       {sortKey === sortId && (
-        <span className="ml-1 text-accent">{sortAsc ? '↑' : '↓'}</span>
+        <span className="ml-1 text-accent-text">{sortAsc ? '↑' : '↓'}</span>
       )}
     </th>
   );

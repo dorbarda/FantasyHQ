@@ -14,7 +14,7 @@ export default function SeasonTopWeeklyScores({ scores }: { scores: TopWeeklySco
     <section>
       <p className="type-section-label mb-3">Top 10 Weekly Scores · Players</p>
       <div className="bg-surface border border-border rounded-2xl overflow-hidden">
-        <div className="flex items-center gap-3 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
+        <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
           <span className="w-5 text-right">#</span>
           <span className="flex-1">Player</span>
           <span className="w-9 text-right">Wk</span>
@@ -25,16 +25,16 @@ export default function SeasonTopWeeklyScores({ scores }: { scores: TopWeeklySco
         {scores.map((p, i) => (
           <div
             key={`${p.playerId}-${p.matchupPeriod}`}
-            className="flex items-center gap-3 px-4 py-2.5 border-t border-surface-secondary tabular-nums"
+            className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 border-t border-surface-secondary tabular-nums"
           >
             <span className="w-5 text-right text-[12px] font-bold text-muted">{i + 1}</span>
             <PlayerHeadshot playerId={p.playerId} name={p.playerName} size={32} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 min-w-0">
                 <NbaLogo team={p.proTeam} size={16} />
-                <span className="text-[13px] font-bold text-foreground truncate">{p.playerName}</span>
+                <span className="text-[13px] font-bold text-foreground break-words">{p.playerName}</span>
               </div>
-              <p className="text-[11px] text-secondary truncate">{p.ownerNames.join(' / ')}</p>
+              <p className="text-[11px] text-secondary break-words">{p.ownerNames.join(' / ')}</p>
             </div>
             <Link
               href={`/recap/${p.matchupPeriod}`}

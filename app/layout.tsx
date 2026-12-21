@@ -41,13 +41,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-background text-foreground flex min-h-screen">
+      <body className="bg-background text-foreground min-h-screen">
         <div className="print:hidden">
           <Sidebar />
         </div>
         {/* pt-14 on mobile = space for fixed top bar; md:pt-0 on desktop = no top bar */}
-        {/* pb-16 on mobile = space for bottom nav; md:pb-0 on desktop */}
-        <main className="flex-1 min-w-0 md:ml-[220px] print:ml-0 min-h-screen pt-14 pb-16 md:pt-0 md:pb-0 print:pt-0 print:pb-0">
+        {/* md:pt-16 = the desktop top bar; pb-16 on mobile = the bottom nav */}
+        <main className="max-w-[1280px] mx-auto min-w-0 min-h-screen pt-14 pb-16 md:pt-16 md:pb-0 print:pt-0 print:pb-0">
           {children}
         </main>
         <Analytics />

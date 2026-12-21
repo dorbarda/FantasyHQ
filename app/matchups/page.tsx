@@ -92,7 +92,7 @@ export default async function MatchupsPage({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-positive-bright"></span>
             </span>
-            <span className="text-[12px] font-semibold text-positive-bright">Live</span>
+            <span className="text-[12px] font-semibold text-positive-strong">Live</span>
           </div>
         )}
           <SnapshotRefreshButton />
@@ -100,26 +100,26 @@ export default async function MatchupsPage({
       </div>
 
       {/* Week navigation */}
-      <div className="flex items-center justify-center gap-6 mb-6 bg-surface border border-border rounded-xl px-4 py-3">
+      <div className="flex items-center justify-center gap-6 mb-5">
         {prevWeek ? (
           <Link
             href={`/matchups?week=${prevWeek}`}
-            className="text-[13px] text-secondary hover:text-muted transition-colors inline-flex items-center min-h-[32px] px-2"
+            className="bg-surface rounded-[5px] text-[13px] font-bold text-foreground inline-flex items-center min-h-[36px] px-3"
           >
-            ← Wk {prevWeek}
+            Week {prevWeek}
           </Link>
         ) : (
           <span className="w-14" />
         )}
-        <span className="text-[13px] font-semibold text-muted">
+        <span className="text-[16px] font-extrabold text-on-page">
           Week {data.week}{isCurrentWeek ? ' · Current' : isFutureWeek ? ' · Preview' : ''}
         </span>
         {nextWeek ? (
           <Link
             href={`/matchups?week=${nextWeek}`}
-            className="text-[13px] text-secondary hover:text-muted transition-colors inline-flex items-center min-h-[32px] px-2"
+            className="bg-surface rounded-[5px] text-[13px] font-bold text-foreground inline-flex items-center min-h-[36px] px-3"
           >
-            Wk {nextWeek} →
+            Week {nextWeek}
           </Link>
         ) : (
           <span className="w-14" />
@@ -129,21 +129,17 @@ export default async function MatchupsPage({
       {/* In Progress */}
       {liveMatchups.length > 0 && (
         <section className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
+          <p className="type-section-label mb-3">
             In Progress
           </p>
           <MatchupGrid matchups={liveMatchups} details={details} />
         </section>
       )}
 
-      {liveMatchups.length > 0 && (projectedMatchups.length > 0 || finalMatchups.length > 0) && (
-        <div className="border-b border-border mb-5" />
-      )}
-
       {/* Final (past weeks) */}
       {finalMatchups.length > 0 && (
         <section className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
+          <p className="type-section-label mb-3">
             Final
           </p>
           <MatchupGrid matchups={finalMatchups} details={details} />
@@ -153,7 +149,7 @@ export default async function MatchupsPage({
       {/* Projected (current week, not started) */}
       {projectedMatchups.length > 0 && (
         <section className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted mb-3">
+          <p className="type-section-label mb-3">
             Projected
           </p>
           <MatchupGrid matchups={projectedMatchups} details={details} />

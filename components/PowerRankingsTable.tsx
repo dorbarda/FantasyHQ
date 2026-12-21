@@ -9,7 +9,7 @@ function RankMove({ move }: { move: number | null }) {
   if (move === null) return <span className="text-[11px] text-secondary">—</span>;
   if (move === 0) return <span className="text-[11px] text-secondary">=</span>;
   return (
-    <span className={`text-[11px] font-bold font-mono ${move > 0 ? 'text-positive-bright' : 'text-negative-bright'}`}>
+    <span className={`text-[11px] font-bold font-mono ${move > 0 ? 'text-positive-strong' : 'text-negative-text'}`}>
       {move > 0 ? '▲' : '▼'}{Math.abs(move)}
     </span>
   );
@@ -21,7 +21,7 @@ function Change({ value }: { value: number | null }) {
   const rounded = Math.round(value * 10) / 10;
   if (rounded === 0) return <span className="text-[12px] font-mono text-secondary">0.0</span>;
   return (
-    <span className={`text-[12px] font-mono ${rounded > 0 ? 'text-positive-bright' : 'text-negative-bright'}`}>
+    <span className={`text-[12px] font-mono ${rounded > 0 ? 'text-positive-strong' : 'text-negative-text'}`}>
       {rounded > 0 ? '+' : ''}{rounded.toFixed(1)}
     </span>
   );

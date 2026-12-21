@@ -35,7 +35,7 @@ function ScoreRow({
       <div className="text-right shrink-0">
         <p className="text-[15px] font-bold font-mono text-foreground">{entry.score.toFixed(1)}</p>
         {entry.won !== null && (
-          <span className={`text-[10px] font-bold ${entry.won ? 'text-positive-bright' : 'text-negative-bright'}`}>
+          <span className={`text-[10px] font-bold ${entry.won ? 'text-positive-strong' : 'text-negative-text'}`}>
             {entry.won ? 'W' : 'L'}
           </span>
         )}
@@ -57,7 +57,7 @@ export default function WeeklyHighlights({
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Top performances */}
       <div className="bg-surface-secondary border border-border rounded-xl p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-positive-bright mb-3">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-positive-strong mb-3">
           Top Scores
         </p>
         {topScores.map((e, i) => (
@@ -67,7 +67,7 @@ export default function WeeklyHighlights({
 
       {/* Worst performances */}
       <div className="bg-surface-secondary border border-border rounded-xl p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-negative-bright mb-3">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-negative-text mb-3">
           Lowest Scores
         </p>
         {bottomScores.map((e, i) => (
@@ -77,7 +77,7 @@ export default function WeeklyHighlights({
 
       {/* Biggest blowouts */}
       <div className="bg-surface-secondary border border-border rounded-xl p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent mb-3">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent-text mb-3">
           Biggest Wins
         </p>
         {biggestBlowouts.map((e, i) => (
@@ -93,7 +93,7 @@ export default function WeeklyHighlights({
               </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-[15px] font-bold font-mono text-positive-bright">+{e.margin.toFixed(1)}</p>
+              <p className="text-[15px] font-bold font-mono text-positive-strong">+{e.margin.toFixed(1)}</p>
               <p className="text-[10px] text-secondary">{e.score.toFixed(1)}</p>
             </div>
           </div>

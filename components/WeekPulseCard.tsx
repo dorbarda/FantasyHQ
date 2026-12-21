@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import OwnerAvatar from '@/components/OwnerAvatar';
+import WinBar from '@/components/WinBar';
 import type { Matchup } from '@/lib/types';
 import { shortName, type TonightTeam, type WinPulse } from '@/lib/week-pulse';
 
@@ -17,8 +18,6 @@ export interface PulseRow {
 
 /** "Dor Barda" → "Dor" — keeps a phone row on one line. */
 const first = (name: string) => name.trim().split(/\s+/)[0] || name;
-
-const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 function Swing({ delta }: { delta: number }) {
   const pts = Math.round(delta * 100);
@@ -80,19 +79,12 @@ function Row({ row, biggestSwing }: { row: PulseRow; biggestSwing: boolean }) {
 
       {/* Win % bar */}
       {left !== null && !isFinal && (
-        <div className="mt-3">
-          <div className="flex items-center justify-between text-[12px] font-bold tabular-nums mb-1">
-            <span className={left >= 0.5 ? 'text-foreground' : 'text-secondary'}>{pct(left)}</span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">Win chance</span>
-            <span className={left < 0.5 ? 'text-foreground' : 'text-secondary'}>{pct(1 - left)}</span>
-          </div>
-          <div className="h-2 rounded-full bg-surface-secondary overflow-hidden flex">
-            <div className="h-full bg-accent" style={{ width: `${left * 100}%` }} />
-          </div>
+        <div className="mt-2.5">
+          <WinBar left={left} />
           {row.pulse?.lastNight != null && (
             <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums mt-1">
               <Swing delta={row.pulse.lastNight} />
-              <span className="text-[10px] font-medium text-muted">last night</span>
+              <span className="text-[11px] font-medium text-muted">last night</span>
               <Swing delta={-row.pulse.lastNight} />
             </div>
           )}
@@ -124,11 +116,11 @@ export default function WeekPulseCard({ rows, week }: { rows: PulseRow[]; week: 
   const maxSwing = Math.max(0, ...swings);
 
   return (
-    <section className="bg-surface border border-border rounded-2xl overflow-hidden">
-      <div className="flex items-baseline justify-between gap-2 px-4 sm:px-5 py-3 border-b border-border">
-        <p className="type-section-label">Week {week} · Every matchup</p>
-        <Link href="/matchups" className="text-[11px] font-semibold text-accent hover:underline shrink-0">
-          Details →
+    <section className="sheet">
+      <div className="sheet-head">
+        <p>Week {week}, every matchup</p>
+        <Link href="/matchups" className="text-[12px] font-medium underline shrink-0">
+          Details
         </Link>
       </div>
       <ul>

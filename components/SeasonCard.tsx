@@ -134,7 +134,7 @@ export default function SeasonCard({ season, isBackToBack = false }: SeasonCardP
               {season.seasonLabel}
             </h2>
             {isBackToBack && (
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-warning/15 text-warning border border-warning/30">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-warning/15 text-warning-text border border-warning/30">
                 🔥 Back-to-Back
               </span>
             )}
@@ -147,7 +147,7 @@ export default function SeasonCard({ season, isBackToBack = false }: SeasonCardP
         </div>
         <div className="flex flex-col items-end gap-1.5">
           {season.mvpPlayer && (
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-accent/15 text-accent border border-accent/30 flex items-center gap-1">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-accent/15 text-accent-text border border-accent/30 flex items-center gap-1">
               ⭐ {season.mvpPlayer}
             </span>
           )}
@@ -213,7 +213,7 @@ export default function SeasonCard({ season, isBackToBack = false }: SeasonCardP
             <span className="text-[18px] shrink-0">🚽</span>
           )}
           <div className="min-w-0">
-            <p className="text-[11px] font-black uppercase tracking-widest text-negative mb-0.5">Toilet Bowl Champion</p>
+            <p className="text-[11px] font-black uppercase tracking-widest text-negative-text mb-0.5">Toilet Bowl Champion</p>
             <p className="text-[13px] font-semibold text-foreground truncate">{season.lastPlace.teamName}</p>
             <p className="text-[11px] text-muted">
               {season.lastPlace.ownerName}

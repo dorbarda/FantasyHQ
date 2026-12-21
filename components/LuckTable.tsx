@@ -54,7 +54,7 @@ export default function LuckTable({ entries }: LuckTableProps) {
           </span>
 
           <span className={`text-[13px] font-semibold text-right tabular-nums ${
-            entry.diff > 0 ? 'text-positive-bright' : entry.diff < 0 ? 'text-negative-bright' : 'text-muted'
+            entry.diff > 0 ? 'text-positive-strong' : entry.diff < 0 ? 'text-negative-text' : 'text-muted'
           }`}>
             {entry.diff > 0 ? '+' : ''}{entry.diff.toLocaleString()}
           </span>

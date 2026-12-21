@@ -23,7 +23,7 @@ function ConferenceTable({
         <span
           className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
             label === 'East'
-              ? 'bg-accent/20 text-accent'
+              ? 'bg-accent/20 text-accent-text'
               : 'bg-warning-surface text-warning-text'
           }`}
         >
@@ -64,7 +64,7 @@ function ConferenceTable({
                   {row.teamName}
                 </span>
                 {row.clinched && (
-                  <span className="text-[10px] font-semibold text-positive-bright shrink-0">
+                  <span className="text-[10px] font-semibold text-positive-strong shrink-0">
                     {row.clinched}
                   </span>
                 )}

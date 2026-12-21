@@ -32,7 +32,7 @@ export default function RecapSeasonHighlights({ highlights }: { highlights: Seas
                   {h.id === 'playerRecord' && h.ownerName ? `${h.ownerName} · ` : ''}{h.detail}
                 </p>
               </div>
-              <span className="text-[20px] font-black tabular-nums text-accent shrink-0">
+              <span className="text-[20px] font-black tabular-nums text-accent-text shrink-0">
                 {h.value.toLocaleString('en-US', { maximumFractionDigits: 1 })}
               </span>
             </div>

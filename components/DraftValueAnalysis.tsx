@@ -13,11 +13,11 @@ const SCORE_ROUNDS = 10;
 
 const GRADE_STYLES: Record<DraftGrade, string> = {
   'A+': 'bg-positive-bright text-white',
-  'A':  'bg-positive-bright/20 text-positive-bright',
-  'B':  'bg-accent/15 text-accent',
+  'A':  'bg-positive-bright/20 text-positive-strong',
+  'B':  'bg-accent/15 text-accent-text',
   'C':  'bg-tertiary/10 text-muted',
-  'D':  'bg-warning-bright/15 text-warning-bright',
-  'F':  'bg-negative-bright/15 text-negative-bright',
+  'D':  'bg-warning-bright/15 text-warning-text',
+  'F':  'bg-negative-bright/15 text-negative-text',
   'INJ': 'bg-tertiary/10 text-muted',
   '?':  'bg-tertiary/10 text-muted',
 };
@@ -50,7 +50,7 @@ function fmtDelta(n: number | null): string {
 
 function deltaColor(n: number | null): string {
   if (n == null || n === 0) return 'text-secondary';
-  return n > 0 ? 'text-positive-bright' : 'text-negative-bright';
+  return n > 0 ? 'text-positive-strong' : 'text-negative-text';
 }
 
 function firstName(owner: string) {
@@ -186,10 +186,10 @@ export default function DraftValueAnalysis({ data }: Props) {
     p ? `${ownerOf(p.teamId)} · pick #${p.overallPick} → ${mode.rankLabel.toLowerCase()} ${fmtRank(mode.rank(p), poolSize)} · ${fmtDelta(mode.value(p))}` : '';
 
   const statBoxes: StatBox[] = [
-    { label: projected ? 'Biggest Steal' : 'Best Pick', name: gem?.playerName ?? '—', sub: pickSub(gem), accent: 'text-positive-bright' },
-    { label: projected ? 'Biggest Reach' : 'Biggest Bust', name: bust?.playerName ?? '—', sub: pickSub(bust), accent: 'text-negative-bright' },
+    { label: projected ? 'Biggest Steal' : 'Best Pick', name: gem?.playerName ?? '—', sub: pickSub(gem), accent: 'text-positive-strong' },
+    { label: projected ? 'Biggest Reach' : 'Biggest Bust', name: bust?.playerName ?? '—', sub: pickSub(bust), accent: 'text-negative-text' },
     { label: `Highest ${metricName}`, name: bestMgr != null ? ownerOf(bestMgr) : '—', sub: bestMgr != null ? `${fmtDelta(iq.get(bestMgr) ?? 0)} vs round median` : '', accent: 'text-info-bright' },
-    { label: `Lowest ${metricName}`, name: worstMgr != null ? ownerOf(worstMgr) : '—', sub: worstMgr != null ? `${fmtDelta(iq.get(worstMgr) ?? 0)} vs round median` : '', accent: 'text-warning-bright' },
+    { label: `Lowest ${metricName}`, name: worstMgr != null ? ownerOf(worstMgr) : '—', sub: worstMgr != null ? `${fmtDelta(iq.get(worstMgr) ?? 0)} vs round median` : '', accent: 'text-warning-text' },
   ];
 
   const picksByDraftPos = [...picks].sort((a, b) => a.overallPick - b.overallPick);
@@ -200,13 +200,13 @@ export default function DraftValueAnalysis({ data }: Props) {
   return (
     <div className="space-y-5">
       {projected && (
-        <p className="text-[12px] text-warning-bright font-medium">
+        <p className="text-[12px] text-warning-text font-medium">
           Season not started — picks are graded against ESPN&apos;s preseason projections (rank by projected total FP).
           Real Draft IQ (vs. final rank) takes over once games are played.
         </p>
       )}
       {data.inProgress && (
-        <p className="text-[12px] text-warning-bright font-medium">
+        <p className="text-[12px] text-warning-text font-medium">
           Season in progress — through {data.gamesPlayed} games. Ranks so far are by total fantasy points.
         </p>
       )}

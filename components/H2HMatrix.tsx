@@ -11,27 +11,22 @@ function shortName(name: string): string {
   return `${parts[0]} ${parts[parts.length - 1][0]}.`;
 }
 
-function cellColor(rec: H2HRecord): string {
-  if (rec.wins > rec.losses) return 'text-positive-bright font-semibold';
-  if (rec.wins < rec.losses) return 'text-negative-bright font-semibold';
-  return 'text-muted';
-}
-
 function cellBg(rec: H2HRecord): string {
-  if (rec.wins > rec.losses) return 'bg-positive-bright/[0.06]';
-  if (rec.wins < rec.losses) return 'bg-negative-bright/[0.04]';
+  if (rec.wins > rec.losses) return 'bg-hot/40';
+  if (rec.wins < rec.losses) return 'bg-cold/40';
   return '';
 }
 
 export default function H2HMatrix({ h2hMap, ownerNames }: H2HMatrixProps) {
   return (
-    <div className="border border-border rounded-lg overflow-hidden bg-surface">
+    <div className="sheet">
+      <p className="sheet-head">Head-to-head, all time</p>
       <div className="overflow-x-auto">
         <table className="w-full" style={{ minWidth: `${160 + ownerNames.length * 72}px` }}>
           <thead>
             <tr className="border-b border-border bg-surface-secondary">
               <th className="sticky left-0 bg-surface-secondary px-4 py-2 text-left w-[160px]">
-                <span className="text-[11px] font-semibold uppercase tracking-widest text-muted">vs.</span>
+                <span className="text-[11px] font-semibold text-secondary">vs.</span>
               </th>
               {ownerNames.map(col => (
                 <th key={col} className="px-2 py-2 text-center min-w-[72px]">
@@ -64,7 +59,7 @@ export default function H2HMatrix({ h2hMap, ownerNames }: H2HMatrixProps) {
                   const rec = h2hMap[row]?.[col] ?? { wins: 0, losses: 0 };
                   return (
                     <td key={col} className={`px-2 py-2.5 text-center ${cellBg(rec)}`}>
-                      <span className={`text-[13px] tabular-nums ${cellColor(rec)}`}>
+                      <span className={`text-[13px] font-semibold tabular-nums text-foreground`}>
                         {rec.wins}–{rec.losses}
                       </span>
                     </td>
@@ -78,8 +73,8 @@ export default function H2HMatrix({ h2hMap, ownerNames }: H2HMatrixProps) {
       <div className="px-4 py-2 border-t border-border bg-surface-secondary flex items-center gap-4 flex-wrap">
         <span className="text-[11px] text-muted">Read as: Row owner&apos;s W&#8211;L record <em>against</em> column owner</span>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-positive-bright/10" /><span className="text-[11px] text-muted">Winning</span></div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-negative-bright/10" /><span className="text-[11px] text-muted">Losing</span></div>
+          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-hot/40" /><span className="text-[11px] text-muted">Winning</span></div>
+          <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-cold/40" /><span className="text-[11px] text-muted">Losing</span></div>
         </div>
       </div>
     </div>

@@ -76,7 +76,7 @@ export default async function TeamsPage() {
           href="/teams/export"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-[12px] font-semibold text-secondary hover:text-accent border border-border hover:border-accent/50 bg-surface rounded-lg px-3 py-2 transition-colors shrink-0"
+          className="flex items-center gap-1.5 text-[12px] font-semibold text-secondary hover:text-accent-text border border-border hover:border-accent/50 bg-surface rounded-lg px-3 py-2 transition-colors shrink-0"
         >
           <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5">
             <path d="M8 2v8m0 0L5 7m3 3 3-3M2 12h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -125,7 +125,7 @@ export default async function TeamsPage() {
             {/* Quick stats row */}
             <div className="w-full grid grid-cols-3 gap-1 border-t border-surface-secondary pt-3">
               <div className="flex flex-col items-center">
-                <span className="text-[15px] font-black text-accent">
+                <span className="text-[15px] font-black text-accent-text">
                   {team.championships > 0 ? '🏆'.repeat(Math.min(team.championships, 3)) : '—'}
                 </span>
                 <span className="text-[9px] text-muted uppercase tracking-wide mt-0.5">Titles</span>

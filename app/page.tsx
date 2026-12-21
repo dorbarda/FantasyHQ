@@ -2,7 +2,7 @@ import { hasEspnCredentials, getMatchups } from '@/lib/espn';
 import Logo from '@/components/Logo';
 import matchupsJson from '@/data/matchups.json';
 import type { MatchupsData } from '@/lib/types';
-import OwnerAvatar from '@/components/OwnerAvatar';
+import { StickerPic } from '@/components/Portrait';
 import RecapHighlights from '@/components/RecapHighlights';
 import HomeTrends from '@/components/HomeTrends';
 import { weekRange } from '@/components/PowerRankingsTable';
@@ -58,37 +58,30 @@ const CHAPTERS = [
 
 /** One "chapter" of the scrolling home page: big header, content, link to the next one. */
 function Chapter({
-  id, number, title, subtitle, next, tinted, children,
+  id, title, subtitle, next, children,
 }: {
   id: string;
-  number: number;
   title: string;
   subtitle: string;
   next?: { id: string; label: string };
-  tinted?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={`scroll-mt-[108px] md:scroll-mt-[52px] px-4 sm:px-6 pt-10 pb-8 border-t border-border ${tinted ? 'bg-surface-secondary' : ''}`}
+      className={"scroll-mt-[108px] md:scroll-mt-[116px] px-4 sm:px-6 pt-8 pb-6"}
     >
       <div className="max-w-[1480px]">
-        <header className="home-reveal mb-6">
-          <p className="text-[12px] font-bold tabular-nums text-accent-text tracking-widest">
-            {String(number).padStart(2, '0')}
-          </p>
-          <h2 className="text-[28px] sm:text-[36px] font-black tracking-tight leading-[1.05] text-foreground mt-1">
-            {title}
-          </h2>
-          <p className="text-[13px] text-secondary mt-2">{subtitle}</p>
+        <header className="home-reveal mb-5">
+          <h2 className="text-[30px] sm:text-[40px] font-black tracking-tight leading-[1.05] text-on-page">{title}</h2>
+          <p className="text-[14px] font-medium text-on-page mt-1">{subtitle}</p>
         </header>
         <div className="home-reveal">{children}</div>
         {next && (
           <div className="flex justify-center mt-10">
             <a
               href={`#${next.id}`}
-              className="group inline-flex flex-col items-center gap-1 text-[12px] font-semibold text-muted hover:text-foreground transition-colors"
+              className="group inline-flex flex-col items-center gap-1 text-[12px] font-semibold text-on-page"
             >
               <span>Next · {next.label}</span>
               <span className="text-[18px] leading-none transition-transform group-hover:translate-y-0.5">↓</span>
@@ -117,37 +110,25 @@ async function nextGameDay(date: string) {
 
 function TopPlayersCard({ players }: { players: NightPlayer[] }) {
   return (
-    <section className="bg-surface border border-border rounded-2xl overflow-hidden">
-      <div className="px-5 py-3 border-b border-border">
-        <p className="type-section-label">Top {players.length} players of the night</p>
-      </div>
+    <section className="sheet">
+      <p className="sheet-head">Top {players.length} players of the night</p>
       <ol>
         {players.map((p, i) => (
-          <li
-            key={`${p.playerName}-${p.ownerName}`}
-            className="flex items-center gap-3 px-5 py-3 border-b border-border last:border-b-0"
-          >
-            <span className={`w-5 text-[15px] font-bold tabular-nums ${i === 0 ? 'text-accent' : 'text-muted'}`}>
-              {i + 1}
-            </span>
+          <li key={`${p.playerName}-${p.ownerName}`} className="flex items-center gap-3 px-3.5 py-2.5 border-b border-border last:border-b-0">
+            <span className="w-4 text-[14px] font-extrabold tabular-nums text-foreground">{i + 1}</span>
             <PlayerHeadshot playerId={p.playerId} name={p.playerName} size={40} />
             <div className="flex-1 min-w-0">
-              <p className="text-[15px] font-semibold text-foreground truncate">
-                {p.playerName}
-                {p.proTeam && <span className="text-[12px] font-medium text-muted"> · <NbaLogo team={p.proTeam} size={14} className="mr-0.5 -mt-0.5" />{p.proTeam}</span>}
+              <p className="text-[15px] font-bold leading-tight text-foreground truncate">{p.playerName}</p>
+              <p className="text-[12px] text-secondary truncate">
+                {p.proTeam && <><NbaLogo team={p.proTeam} size={14} className="mr-1 -mt-0.5" />{p.proTeam}, </>}
+                {p.ownerName}
               </p>
-              <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
-                <OwnerAvatar ownerName={p.ownerName} teamName={p.teamName} size={16} />
-                <span className="text-[12px] text-secondary truncate">{p.ownerName}</span>
-              </div>
             </div>
-            <div className="text-right shrink-0">
-              <p className="text-[20px] font-bold tabular-nums text-foreground leading-none">{p.fantasyPoints.toFixed(1)}</p>
-              <p className="text-[10px] text-muted uppercase tracking-wider mt-1">FPts</p>
-            </div>
+            <p className="text-[18px] font-black tabular-nums text-foreground">{p.fantasyPoints.toFixed(1)}</p>
           </li>
         ))}
       </ol>
+      <p className="px-3.5 py-2 border-t border-border text-[12px] text-secondary">Fantasy points</p>
     </section>
   );
 }
@@ -157,37 +138,22 @@ function TopPlayersCard({ players }: { players: NightPlayer[] }) {
 function ManagerCard({ award, kind }: { award: ManagerAward; kind: 'best' | 'worst' }) {
   const best = kind === 'best';
   return (
-    <section
-      className={`rounded-2xl border p-5 ${best ? 'bg-positive-surface border-border' : 'bg-negative-surface border-border'}`}
-    >
-      <p className={`text-[12px] font-semibold uppercase tracking-wider ${best ? 'text-positive-text' : 'text-negative-text'}`}>
-        {best ? '🏆 Manager of the night' : '💩 Worst manager of the night'}
+    <section className="sticker">
+      <StickerPic teamName={award.teamName} ownerName={award.ownerName} tone={best ? 'hot' : 'cold'} height={150}>
+        <p className="absolute left-2 top-2 max-w-[60%] text-[13px] font-extrabold leading-tight">
+          {best ? 'Manager of the night' : 'Worst manager of the night'}
+        </p>
+        <p className="absolute left-2 bottom-2 leading-none">
+          <span className="block text-[34px] font-black tabular-nums">{(best ? award.points : award.perPlayer).toFixed(1)}</span>
+          <span className="text-[11px] font-medium">{best ? 'points' : 'points per player'}</span>
+        </p>
+      </StickerPic>
+      <p className="mt-2 px-0.5 text-[15px] font-bold leading-tight text-foreground">{award.ownerName}</p>
+      <p className="px-0.5 text-[12px] text-secondary">{award.teamName}</p>
+      <p className="mt-1.5 px-0.5 flex flex-wrap justify-between gap-x-2 text-[12px] font-medium tabular-nums text-foreground">
+        <span>{best ? `${award.perPlayer.toFixed(1)} per player` : `${award.points.toFixed(1)} points`}</span>
+        <span>{award.playersPlayed} played</span>
       </p>
-      <div className="flex items-center gap-3 mt-3">
-        <OwnerAvatar ownerName={award.ownerName} teamName={award.teamName} size={44} />
-        <div className="min-w-0">
-          <p className="text-[17px] font-bold text-foreground truncate">{award.ownerName}</p>
-          <p className="text-[12px] text-secondary truncate">{award.teamName}</p>
-        </div>
-      </div>
-      <div className="flex items-end gap-5 mt-4">
-        <div>
-          <p className={`tabular-nums font-bold leading-none ${best ? 'text-[32px] text-foreground' : 'text-[22px] text-secondary'}`}>
-            {award.points.toFixed(1)}
-          </p>
-          <p className="text-[11px] text-muted mt-1">points</p>
-        </div>
-        <div>
-          <p className={`tabular-nums font-bold leading-none ${best ? 'text-[22px] text-secondary' : 'text-[32px] text-foreground'}`}>
-            {award.perPlayer.toFixed(1)}
-          </p>
-          <p className="text-[11px] text-muted mt-1">per player</p>
-        </div>
-        <div>
-          <p className="text-[22px] tabular-nums font-bold leading-none text-secondary">{award.playersPlayed}</p>
-          <p className="text-[11px] text-muted mt-1">played</p>
-        </div>
-      </div>
     </section>
   );
 }
@@ -243,14 +209,14 @@ export default async function HomePage() {
     <div className="home-chapters min-h-screen bg-background">
       {/* Header */}
       <div className="px-4 sm:px-6 pt-6 pb-4">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 md:hidden">
           <Logo size={44} />
-          <div className="h-8 w-px bg-border" />
+          <div className="h-8 w-px bg-on-page/30" />
           <div>
             <p className="text-[13px] font-semibold text-foreground">
               {night ? `Last night · ${nightLabel(night.date)}` : 'Daily recap'}
             </p>
-            <p className="text-[12px] text-muted">Season {CURRENT_SEASON_DISPLAY}</p>
+            <p className="text-[12px] text-on-page">Season {CURRENT_SEASON_DISPLAY}</p>
           </div>
         </div>
       </div>
@@ -260,8 +226,7 @@ export default async function HomePage() {
       {/* 1 · Fantasy */}
       <Chapter
         id="fantasy"
-        number={1}
-        title="Tonight in our fantasy league"
+        title="Last night in our league"
         subtitle={night ? `Last night · ${nightLabel(night.date)} · Week ${week}` : `Week ${week}`}
         next={CHAPTERS[1]}
       >
@@ -270,7 +235,7 @@ export default async function HomePage() {
             {night ? (
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
                 {players.length > 0 && <TopPlayersCard players={players} />}
-                <div className="space-y-4">
+                <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 content-start">
                   {best && <ManagerCard award={best} kind="best" />}
                   {worst && <ManagerCard award={worst} kind="worst" />}
                 </div>
@@ -296,11 +261,9 @@ export default async function HomePage() {
       {/* 2 · NBA */}
       <Chapter
         id="nba"
-        number={2}
         title="Tonight in the NBA"
         subtitle="Last night's scores and the next games, in Israel time"
         next={CHAPTERS[2]}
-        tinted
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start max-w-[1100px]">
           <LastNightNba games={nbaLastNight} dateLabel={night ? nightLabel(night.date) : ''} />
@@ -309,7 +272,7 @@ export default async function HomePage() {
       </Chapter>
 
       {/* 3 · Highlights */}
-      <Chapter id="highlights" number={3} title="Highlights" subtitle="Last night's best plays">
+      <Chapter id="highlights" title="Highlights" subtitle="Last night's best plays">
         {clips.length > 0 ? (
           <RecapHighlights clips={clips} showTitle={false} />
         ) : (

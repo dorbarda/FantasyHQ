@@ -350,7 +350,7 @@ function PlayersScorePPScatter({ rows }: { rows: MatchupDepthRow[] }) {
                   <p className="font-semibold text-foreground">{d.owner} — Wk {d.week}</p>
                   <p className="text-secondary">{d.x} players · {Number(d.y).toFixed(1)} score/pp</p>
                   {d.won !== null && (
-                    <p className={d.won ? 'text-positive' : 'text-negative'}>{d.won ? 'Win' : 'Loss'}</p>
+                    <p className={d.won ? 'text-positive-strong' : 'text-negative-text'}>{d.won ? 'Win' : 'Loss'}</p>
                   )}
                 </div>
               );

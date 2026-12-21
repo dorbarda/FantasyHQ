@@ -53,17 +53,9 @@ export default async function LeaguePage() {
         <PlayoffBracket data={bracket} />
       ) : (
         <>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-end justify-between gap-3 mb-4">
             <h1 className="type-page-title text-foreground">Standings</h1>
-            <div className="flex items-center gap-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-positive-bright" />
-              </span>
-              <span className="text-[12px] font-semibold text-positive-bright">
-                {week === null ? 'Pre-season' : `Live · Week ${week}`}
-              </span>
-            </div>
+            <p className="text-[14px] font-medium text-on-page">{week === null ? 'Pre-season' : `After week ${week}`}</p>
           </div>
           <StandingsTable standings={standings} />
           {(topWeeklyScores.length > 0 || topManagerWeeks.length > 0) && (

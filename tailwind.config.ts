@@ -79,6 +79,17 @@ const config: Config = {
         "info-bright": token("--info-bright"),
         "info-surface": token("--info-surface"),
 
+        // Stickers and heat scale
+        hot: token("--hot"),
+        cold: token("--cold"),
+        "neutral-pic": token("--neutral-pic"),
+        "on-pic": token("--on-pic"),
+        "on-page": token("--on-page"),
+        "heat-1": token("--heat-1"),
+        "heat-2": token("--heat-2"),
+        "heat-3": token("--heat-3"),
+        "heat-4": token("--heat-4"),
+
         // Medals
         gold: token("--gold"),
         "gold-surface": token("--gold-surface"),

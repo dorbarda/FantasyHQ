@@ -9,12 +9,12 @@ import PlayerHeadshot from '@/components/PlayerHeadshot';
 
 function Card({ title, note, href, children }: { title: string; note?: string; href?: string; children: React.ReactNode }) {
   return (
-    <section className="bg-surface border border-border rounded-2xl overflow-hidden">
-      <div className="flex items-baseline justify-between gap-2 px-4 py-3 border-b border-border">
-        <p className="type-section-label">{title}</p>
+    <section className="sheet">
+      <div className="sheet-head">
+        <p>{title}</p>
         {href && (
-          <Link href={href} className="text-[11px] font-semibold text-accent hover:underline shrink-0">
-            More →
+          <Link href={href} className="text-[12px] font-medium underline shrink-0">
+            More
           </Link>
         )}
       </div>
@@ -31,7 +31,7 @@ function Empty({ text }: { text: string }) {
 function PlayerLine({ p, i, children }: { p: TrendPlayer; i: number; children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-3 px-4 py-2.5 border-b border-border last:border-b-0">
-      <span className={`w-4 text-[13px] font-bold tabular-nums ${i === 0 ? 'text-accent' : 'text-muted'}`}>{i + 1}</span>
+      <span className="w-4 text-[13px] font-bold tabular-nums text-foreground">{i + 1}</span>
       <PlayerHeadshot playerId={p.playerId} name={p.name} size={32} />
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-semibold text-foreground truncate">
@@ -113,9 +113,9 @@ function PowerCard({ entries, weeks }: { entries: PowerRankingEntry[]; weeks: st
     <Card title="Power rankings · top 3" href="/analysis" note={weeks ? `Points per player started, ${weeks}` : undefined}>
       {entries.length > 0 ? (
         <ol>
-          {entries.map((e, i) => (
+          {entries.map((e) => (
             <li key={e.teamId} className="flex items-center gap-3 px-4 py-2.5 border-b border-border last:border-b-0">
-              <span className={`w-4 text-[13px] font-bold tabular-nums ${i === 0 ? 'text-accent' : 'text-muted'}`}>{e.rank}</span>
+              <span className="w-4 text-[13px] font-bold tabular-nums text-foreground">{e.rank}</span>
               <OwnerAvatar ownerName={e.ownerName} teamName={e.teamName} size={24} />
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-semibold text-foreground truncate">{e.ownerName}</p>

@@ -187,7 +187,7 @@ function TableRow({
       {/* Stats with mini bars */}
       {(['pts', 'reb', 'ast', 'tpm'] as const).map((key) => (
         <div key={key} className="text-right">
-          <p className={`text-[13px] tabular-nums font-semibold ${sortKey === key ? 'text-accent' : 'text-muted'}`}>
+          <p className={`text-[13px] tabular-nums font-semibold ${sortKey === key ? 'text-accent-text' : 'text-muted'}`}>
             {vs[key].toFixed(1)}
           </p>
           <div className="mt-1">
@@ -198,7 +198,7 @@ function TableRow({
 
       {/* FP */}
       <div className="text-right">
-        <p className={`text-[14px] font-bold tabular-nums ${sortKey === 'fp' ? 'text-accent' : 'text-foreground'}`}>
+        <p className={`text-[14px] font-bold tabular-nums ${sortKey === 'fp' ? 'text-accent-text' : 'text-foreground'}`}>
           {vs.fp.toFixed(1)}
         </p>
         <div className="mt-1">
@@ -267,7 +267,7 @@ export default function PlayersClient({ players }: { players: Player[] }) {
             <button
               onClick={() => setView('season')}
               className={`px-3 py-1.5 rounded text-[12px] font-semibold transition-colors ${
-                view === 'season' ? 'bg-foreground text-accent' : 'text-secondary hover:text-muted'
+                view === 'season' ? 'bg-foreground text-accent-text' : 'text-secondary hover:text-muted'
               }`}
             >
               Season
@@ -275,7 +275,7 @@ export default function PlayersClient({ players }: { players: Player[] }) {
             <button
               onClick={() => setView('l7')}
               className={`px-3 py-1.5 rounded text-[12px] font-semibold transition-colors ${
-                view === 'l7' ? 'bg-foreground text-accent' : 'text-secondary hover:text-muted'
+                view === 'l7' ? 'bg-foreground text-accent-text' : 'text-secondary hover:text-muted'
               }`}
             >
               Last 7
@@ -293,7 +293,7 @@ export default function PlayersClient({ players }: { players: Player[] }) {
                 onClick={() => setSortKey(key)}
                 className={`px-3 py-1.5 rounded text-[12px] font-semibold transition-colors ${
                   sortKey === key
-                    ? 'bg-foreground text-accent'
+                    ? 'bg-foreground text-accent-text'
                     : 'text-secondary hover:text-muted'
                 }`}
               >
@@ -324,13 +324,13 @@ export default function PlayersClient({ players }: { players: Player[] }) {
                 <span className="text-[10px] font-semibold uppercase tracking-widest text-secondary">Player</span>
                 {(['PTS', 'REB', 'AST', '3PM'] as const).map((lbl) => (
                   <span key={lbl} className={`text-[10px] font-semibold uppercase tracking-widest text-right ${
-                    sortKey === lbl.toLowerCase().replace('3pm', 'tpm') ? 'text-accent' : 'text-secondary'
+                    sortKey === lbl.toLowerCase().replace('3pm', 'tpm') ? 'text-accent-text' : 'text-secondary'
                   }`}>
                     {lbl}
                   </span>
                 ))}
                 <span className={`text-[10px] font-semibold uppercase tracking-widest text-right ${
-                  sortKey === 'fp' ? 'text-accent' : 'text-secondary'
+                  sortKey === 'fp' ? 'text-accent-text' : 'text-secondary'
                 }`}>
                   FP/g
                 </span>

@@ -214,7 +214,7 @@ export default function AdminPage() {
             autoFocus
             className="border border-border rounded-lg px-3 py-2 text-sm text-foreground bg-surface outline-none focus:border-muted transition-colors w-full mb-3"
           />
-          {authError && <p className="text-xs text-negative mb-3">{authError}</p>}
+          {authError && <p className="text-xs text-negative-text mb-3">{authError}</p>}
           <button
             type="submit"
             className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-panel text-white hover:bg-foreground-strong transition-colors"
@@ -229,7 +229,7 @@ export default function AdminPage() {
   if (dataLoading || !results) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 min-h-[300px] text-sm text-muted">
-        {authError ? <span className="text-negative">{authError}</span> : 'Loading…'}
+        {authError ? <span className="text-negative-text">{authError}</span> : 'Loading…'}
       </div>
     );
   }

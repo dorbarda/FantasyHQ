@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 function StatPill({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="flex flex-col items-center bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 min-w-[80px]">
-      <span className={`text-[20px] font-black leading-tight ${accent ? 'text-warning' : 'text-white'}`}>
+      <span className={`text-[20px] font-black leading-tight ${accent ? 'text-warning-text' : 'text-white'}`}>
         {value}
       </span>
       <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">
@@ -93,7 +93,7 @@ function ResultBadge({ isChampion, isRunnerUp, isThird, isLast }: {
   if (isChampion) return <span className="text-[11px] font-bold bg-warning-surface text-warning-text border border-warning-bright rounded-full px-2 py-0.5">🏆 Champion</span>;
   if (isRunnerUp) return <span className="text-[11px] font-bold bg-surface-secondary text-secondary border border-border-strong rounded-full px-2 py-0.5">🥈 Runner-up</span>;
   if (isThird)    return <span className="text-[11px] font-bold bg-bronze-surface text-warning-text border border-bronze rounded-full px-2 py-0.5">🥉 3rd</span>;
-  if (isLast)     return <span className="text-[11px] font-bold bg-negative-surface text-negative border border-negative-bright rounded-full px-2 py-0.5">🚽 Last</span>;
+  if (isLast)     return <span className="text-[11px] font-bold bg-negative-surface text-negative-text border border-negative-bright rounded-full px-2 py-0.5">🚽 Last</span>;
   return null;
 }
 
@@ -213,7 +213,7 @@ export default async function TeamProfilePage({
       <div className="px-4 sm:px-6 lg:px-8 pt-5">
         <Link
           href="/teams"
-          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-tertiary hover:text-accent transition-colors"
+          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-tertiary hover:text-accent-text transition-colors"
         >
           <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5">
             <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -276,7 +276,7 @@ export default async function TeamProfilePage({
           <div className="border-t border-white/10 px-6 py-3 flex items-center gap-2 flex-wrap">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-white/40">Champion</span>
             {champYears.map(y => (
-              <span key={y} className="text-[11px] font-bold bg-warning/20 text-warning-bright border border-warning/30 rounded-full px-2.5 py-0.5">
+              <span key={y} className="text-[11px] font-bold bg-warning/20 text-accent border border-warning/30 rounded-full px-2.5 py-0.5">
                 {y}
               </span>
             ))}
@@ -380,11 +380,11 @@ export default async function TeamProfilePage({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border-b border-border">
               {bestOpponent && (
                 <div className="bg-positive-surface px-5 py-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-positive mb-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-positive-strong mb-1">
                     👑 Favourite Prey
                   </p>
-                  <p className="text-[16px] font-black text-positive">{bestOpponent.opponent}</p>
-                  <p className="text-[13px] font-mono text-positive mt-0.5">
+                  <p className="text-[16px] font-black text-positive-strong">{bestOpponent.opponent}</p>
+                  <p className="text-[13px] font-mono text-positive-strong mt-0.5">
                     {bestOpponent.wins}–{bestOpponent.losses} &nbsp;
                     <span className="text-[11px]">({Math.round(bestOpponent.winPct * 100)}%)</span>
                   </p>
@@ -392,11 +392,11 @@ export default async function TeamProfilePage({
               )}
               {worstOpponent && (
                 <div className="bg-negative-surface px-5 py-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-negative-bright mb-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-negative-text mb-1">
                     😬 Kryptonite
                   </p>
-                  <p className="text-[16px] font-black text-negative">{worstOpponent.opponent}</p>
-                  <p className="text-[13px] font-mono text-negative-bright mt-0.5">
+                  <p className="text-[16px] font-black text-negative-text">{worstOpponent.opponent}</p>
+                  <p className="text-[13px] font-mono text-negative-text mt-0.5">
                     {worstOpponent.wins}–{worstOpponent.losses} &nbsp;
                     <span className="text-[11px]">({Math.round(worstOpponent.winPct * 100)}%)</span>
                   </p>
@@ -477,7 +477,7 @@ export default async function TeamProfilePage({
               </div>
               <div className="grid grid-cols-3 divide-x divide-border">
                 <div className="px-5 py-4 text-center">
-                  <p className="text-[22px] font-black text-positive-bright">{best.pf.toLocaleString()}</p>
+                  <p className="text-[22px] font-black text-positive-strong">{best.pf.toLocaleString()}</p>
                   <p className="text-[11px] text-tertiary mt-0.5">Best Season PF</p>
                   <p className="text-[10px] text-muted">{best.seasonLabel}</p>
                 </div>
@@ -486,7 +486,7 @@ export default async function TeamProfilePage({
                   <p className="text-[11px] text-tertiary mt-0.5">Avg Season PF</p>
                 </div>
                 <div className="px-5 py-4 text-center">
-                  <p className="text-[22px] font-black text-negative-bright">{worst.pf.toLocaleString()}</p>
+                  <p className="text-[22px] font-black text-negative-text">{worst.pf.toLocaleString()}</p>
                   <p className="text-[11px] text-tertiary mt-0.5">Worst Season PF</p>
                   <p className="text-[10px] text-muted">{worst.seasonLabel}</p>
                 </div>
@@ -541,7 +541,7 @@ export default async function TeamProfilePage({
 
                   {/* Draft count */}
                   <div className="shrink-0 text-right">
-                    <p className="text-[20px] font-black text-accent leading-none">{p.draftCount}×</p>
+                    <p className="text-[20px] font-black text-accent-text leading-none">{p.draftCount}×</p>
                     <p className="text-[10px] text-muted mt-0.5">drafted</p>
                   </div>
                 </div>

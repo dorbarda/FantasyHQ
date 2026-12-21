@@ -156,7 +156,7 @@ export default function ProjectionsTable({ rows, lastLabel, nextLabel }: Props) 
                     aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                     className={`px-2 py-2 text-[10px] leading-tight align-bottom font-black uppercase tracking-wide cursor-pointer select-none hover:text-foreground ${
                       c.align === 'left' ? 'text-left' : 'text-right'
-                    } ${active ? 'text-accent' : 'text-muted'}`}
+                    } ${active ? 'text-accent-text' : 'text-muted'}`}
                   >
                     {c.label}
                     {active && (sort!.dir === 'asc' ? ' ▲' : ' ▼')}

@@ -12,7 +12,7 @@ export default function RulesPage() {
         <p className="type-page-subtitle mt-1">Last updated {rules.lastUpdated}</p>
       </div>
 
-      <div className="border border-border rounded-lg overflow-hidden">
+      <div className="sheet">
         {rules.sections.map((section, idx) => (
           <div
             key={section.title}
@@ -30,7 +30,7 @@ export default function RulesPage() {
               <ul className="flex flex-col gap-2">
                 {section.rules.map((rule, ruleIdx) => (
                   <li key={ruleIdx} className="flex items-start gap-2.5">
-                    <span className="text-accent font-bold text-[14px] mt-[1px] shrink-0">·</span>
+                    <span className="text-accent-text font-bold text-[14px] mt-[1px] shrink-0">·</span>
                     <span className="text-[15px] text-foreground font-medium leading-snug">{rule}</span>
                   </li>
                 ))}

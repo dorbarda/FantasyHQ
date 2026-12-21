@@ -46,7 +46,7 @@ export default async function NBALivePage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-positive-bright opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-positive-bright" />
             </span>
-            <span className="text-[12px] font-semibold text-positive-bright">
+            <span className="text-[12px] font-semibold text-positive-strong">
               {liveCount} game{liveCount > 1 ? 's' : ''} live
             </span>
           </div>

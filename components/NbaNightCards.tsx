@@ -8,9 +8,9 @@ import { gameTopScorer, israelDay, israelTime, type ScoreboardGame, type Scorebo
 
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="bg-surface border border-border rounded-2xl overflow-hidden">
-      <div className="px-4 sm:px-5 py-3 border-b border-border">
-        <p className="type-section-label">{title}</p>
+    <section className="sheet">
+      <div className="sheet-head">
+        <p>{title}</p>
       </div>
       {children}
       {note && <p className="px-4 sm:px-5 py-2 text-[11px] text-muted border-t border-border">{note}</p>}

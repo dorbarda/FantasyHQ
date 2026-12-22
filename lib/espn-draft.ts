@@ -170,6 +170,18 @@ function gradeDelta(delta: number): DraftGrade {
   return 'F';
 }
 
+/**
+ * Final rank of a drafted player. A player who never played counts as below the
+ * pool (201), like any other very low finish, so an empty pick is not free.
+ * Null only when ESPN returned nothing about the player.
+ */
+export function finishRank(
+  player: { id: number; gp: number } | undefined, ranks: Map<number, number>, outside: number,
+): number | null {
+  if (!player) return null;
+  return player.gp === 0 ? outside : (ranks.get(player.id) ?? outside);
+}
+
 // ─── Main fetch ───────────────────────────────────────────────────────────────
 
 export async function getDraftBoard(year: number): Promise<DraftBoardData> {
@@ -251,9 +263,8 @@ export async function getDraftBoard(year: number): Promise<DraftBoardData> {
 
     const projRank = hasProjections && (pd?.projFp ?? 0) > 0
       ? (projRanks.get(p.playerId) ?? outside) : null;
-    const didNotPlay = hasStats && (pd?.gp ?? 0) === 0;
-    const actualRank = hasStats && !didNotPlay
-      ? (actualRanks.get(p.playerId) ?? outside) : null;
+    const didNotPlay = hasStats && pd != null && pd.gp === 0;
+    const actualRank = hasStats ? finishRank(pd, actualRanks, outside) : null;
 
     const decision = projRank != null ? overallPick - projRank : null;
     const result = actualRank != null ? overallPick - actualRank : null;
@@ -275,10 +286,11 @@ export async function getDraftBoard(year: number): Promise<DraftBoardData> {
       projGp:  pd?.projGp ?? 0,
       projRank,
       actualRank,
+      didNotPlay,
       decision,
       result,
       decisionGrade: decision != null ? gradeDelta(decision) : '?',
-      grade: !hasStats ? '?' : didNotPlay ? 'INJ' : gradeDelta(result as number),
+      grade: result != null ? gradeDelta(result) : '?',
     };
   });
 

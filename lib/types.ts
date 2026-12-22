@@ -376,7 +376,8 @@ export interface DraftPick {
   projFp: number;        // ESPN preseason projected fantasy points
   projGp: number;        // ESPN preseason projected games
   projRank: number | null;   // rank by ESPN projection among ALL players (null = no projection)
-  actualRank: number | null; // rank by actual season output among ALL players (null = did not play / unranked)
+  actualRank: number | null; // rank among ALL players; did not play counts as poolSize + 1 (null = no data)
+  didNotPlay: boolean;
   decision: number | null;   // overallPick - projRank  (positive = got a bargain, negative = reached)
   result: number | null;     // overallPick - actualRank (positive = paid off, negative = bust)
   decisionGrade: DraftGrade; // grade of `decision`

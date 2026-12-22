@@ -83,6 +83,9 @@ const config: Config = {
 
         // Stickers and heat scale
         hot: token("--hot"),
+        "hot-light": token("--hot-light"),
+        "cold-mid": token("--cold-mid"),
+        "cold-light": token("--cold-light"),
         cold: token("--cold"),
         "neutral-pic": token("--neutral-pic"),
         "on-pic": token("--on-pic"),

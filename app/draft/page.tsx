@@ -2,9 +2,11 @@ import { hasEspnCredentials } from '@/lib/espn';
 import { getDraftBoard, DRAFT_YEARS } from '@/lib/espn-draft';
 import { CURRENT_SEASON, FIRST_SEASON } from '@/lib/season';
 import { DraftBoardData } from '@/lib/types';
-import DraftYearTabs from '@/components/DraftYearTabs';
-import PlayerHistoryTab from '@/components/PlayerHistoryTab';
-import DraftValueAnalysis from '@/components/DraftValueAnalysis';
+import { playerHistories, type PlayerHistory } from '@/lib/draft-view';
+import DraftNav from '@/components/draft/DraftNav';
+import DraftPicks from '@/components/draft/DraftPicks';
+import DraftSummary from '@/components/draft/DraftSummary';
+import PlayerHistoryView from '@/components/draft/PlayerHistory';
 
 export const revalidate = 3600;
 
@@ -51,52 +53,56 @@ export default async function DraftPage({ searchParams: searchParamsPromise }: P
     }
   }
 
+  let histories: PlayerHistory[] = [];
+  let drafts: { year: number; label: string }[] = [];
+  if (isHistory) {
+    const boards = (await Promise.allSettled(DRAFT_YEARS.map(getDraftBoard)))
+      .flatMap(r => (r.status === 'fulfilled' && r.value.picks.length > 0 ? [r.value] : []))
+      .sort((a, b) => a.year - b.year);
+    histories = playerHistories(boards);
+    drafts = boards.map(b => ({ year: b.year, label: b.seasonLabel }));
+    error = boards.length === 0;
+  }
+
+  const subtitle = isHistory
+    ? 'Search a player to see every time he was drafted.'
+    : !data || data.picks.length === 0 ? 'Who was picked, and how it turned out.'
+      : data.inProgress ? `Picked before the season, checked against today. The season is running: up to ${data.gamesPlayed} games played.`
+        : data.hasStats ? 'Every pick, checked against where the player finished the season.'
+          : "The season has not started: picks are checked against ESPN's preseason projection.";
+
   return (
     <div className="min-h-screen bg-background px-4 sm:px-6 lg:px-8 py-6">
-      {/* Header */}
-      <div className="mb-4">
-        <h1 className="type-page-title text-foreground">Draft Board</h1>
-        <p className="type-page-subtitle mt-1">
-          {isHistory
-            ? 'Search a player to see their full draft history'
-            : data && data.picks.length > 0 && !data.hasStats
-              ? 'Draft Value: where each player was picked vs. where ESPN projected him'
-              : 'Draft IQ: where each player was picked vs. where he finished the season'}
-        </p>
+      <div className="mb-3">
+        <h1 className="type-page-title text-foreground">Draft</h1>
+        <p className="type-page-subtitle mt-1">{subtitle}</p>
       </div>
 
-      {/* Tab selector */}
-      <div className="mb-5">
-        <DraftYearTabs years={DRAFT_YEARS} currentYear={year} view={searchParams.view} />
-      </div>
+      <DraftNav years={DRAFT_YEARS} year={year} history={isHistory} />
 
-      {/* Player History view */}
-      {isHistory && <PlayerHistoryTab />}
+      {error && <p className="text-[14px] text-secondary">Could not load draft data. Try again later.</p>}
 
-      {/* Draft Board / Value Analysis views */}
-      {!isHistory && (
-        <>
-          {error && (
-            <p className="text-[14px] text-secondary">Could not load draft data — try again later.</p>
-          )}
+      {isHistory && !error && <PlayerHistoryView players={histories} years={drafts} pool={200} />}
 
-          {data && data.picks.length === 0 && (
-            <div className="border border-border rounded-lg px-6 py-10 text-center">
-              <p className="text-[15px] font-bold text-foreground">Draft not yet held</p>
-              <p className="text-[13px] text-muted mt-1">Check back once the {data.seasonLabel} draft is complete.</p>
-            </div>
-          )}
+      {!isHistory && data && data.picks.length === 0 && (
+        <div className="sheet px-6 py-10 text-center">
+          <p className="text-[15px] font-bold text-foreground">Draft not yet held</p>
+          <p className="text-[13px] text-secondary mt-1">Check back once the {data.seasonLabel} draft is complete.</p>
+        </div>
+      )}
 
-          {data && data.picks.length > 0 && (
-            <>
-              <div className="flex items-center gap-4 mb-4 text-[13px] text-muted">
-                <span>{data.rounds} rounds · {data.picks.length} picks · {data.teams.length} teams</span>
-              </div>
+      {!isHistory && data && data.picks.length > 0 && !data.hasStats && !data.hasProjections && (
+        <div className="sheet px-6 py-10 text-center">
+          <p className="text-[15px] font-bold text-foreground">Season hasn&apos;t started</p>
+          <p className="text-[13px] text-secondary mt-1">Picks are checked once players have played games.</p>
+        </div>
+      )}
 
-              <DraftValueAnalysis data={data} />
-            </>
-          )}
-        </>
+      {!isHistory && data && data.picks.length > 0 && (data.hasStats || data.hasProjections) && (
+        <div key={data.year} className="space-y-5">
+          <DraftSummary data={data} />
+          <DraftPicks data={data} />
+        </div>
       )}
     </div>
   );

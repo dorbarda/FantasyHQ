@@ -18,7 +18,7 @@ import { loadScheduleSeason } from './schedule-data';
 import { weeksOf } from './espn-schedule';
 import { projectRestOfWeek } from './week-projections';
 import { attachInjuryDetails } from './espn-injuries';
-import { gameLines, gameLogRequest, periodFromSchedule, periodOfDate, trackPlayer, type GameLine } from './trade-tracker';
+import { firstDayAfter, gameLines, gameLogRequest, periodFromSchedule, periodOfDate, trackPlayer, type GameLine } from './trade-tracker';
 
 const ESPN_S2 = process.env.ESPN_S2;
 const SWID = process.env.SWID;
@@ -1039,7 +1039,7 @@ export async function getTransactions(): Promise<TransactionsData> {
       rawTrades.push(tx);
       // Collect traded player IDs for name resolution
       for (const item of (tx.items || []) as any[]) {
-        if (item.playerId && !playerInfo[item.playerId]) unknownIds.add(item.playerId);
+        if (item.playerId > 0 && !playerInfo[item.playerId]) unknownIds.add(item.playerId);
       }
       continue;
     }
@@ -1057,45 +1057,48 @@ export async function getTransactions(): Promise<TransactionsData> {
     }
   }
 
-  // Fetch names for players not on any current roster (dropped/waived).
-  // Uses ESPN's public sports API — no league context or auth cookies needed,
-  // reliable for any NBA player ID, and Next.js caches each lookup for 24 h.
-  if (unknownIds.size > 0) {
-    const idList = Array.from(unknownIds);
-    const CONCURRENCY = 10;
-    for (let i = 0; i < idList.length; i += CONCURRENCY) {
-      const batch = idList.slice(i, i + CONCURRENCY);
-      await Promise.allSettled(
-        batch.map(async (playerId) => {
-          try {
-            const res = await fetch(
-              `https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${playerId}`,
-              { next: { revalidate: 86400 } }
-            );
-            if (!res.ok) return;
-            const d = await res.json();
-            const a = d.athlete;
-            if (!a) return;
-            playerInfo[playerId] = {
-              name: a.displayName || a.fullName || `Player ${playerId}`,
-              proTeam: a.team?.abbreviation || 'FA',
-              position: a.position?.abbreviation || 'F',
-            };
-          } catch { /* silently skip unresolvable IDs */ }
-        })
-      );
+  // Players no longer on a roster: one league request per 100 ids, so their
+  // team codes match the rostered ones ("SAS", never "SA").
+  const idList = Array.from(unknownIds);
+  for (let i = 0; i < idList.length; i += 100) {
+    try {
+      const { params, headers } = gameLogRequest(idList.slice(i, i + 100), SEASON);
+      const cards = await espnFetch(params, headers);
+      for (const x of (cards?.players || []) as any[]) {
+        const p = x?.player;
+        if (!p?.id) continue;
+        playerInfo[p.id] = {
+          name: p.fullName || `Player ${p.id}`,
+          proTeam: PRO_TEAMS[p.proTeamId] || 'FA',
+          position: ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'F'][p.defaultPositionId - 1] || 'F',
+        };
+      }
+    } catch (err) {
+      console.error('Player lookup failed:', err);
     }
   }
 
-  // Top 10 most-added players
-  const topAddedPlayers: TransactionPlayer[] = Object.entries(playerAddCount)
-    .sort(([, a], [, b]) => b - a)
-    .slice(0, 10)
+  const rosteredBy: Record<number, string> = {};
+  for (const team of teams) {
+    for (const entry of (team.roster?.entries || []) as any[]) {
+      if (teamMeta[team.id]) rosteredBy[entry.playerId] = teamMeta[team.id].owner;
+    }
+  }
+
+  // Most-added players: the top 10, plus everyone tied with the 10th.
+  const ranked = Object.entries(playerAddCount).sort(([, a], [, b]) => b - a);
+  const cutoff = ranked[Math.min(9, ranked.length - 1)]?.[1] ?? 0;
+  const topAddedPlayers: TransactionPlayer[] = ranked
+    .filter(([, count]) => count >= cutoff)
     .map(([idStr, count]) => {
       const id = Number(idStr);
       const info = playerInfo[id] || { name: `Player ${id}`, proTeam: 'FA', position: 'F' };
-      return { playerId: id, playerName: info.name, proTeam: info.proTeam, position: info.position, addCount: count };
-    });
+      const pickedBy = Object.entries(fantasyTeamPlayerAdds)
+        .flatMap(([teamId, counts]) => (counts[id] ? [{ ownerName: teamMeta[Number(teamId)]?.owner ?? 'Unknown', count: counts[id] }] : []))
+        .sort((a, b) => b.count - a.count);
+      return { playerId: id, playerName: info.name, proTeam: info.proTeam, position: info.position, addCount: count, pickedBy, nowWith: rosteredBy[id] ?? null };
+    })
+    .sort((a, b) => b.addCount - a.addCount || a.playerName.localeCompare(b.playerName));
 
   // Adds grouped by NBA team
   const nbaTeamCount: Record<string, number> = {};
@@ -1106,7 +1109,6 @@ export async function getTransactions(): Promise<TransactionsData> {
   }
   const addsByNbaTeam = Object.entries(nbaTeamCount)
     .sort(([, a], [, b]) => b - a)
-    .slice(0, 15)
     .map(([team, count]) => ({ team, count }));
 
   // Per fantasy team: top targeted player + total adds
@@ -1126,6 +1128,10 @@ export async function getTransactions(): Promise<TransactionsData> {
         topPlayer: topInfo.name,
         topPlayerProTeam: topInfo.proTeam,
         topPlayerCount: Number(topCount),
+        topPlayerId: topId,
+        topPlayerTies: Object.entries(playerCounts)
+          .filter(([id, n]) => n === topCount && Number(id) !== topId)
+          .map(([id]) => playerInfo[Number(id)]?.name ?? `Player ${id}`),
         totalAdds,
       };
     })
@@ -1142,6 +1148,10 @@ export async function getTransactions(): Promise<TransactionsData> {
   for (const tx of rawTrades) {
     const seenMovements = new Set<string>();
     const movements: { playerId: number; fromTeamId: number; toTeamId: number }[] = [];
+    const drops = ((tx.items || []) as any[]).filter(item => item.type === 'DROP' && item.playerId);
+    const droppedBy = (teamId: number) => drops
+      .filter(item => item.fromTeamId === teamId)
+      .map(item => playerInfo[item.playerId]?.name ?? `Player ${item.playerId}`);
 
     for (const item of (tx.items || []) as any[]) {
       if (!item.playerId || item.fromTeamId == null || item.toTeamId == null) continue;
@@ -1178,6 +1188,8 @@ export async function getTransactions(): Promise<TransactionsData> {
       teamB: { teamId: teamBId, teamName: metaB.name, ownerName: metaB.owner },
       teamAReceived: movements.filter(m => m.toTeamId === teamAId).map(m => makePlayer(m.playerId)),
       teamBReceived: movements.filter(m => m.toTeamId === teamBId).map(m => makePlayer(m.playerId)),
+      teamADropped: droppedBy(teamAId),
+      teamBDropped: droppedBy(teamBId),
     });
   }
   trades.sort((a, b) => b.date - a.date);
@@ -1192,10 +1204,18 @@ export async function getTransactions(): Promise<TransactionsData> {
       for (const x of (cards?.players || []) as any[]) {
         if (x?.player?.id) linesById.set(x.player.id, gameLines(x.player, SEASON));
       }
+      const proTeamOf = new Map<number, number>(
+        ((cards?.players || []) as any[]).map(x => [x?.player?.id, x?.player?.proTeamId]),
+      );
       for (const t of trades) {
         for (const p of [...t.teamAReceived, ...t.teamBReceived]) {
           const lines = linesById.get(p.playerId);
-          if (lines && t.tradePeriod != null) p.tracker = trackPlayer(lines, t.tradePeriod);
+          const game = schedule?.schedules
+            .find(s => s.proTeamId === proTeamOf.get(p.playerId))?.games
+            .find(g => g.scoringPeriodId === t.tradePeriod);
+          if (lines && t.tradePeriod != null) {
+            p.tracker = trackPlayer(lines, firstDayAfter(t.tradePeriod, t.date, game?.dateMs ?? null));
+          }
         }
       }
     } catch (err) {
@@ -1203,7 +1223,10 @@ export async function getTransactions(): Promise<TransactionsData> {
     }
   }
 
-  return { topAddedPlayers, addsByNbaTeam, byFantasyTeam, totalAdds, trades };
+  const finalPeriod: number = statusData.status?.finalScoringPeriod || currentScoringPeriod;
+  const asOfPeriod = Math.min(currentScoringPeriod, finalPeriod + 1);
+
+  return { topAddedPlayers, addsByNbaTeam, byFantasyTeam, totalAdds, trades, asOfPeriod };
 }
 
 // ─── STATIC DATA ─────────────────────────────────────────────────────────────

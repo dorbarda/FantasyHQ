@@ -15,9 +15,12 @@ export default function MatchupCard({ matchup, daily }: MatchupCardProps) {
   const started = isLive || isFinal;
   const score = (t: Matchup['home']) => (started ? t.actualScore : t.projectedScore);
   const prob = daily?.winProb.at(-1)?.left ?? null;
-  // The leader's side is hot: by score once games are played, else by projection.
-  const homeAhead = score(home) > score(away);
-  const awayAhead = score(away) > score(home);
+  // Picture colours must agree with the bar: mustard is the favourite to win the
+  // week, even when the other side leads right now. With no odds (or once
+  // final) the higher score is mustard.
+  const odds = prob !== null && !isFinal ? Math.round(prob * 100) : null;
+  const homeAhead = odds !== null ? odds > 50 : score(home) > score(away);
+  const awayAhead = odds !== null ? odds < 50 : score(away) > score(home);
   const toneOf = (ahead: boolean, behind: boolean): Tone => (ahead ? 'hot' : behind ? 'cold' : 'neutral');
   const h2hTotal = matchup.h2h.homeWins + matchup.h2h.awayWins;
 
@@ -56,7 +59,7 @@ export default function MatchupCard({ matchup, daily }: MatchupCardProps) {
       </div>
 
       <div className="px-0.5 pt-2">
-        {prob !== null && !isFinal && <WinBar left={prob} label="Win probability" />}
+        {prob !== null && !isFinal && <WinBar left={prob} leftName={home.ownerName} rightName={away.ownerName} label="Win probability" />}
       </div>
 
       {/* The line chart only says something once a game day has finished. */}

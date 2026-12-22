@@ -80,7 +80,7 @@ function Row({ row, biggestSwing }: { row: PulseRow; biggestSwing: boolean }) {
       {/* Win % bar */}
       {left !== null && !isFinal && (
         <div className="mt-2.5">
-          <WinBar left={left} />
+          <WinBar left={left} leftName={home.ownerName} rightName={away.ownerName} />
           {row.pulse?.lastNight != null && (
             <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums mt-1">
               <Swing delta={row.pulse.lastNight} />

@@ -2,8 +2,9 @@
  * Trades tracker — how the players in each trade have done since the trade.
  *
  * For every traded player we split his season games in two:
- *   before = games up to and including the trade day
- *   after  = games from the day after the trade
+ *   before = games before the trade
+ *   after  = games from the trade day on (from the next day for a player whose
+ *            game had already started when the trade went through)
  * and compare total points and average points per game.
  *
  * Per-game points come from `?view=kona_playercard` with
@@ -59,10 +60,18 @@ function split(lines: GameLine[]): TradeSplit {
   return { gp: lines.length, pts, avg: lines.length ? Math.round((pts / lines.length) * 10) / 10 : null };
 }
 
-/** Before / after split around the trade day (trade day counts as "before"). */
-export function trackPlayer(lines: GameLine[], tradePeriod: number): TradedPlayerTracker {
-  const before = split(lines.filter(l => l.scoringPeriodId <= tradePeriod));
-  const after = split(lines.filter(l => l.scoringPeriodId > tradePeriod));
+/**
+ * First day that counts for the new team: the trade day, unless the player's
+ * game that day had already started.
+ */
+export function firstDayAfter(tradePeriod: number, tradeMs: number, gameStartMs: number | null): number {
+  return gameStartMs != null && tradeMs >= gameStartMs ? tradePeriod + 1 : tradePeriod;
+}
+
+/** Before / after split: days from `firstAfter` on count as after. */
+export function trackPlayer(lines: GameLine[], firstAfter: number): TradedPlayerTracker {
+  const before = split(lines.filter(l => l.scoringPeriodId < firstAfter));
+  const after = split(lines.filter(l => l.scoringPeriodId >= firstAfter));
   const avgChange = before.avg != null && after.avg != null
     ? Math.round((after.avg - before.avg) * 10) / 10
     : null;

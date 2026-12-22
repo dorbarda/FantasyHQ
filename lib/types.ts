@@ -413,6 +413,10 @@ export interface TransactionPlayer {
   proTeam: string;
   position: string;
   addCount: number;
+  /** Who picked him up, most often first. Missing in old snapshots. */
+  pickedBy?: { ownerName: string; count: number }[];
+  /** Whose roster he is on now; null = free agent. */
+  nowWith?: string | null;
 }
 
 export interface FantasyTeamActivity {
@@ -423,6 +427,9 @@ export interface FantasyTeamActivity {
   topPlayerProTeam: string;
   topPlayerCount: number;
   totalAdds: number;
+  topPlayerId?: number;
+  /** Other players picked up just as often. */
+  topPlayerTies?: string[];
 }
 
 export interface TradedPlayer {
@@ -449,6 +456,9 @@ export interface TradeEvent {
   teamB: TradeTeam;
   teamAReceived: TradedPlayer[];
   teamBReceived: TradedPlayer[];
+  /** Players each side dropped to make room. Missing in old snapshots. */
+  teamADropped?: string[];
+  teamBDropped?: string[];
 }
 
 export interface TransactionsData {
@@ -457,6 +467,8 @@ export interface TransactionsData {
   byFantasyTeam: FantasyTeamActivity[];
   totalAdds: number;
   trades: TradeEvent[];
+  /** ESPN's day when this was read; missing in old snapshots. */
+  asOfPeriod?: number;
 }
 
 // ─── NBA Playoff Betting ──────────────────────────────────────────────────────

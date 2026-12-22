@@ -25,15 +25,15 @@ describe('gameLines', () => {
 describe('trackPlayer', () => {
   const lines = [10, 20, 30, 40, 50].map((pts, i) => ({ scoringPeriodId: i + 1, pts }));
 
-  it('counts the trade day as before and the next day on as after', () => {
-    const t = trackPlayer(lines, 2);
+  it('splits at the first day that counts for the new team', () => {
+    const t = trackPlayer(lines, 3);
     expect(t.before).toEqual({ gp: 2, pts: 30, avg: 15 });
     expect(t.after).toEqual({ gp: 3, pts: 120, avg: 40 });
     expect(t.avgChange).toBe(25);
   });
 
   it('has no average change before any game since the trade', () => {
-    const t = trackPlayer(lines, 5);
+    const t = trackPlayer(lines, 6);
     expect(t.after).toEqual({ gp: 0, pts: 0, avg: null });
     expect(t.avgChange).toBeNull();
   });

@@ -1953,6 +1953,17 @@
       "createdAt": "2026-12-24T21:26:30.947Z",
       "by": "owner",
       "status": "pending"
+    },
+    {
+      "id": "2026-12-24T21-26-58-887Z-c37822",
+      "kind": "buy",
+      "playerId": 4594268,
+      "playerName": "Anthony Edwards",
+      "playerOwner": "Yuval Halevy",
+      "note": "",
+      "createdAt": "2026-12-24T21:26:58.887Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

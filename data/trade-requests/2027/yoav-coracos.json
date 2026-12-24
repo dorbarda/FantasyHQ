@@ -1942,6 +1942,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-12-24T21-26-30-947Z-8d6c0e",
+      "kind": "buy",
+      "playerId": 3908809,
+      "playerName": "Donovan Mitchell",
+      "playerOwner": "Barak Miller",
+      "note": "",
+      "createdAt": "2026-12-24T21:26:30.947Z",
+      "by": "owner",
+      "status": "pending"
     }
   ]
 }

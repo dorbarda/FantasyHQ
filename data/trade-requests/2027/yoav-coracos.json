@@ -1952,7 +1952,171 @@
       "note": "",
       "createdAt": "2026-12-24T21:26:30.947Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-12-25T07:50:18.888Z",
+        "inputGeneratedAt": "2026-12-25T07:49:46.223Z",
+        "summary": "Mitchell (CLE, PG/SG) is Barak Miller's best healthy guard: 43 avg this season, 46.5 projected, rank 13 projected. Barak is 4-5 with Embiid and Zion OUT, so he needs healthy production now. The Sengun swap is my favourite: Sengun averages 49 and has 14 playoff games to Mitchell's 12. LeBron and the Booker package are alternatives, but Barak will push back on giving up a star.",
+        "trades": [
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 4871144,
+                "name": "Alperen Sengun",
+                "proTeam": "HOU",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 49,
+                "avgLast15": 48,
+                "avgProjected": 43,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3908809,
+                "name": "Donovan Mitchell",
+                "proTeam": "CLE",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 43,
+                "avgLast15": 42,
+                "avgProjected": 46.5,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 12
+              }
+            ],
+            "angles": [
+              "playoff-schedule",
+              "positional-need"
+            ],
+            "whyForYou": "You land Mitchell, projected rank 13 and 46.5 per game, for Sengun, who is projected rank 31. Mitchell gives you a top-15 guard for the playoff push.",
+            "whyTheyAccept": "Barak gets a center while Embiid is OUT, a higher season average (49 vs 43), and 14 playoff games instead of Mitchell's 12.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 1966,
+                "name": "LeBron James",
+                "proTeam": "PHI",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 40.3,
+                "avgLast15": 37,
+                "avgProjected": 42.5,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 15
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3908809,
+                "name": "Donovan Mitchell",
+                "proTeam": "CLE",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 43,
+                "avgLast15": 42,
+                "avgProjected": 46.5,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 12
+              }
+            ],
+            "angles": [
+              "playoff-schedule"
+            ],
+            "whyForYou": "LeBron is projected 42.5 and DAY_TO_DAY. Mitchell is projected 46.5 and healthy, so this is an upgrade in output and availability.",
+            "whyTheyAccept": "Barak gets 15 playoff games from LeBron against 12 from Mitchell, plus a forward at 40.3 per game.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Barak Miller",
+            "partnerTeamName": "Team Miller",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 38.3,
+                "avgLast15": 39.6,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 30,
+                "gamesPlayoffs": 15
+              },
+              {
+                "playerId": 4395625,
+                "name": "RJ Barrett",
+                "proTeam": "TOR",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 30.1,
+                "avgLast15": 22.3,
+                "avgProjected": 32.6,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 3908809,
+                "name": "Donovan Mitchell",
+                "proTeam": "CLE",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 43,
+                "avgLast15": 42,
+                "avgProjected": 46.5,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 12
+              }
+            ],
+            "angles": [
+              "depth",
+              "playoff-schedule"
+            ],
+            "whyForYou": "You consolidate Booker and Barrett into one top-15 projected guard. Mitchell is 46.5 projected against Booker's 43.2.",
+            "whyTheyAccept": "Barak gets two starters, with 15 and 14 playoff games against Mitchell's 12, to cover injuries to Embiid, Zion and Lillard.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-24T21-26-58-887Z-c37822",
@@ -1963,7 +2127,187 @@
       "note": "",
       "createdAt": "2026-12-24T21:26:58.887Z",
       "by": "owner",
-      "status": "pending"
+      "status": "answered",
+      "answer": {
+        "answeredAt": "2026-12-25T07:50:18.888Z",
+        "inputGeneratedAt": "2026-12-25T07:49:46.223Z",
+        "summary": "Edwards is on Yuval Halevy's IR, OUT, with only 4 games played. His 50.8 average and 47.2 projection (rank 11) make him a top asset. Yuval is 3-6 and needs healthy players now, so you must offer active starters. Sengun for Edwards is cleanest: Yuval gets an active center at 49 avg while Duren is OUT. Expect resistance on any 2-for-1, as the data shows Yuval already has depth.",
+        "trades": [
+          {
+            "partnerOwner": "Yuval Halevy",
+            "partnerTeamName": "League's American Problem",
+            "give": [
+              {
+                "playerId": 4871144,
+                "name": "Alperen Sengun",
+                "proTeam": "HOU",
+                "positions": [
+                  "C"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 49,
+                "avgLast15": 48,
+                "avgProjected": 43,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4594268,
+                "name": "Anthony Edwards",
+                "proTeam": "MIN",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "OUT",
+                "avgSeason": 50.8,
+                "avgLast15": 0,
+                "avgProjected": 47.2,
+                "gamesRestOfRegularSeason": 30,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "injury-cover",
+              "positional-need"
+            ],
+            "whyForYou": "Edwards is projected 47.2 and rank 11, and you hold a star for the playoff weeks while he is OUT. Sengun is projected 43.",
+            "whyTheyAccept": "At 3-6, Yuval gets an active center averaging 49 right away, and Duren is OUT. Edwards has 4 games this season.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 0
+            }
+          },
+          {
+            "partnerOwner": "Yuval Halevy",
+            "partnerTeamName": "League's American Problem",
+            "give": [
+              {
+                "playerId": 3136193,
+                "name": "Devin Booker",
+                "proTeam": "PHX",
+                "positions": [
+                  "PG",
+                  "SG"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 38.3,
+                "avgLast15": 39.6,
+                "avgProjected": 43.2,
+                "gamesRestOfRegularSeason": 30,
+                "gamesPlayoffs": 15
+              },
+              {
+                "playerId": 4395630,
+                "name": "Devin Vassell",
+                "proTeam": "SAS",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 28.6,
+                "avgLast15": 25.3,
+                "avgProjected": 26.8,
+                "gamesRestOfRegularSeason": 29,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4594268,
+                "name": "Anthony Edwards",
+                "proTeam": "MIN",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "OUT",
+                "avgSeason": 50.8,
+                "avgLast15": 0,
+                "avgProjected": 47.2,
+                "gamesRestOfRegularSeason": 30,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "consolidation",
+              "playoff-schedule"
+            ],
+            "whyForYou": "You consolidate two starters into Edwards, a projected top-15 star at 47.2. His playoff weeks have 13 games.",
+            "whyTheyAccept": "Yuval gets two active starters now, Booker at 38.3 avg and Vassell at 28.6, instead of one injured player. Booker has 15 playoff games.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 1
+            }
+          },
+          {
+            "partnerOwner": "Yuval Halevy",
+            "partnerTeamName": "League's American Problem",
+            "give": [
+              {
+                "playerId": 1966,
+                "name": "LeBron James",
+                "proTeam": "PHI",
+                "positions": [
+                  "SF",
+                  "PF"
+                ],
+                "injuryStatus": "DAY_TO_DAY",
+                "avgSeason": 40.3,
+                "avgLast15": 37,
+                "avgProjected": 42.5,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 15
+              },
+              {
+                "playerId": 4395625,
+                "name": "RJ Barrett",
+                "proTeam": "TOR",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "ACTIVE",
+                "avgSeason": 30.1,
+                "avgLast15": 22.3,
+                "avgProjected": 32.6,
+                "gamesRestOfRegularSeason": 31,
+                "gamesPlayoffs": 14
+              }
+            ],
+            "get": [
+              {
+                "playerId": 4594268,
+                "name": "Anthony Edwards",
+                "proTeam": "MIN",
+                "positions": [
+                  "SG",
+                  "SF"
+                ],
+                "injuryStatus": "OUT",
+                "avgSeason": 50.8,
+                "avgLast15": 0,
+                "avgProjected": 47.2,
+                "gamesRestOfRegularSeason": 30,
+                "gamesPlayoffs": 13
+              }
+            ],
+            "angles": [
+              "consolidation",
+              "injury-cover"
+            ],
+            "whyForYou": "LeBron and Barrett are exchanged for one star, Edwards, projected 47.2 and rank 11. Your roster loses depth but gains top-end quality.",
+            "whyTheyAccept": "Yuval gets LeBron, 40.3 avg with 15 playoff games, plus Barrett at 30.1 avg, both in action now while Edwards is OUT.",
+            "dropsNeeded": {
+              "you": 0,
+              "partner": 1
+            }
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,1616 @@
+{
+  "season": 2027,
+  "week": 11,
+  "generatedAt": "2026-12-28T09:38:08.784Z",
+  "inputGeneratedAt": "2026-12-28T09:35:18.178Z",
+  "tradeDeadline": "2027-03-08T10:00:00.000Z",
+  "teams": [
+    {
+      "owner": "Omer Rosenberg",
+      "teamName": "Inglourious Basterds",
+      "seed": 1,
+      "record": {
+        "wins": 9,
+        "losses": 1,
+        "ties": 0
+      },
+      "pointsFor": 14179,
+      "diagnosis": {
+        "summary": "9-1 and 14179 points scored, the best in the league. Cooper Flagg (56.2 a game vs a 45.4 projection) and Jamal Murray (49.1 vs 43.9) are playing way above their numbers. The hole is at C: Evan Mobley, Jusuf Nurkic (OUT) and a short-term Nic Claxton pickup. Kyrie Irving, Franz Wagner and CJ McCollum are all OUT too. You're the favorite, so build for the playoff weeks: cash in a hot forward or guard for a real big.",
+        "flags": [
+          "contender",
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Nir Zele",
+          "partnerTeamName": "Slotzki",
+          "give": [
+            {
+              "playerId": 5041939,
+              "name": "Cooper Flagg",
+              "proTeam": "DAL",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 56.2,
+              "avgLast15": 71.9,
+              "avgProjected": 45.4,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 3147657,
+              "name": "Mikal Bridges",
+              "proTeam": "NYK",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 26.2,
+              "avgLast15": 35,
+              "avgProjected": 32.8,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3032977,
+              "name": "Giannis Antetokounmpo",
+              "proTeam": "MIA",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 53.9,
+              "avgLast15": 52.4,
+              "avgProjected": 57.6,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Flagg: 56.2 a game against a 45.4 projection. Giannis Antetokounmpo is projected 57.6 (rank 4) and plays PF/C, which is exactly where your roster is thin. Mikal Bridges is extra wing depth you won't miss.",
+          "whyTheyAccept": "Nir has Giannis, Anthony Davis, Karl-Anthony Towns and Chet Holmgren all at PF/C and no wings. Flagg is rank 3 on the season, 71.9 over the last 15 days, and Bridges is 36.8 over the last 7.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        },
+        {
+          "partnerOwner": "Barak Miller",
+          "partnerTeamName": "Team Miller",
+          "give": [
+            {
+              "playerId": 3936299,
+              "name": "Jamal Murray",
+              "proTeam": "DEN",
+              "positions": [
+                "PG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 49.1,
+              "avgLast15": 53.1,
+              "avgProjected": 43.9,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4433287,
+              "name": "Brandon Miller",
+              "proTeam": "CHA",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 29.9,
+              "avgLast15": 37.8,
+              "avgProjected": 37.4,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3155942,
+              "name": "Domantas Sabonis",
+              "proTeam": "SAC",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 36,
+              "avgProjected": 46.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "buy-low",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Murray (49.1 vs 43.9 projected) and buy low on Domantas Sabonis: 35.2 a game but projected 46.7, rank 12. A PF/C with 14 playoff games for a team that's short on bigs.",
+          "whyTheyAccept": "Barak has Stephen Curry and Damian Lillard OUT and needs guards now. Murray is rank 9 on the season and Brandon Miller is 40 over the last 7 days: two starters for one slot.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Ilay Mendel",
+      "teamName": "King Ozniyon",
+      "seed": 2,
+      "record": {
+        "wins": 7,
+        "losses": 3,
+        "ties": 0
+      },
+      "pointsFor": 13333,
+      "diagnosis": {
+        "summary": "7-3 with Nikola Jokic, the projected rank 1. After him your roster is almost all PG/SG: Josh Giddey, Keyonte George, Immanuel Quickley, Nickeil Alexander-Walker, Tre Jones, and De'Aaron Fox when he's back. Forwards are thin, with Deni Avdija and Jabari Smith Jr. (16 over the last 7 days). Kyshawn George and Fox are OUT. You have too many guards: turn two of them into a forward for the playoff weeks.",
+        "flags": [
+          "contender",
+          "too-much-depth",
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Barak Miller",
+          "partnerTeamName": "Team Miller",
+          "give": [
+            {
+              "playerId": 4433627,
+              "name": "Keyonte George",
+              "proTeam": "UTA",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 33,
+              "avgProjected": 36.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4278039,
+              "name": "Nickeil Alexander-Walker",
+              "proTeam": "ATL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.1,
+              "avgLast15": 30.4,
+              "avgProjected": 34.1,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4395628,
+              "name": "Zion Williamson",
+              "proTeam": "NOP",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 40.1,
+              "avgLast15": 33.6,
+              "avgProjected": 40,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "consolidation",
+            "positional-need",
+            "playoff-schedule"
+          ],
+          "whyForYou": "Two of your extra guards for Zion Williamson, a PF/C scoring 40.1 a game (rank 23) with 15 playoff games, including 8 in round 1. It fixes your thin frontcourt and frees a roster spot.",
+          "whyTheyAccept": "With Curry and Lillard OUT, Barak needs guards. Keyonte George is 42.5 over the last 7 days, and Alexander-Walker adds another guard with 14 playoff games.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        },
+        {
+          "partnerOwner": "Dor Gelless",
+          "partnerTeamName": "Flint Tropics 70's Show",
+          "give": [
+            {
+              "playerId": 4395724,
+              "name": "Immanuel Quickley",
+              "proTeam": "TOR",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 32.3,
+              "avgProjected": 34.9,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4278104,
+              "name": "Michael Porter Jr.",
+              "proTeam": "NOP",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32.3,
+              "avgLast15": 27.9,
+              "avgProjected": 38.9,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "buy-low",
+            "positional-need",
+            "playoff-schedule"
+          ],
+          "whyForYou": "Buy low on Michael Porter Jr.: 32.3 a game but projected 38.9, with 15 playoff games (8 in round 1). A forward for one of your many guards.",
+          "whyTheyAccept": "Dor Gelless is 3-7 and needs points now. Quickley is scoring 35.2 a game with 4 games this week, and gives them a guard while Darryn Peterson is OUT.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Nir Zele",
+      "teamName": "Slotzki",
+      "seed": 3,
+      "record": {
+        "wins": 6,
+        "losses": 4,
+        "ties": 0
+      },
+      "pointsFor": 13663,
+      "diagnosis": {
+        "summary": "6-4 with the second-most points in the league (13663). Lots of firepower at PF/C: Giannis, Anthony Davis, Karl-Anthony Towns, with Chet Holmgren OUT. Plenty of PG too: Jalen Brunson, Ja Morant, Darius Acuff Jr., Davion Mitchell, Cam Spencer, with Darius Garland OUT. The wings are the weak spot. You're the quietest team in the league with only 25 adds, so a trade is your best way to fix it. Davion Mitchell is 36.3 a game against a 25.5 projection, a clear sell high.",
+        "flags": [
+          "inactive",
+          "too-much-depth",
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Omer Rosenberg",
+          "partnerTeamName": "Inglourious Basterds",
+          "give": [
+            {
+              "playerId": 3032977,
+              "name": "Giannis Antetokounmpo",
+              "proTeam": "MIA",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 53.9,
+              "avgLast15": 52.4,
+              "avgProjected": 57.6,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 5041939,
+              "name": "Cooper Flagg",
+              "proTeam": "DAL",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 56.2,
+              "avgLast15": 71.9,
+              "avgProjected": 45.4,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 3147657,
+              "name": "Mikal Bridges",
+              "proTeam": "NYK",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 26.2,
+              "avgLast15": 35,
+              "avgProjected": 32.8,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "positional-need",
+            "depth"
+          ],
+          "whyForYou": "You have more PF/C than you can play. Cooper Flagg is rank 3 on the season with 56.2 a game and 71.9 over the last 15 days. Mikal Bridges adds a SG/SF scoring 36.8 over the last 7 days. Two wings for one big.",
+          "whyTheyAccept": "Omer needs a real C, and Giannis is projected 57.6, rank 4. Flagg is running far above his 45.4 projection, so Omer gets to sell high.",
+          "dropsNeeded": {
+            "you": 1,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Amir Ben Izhak",
+          "partnerTeamName": "Libi’s Legacy",
+          "give": [
+            {
+              "playerId": 4278053,
+              "name": "Davion Mitchell",
+              "proTeam": "MIA",
+              "positions": [
+                "PG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 36.3,
+              "avgLast15": 29.4,
+              "avgProjected": 25.5,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            },
+            {
+              "playerId": 4873138,
+              "name": "Ace Bailey",
+              "proTeam": "UTA",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 29.4,
+              "avgLast15": 29.9,
+              "avgProjected": 26.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4433083,
+              "name": "Cam Spencer",
+              "proTeam": "MEM",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33.2,
+              "avgLast15": 41.4,
+              "avgProjected": null,
+              "gamesRestOfRegularSeason": 26,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4066336,
+              "name": "Lauri Markkanen",
+              "proTeam": "UTA",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.5,
+              "avgLast15": 32.5,
+              "avgProjected": 38.6,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "buy-low",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Davion Mitchell (36.3 vs a 25.5 projection) and buy low on Lauri Markkanen: 31.5 a game but projected 38.6 and 43.5 over the last 7 days. One SF/PF for three of your extra pieces, freeing two roster spots.",
+          "whyTheyAccept": "With Victor Wembanyama OUT, Amir needs points now. Mitchell is rank 39 on the season, Ace Bailey is 35.3 over the last 7 days and Cam Spencer has 15 playoff games.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 2
+          }
+        },
+        {
+          "partnerOwner": "Dor Gelless",
+          "partnerTeamName": "Flint Tropics 70's Show",
+          "give": [
+            {
+              "playerId": 6583,
+              "name": "Anthony Davis",
+              "proTeam": "WAS",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 47.9,
+              "avgLast15": 47.3,
+              "avgProjected": 49.6,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4433134,
+              "name": "Scottie Barnes",
+              "proTeam": "TOR",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "OUT",
+              "avgSeason": 50.6,
+              "avgLast15": 40,
+              "avgProjected": 43.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "positional-need"
+          ],
+          "whyForYou": "Scottie Barnes was scoring 50.6 a game (57.5 over the last 30 days) before getting hurt. He's a SG/SF, the position you lack, and has 14 playoff games. You can afford to wait while Giannis and Towns hold the frontcourt.",
+          "whyTheyAccept": "Dor Gelless is 3-7 and can't wait for Barnes to come back. Anthony Davis is ACTIVE, scoring 47.9 a game, projected rank 8.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Yoav Coracos",
+      "teamName": "Team Mamba Forever",
+      "seed": 4,
+      "record": {
+        "wins": 6,
+        "losses": 4,
+        "ties": 0
+      },
+      "pointsFor": 13154,
+      "diagnosis": {
+        "summary": "6-4, but the injuries hit hard: Luka Doncic and LeBron James are OUT and Paolo Banchero is on IR. Alperen Sengun is scoring 49.7 a game vs a 43 projection, and Collin Murray-Boyles is at 55.4 over the last 15 days against a 24.8 projection. Those are two sell-high chances. Tyler Herro has gone cold (15 over the last 15 days) and your forwards are thin until LeBron and Banchero return.",
+        "flags": [
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Omer Rosenberg",
+          "partnerTeamName": "Inglourious Basterds",
+          "give": [
+            {
+              "playerId": 4871144,
+              "name": "Alperen Sengun",
+              "proTeam": "HOU",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 49.7,
+              "avgLast15": 51.3,
+              "avgProjected": 43,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4065648,
+              "name": "Jayson Tatum",
+              "proTeam": "BOS",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 47.4,
+              "avgLast15": 55,
+              "avgProjected": 48.1,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Sengun: 49.7 a game against a 43 projection. Jayson Tatum is projected 48.1 (rank 10) and plays SF/PF, where LeBron and Banchero are OUT. He has 14 playoff games, the same as Sengun.",
+          "whyTheyAccept": "Omer is loaded at forward but thin at C. Sengun is rank 8 on the season and 57 over the last 7 days.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Barak Miller",
+          "partnerTeamName": "Team Miller",
+          "give": [
+            {
+              "playerId": 4395725,
+              "name": "Tyler Herro",
+              "proTeam": "MIL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32.8,
+              "avgLast15": 15,
+              "avgProjected": 38.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4431671,
+              "name": "Jaden McDaniels",
+              "proTeam": "MIN",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 37.1,
+              "avgLast15": 33.3,
+              "avgProjected": 29.7,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            },
+            {
+              "playerId": 4433192,
+              "name": "Tari Eason",
+              "proTeam": "HOU",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 26.2,
+              "avgLast15": 34.7,
+              "avgProjected": 23.2,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "positional-need"
+          ],
+          "whyForYou": "Herro is at 15 over the last 15 days. Jaden McDaniels is scoring 37.1 a game (rank 35) and Tari Eason is 34.7 over the last 15 days, both SF/PF, where you need bodies with LeBron and Banchero OUT.",
+          "whyTheyAccept": "Barak buys low on Herro: 32.8 a game but projected 38.8. It's a guard for a team missing Curry and Lillard, and McDaniels is above his 29.7 projection.",
+          "dropsNeeded": {
+            "you": 1,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Yuval Halevy",
+          "partnerTeamName": "League's American Problem",
+          "give": [
+            {
+              "playerId": 5093267,
+              "name": "Collin Murray-Boyles",
+              "proTeam": "TOR",
+              "positions": [
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 30.2,
+              "avgLast15": 55.4,
+              "avgProjected": 24.8,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4431736,
+              "name": "Toumani Camara",
+              "proTeam": "POR",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 26.3,
+              "avgLast15": 32,
+              "avgProjected": 23.8,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3917376,
+              "name": "Jaylen Brown",
+              "proTeam": "PHI",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33,
+              "avgLast15": 22.6,
+              "avgProjected": 38.6,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "buy-low",
+            "playoff-schedule"
+          ],
+          "whyForYou": "Sell high on Murray-Boyles (55.4 over the last 15 days, projected 24.8) and buy low on Jaylen Brown, at 33 a game against a 38.6 projection. Brown has 15 playoff games.",
+          "whyTheyAccept": "Yuval is 4-6 with Anthony Edwards OUT and needs points now. Murray-Boyles is 53.5 over the last 7 days and Toumani Camara is 34 over the last 7. Two forwards for one.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Dor Barda",
+      "teamName": "Nordau Peaky Blinder🚬",
+      "seed": 5,
+      "record": {
+        "wins": 5,
+        "losses": 5,
+        "ties": 0
+      },
+      "pointsFor": 13308,
+      "diagnosis": {
+        "summary": "5-5, right in the middle. Shai Gilgeous-Alexander is DAY_TO_DAY, Jimmy Butler III hasn't played (GP 0), and Cade Cunningham is a fresh pickup who's OUT. Jaren Jackson Jr. is at 23.3 a game vs a 38.1 projection. The roster is guard-heavy: LaMelo Ball, Austin Reaves, VJ Edgecombe, Jalen Green, Isaiah Joe and more. The frontcourt behind Jarrett Allen is thin. Ausar Thompson is scoring 37.2 a game vs a 30.8 projection, so sell high and get a real big.",
+        "flags": [
+          "injuries",
+          "too-much-depth"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Nir Zele",
+          "partnerTeamName": "Slotzki",
+          "give": [
+            {
+              "playerId": 4066457,
+              "name": "Austin Reaves",
+              "proTeam": "LAL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 39.3,
+              "avgLast15": 42.6,
+              "avgProjected": 43.3,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4684742,
+              "name": "Ausar Thompson",
+              "proTeam": "DET",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 37.2,
+              "avgLast15": 36.6,
+              "avgProjected": 30.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3136195,
+              "name": "Karl-Anthony Towns",
+              "proTeam": "NYK",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 45.6,
+              "avgLast15": 42.6,
+              "avgProjected": 44.1,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "consolidation",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Ausar Thompson (37.2 vs a 30.8 projection) and turn one of your many guards into Karl-Anthony Towns: a C scoring 45.6 a game, rank 14. One star for two pieces.",
+          "whyTheyAccept": "Nir has more PF/C than they can play and needs wings. Ausar is rank 33 on the season and Reaves is projected 43.3. Two starters for a big they don't need.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        },
+        {
+          "partnerOwner": "Dor Gelless",
+          "partnerTeamName": "Flint Tropics 70's Show",
+          "give": [
+            {
+              "playerId": 5124612,
+              "name": "VJ Edgecombe",
+              "proTeam": "PHI",
+              "positions": [
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33.4,
+              "avgLast15": 30,
+              "avgProjected": 33.7,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            },
+            {
+              "playerId": 4066383,
+              "name": "Miles Bridges",
+              "proTeam": "PHX",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.7,
+              "avgLast15": 32.3,
+              "avgProjected": 33.9,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4066261,
+              "name": "Bam Adebayo",
+              "proTeam": "MIA",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 40.4,
+              "avgLast15": 37,
+              "avgProjected": 39.6,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "consolidation",
+            "positional-need"
+          ],
+          "whyForYou": "Bam Adebayo is a PF/C scoring 40.4 a game (rank 22). He fills the hole next to Allen and frees a roster spot.",
+          "whyTheyAccept": "Dor Gelless has Jalen Johnson, Scottie Barnes and Darryn Peterson OUT. VJ Edgecombe and Miles Bridges are two healthy starters with 15 playoff games each, vs 13 for Bam.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Amir Ben Izhak",
+      "teamName": "Libi’s Legacy",
+      "seed": 6,
+      "record": {
+        "wins": 5,
+        "losses": 5,
+        "ties": 0
+      },
+      "pointsFor": 12795,
+      "diagnosis": {
+        "summary": "5-5, with Victor Wembanyama (rank 1 on the season) OUT and Naz Reid OUT too, so there's no C left. Meanwhile you have a pile of guards: Amen Thompson, Dejounte Murray, Derrick White, Fred VanVleet, Dylan Harper, Zach LaVine, Jrue Holiday. Dejounte Murray is at 22.5 a game vs a 39 projection, so hold him. You have too many PG/SG and no big: trade guards for a center.",
+        "flags": [
+          "injuries",
+          "too-much-depth"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Barak Miller",
+          "partnerTeamName": "Team Miller",
+          "give": [
+            {
+              "playerId": 3078576,
+              "name": "Derrick White",
+              "proTeam": "BOS",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32,
+              "avgLast15": 40,
+              "avgProjected": 37,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 3995,
+              "name": "Jrue Holiday",
+              "proTeam": "POR",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 29.7,
+              "avgLast15": 32.4,
+              "avgProjected": 28.1,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3059318,
+              "name": "Joel Embiid",
+              "proTeam": "PHI",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 36.7,
+              "avgLast15": 34.5,
+              "avgProjected": 45.4,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "buy-low",
+            "consolidation",
+            "positional-need"
+          ],
+          "whyForYou": "Buy low on Joel Embiid: 36.7 a game but projected 45.4 (rank 17), with 15 playoff games. A C while Wembanyama and Naz Reid are OUT.",
+          "whyTheyAccept": "Barak has Curry and Lillard OUT. Derrick White is 40 over the last 15 days and Jrue Holiday 34.5 over the last 7. Two healthy guards for a big who has been in and out.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        },
+        {
+          "partnerOwner": "Yotam Goldin",
+          "partnerTeamName": "PlottKe",
+          "give": [
+            {
+              "playerId": 2991230,
+              "name": "Fred VanVleet",
+              "proTeam": "HOU",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.5,
+              "avgLast15": 30.5,
+              "avgProjected": 33.4,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 5105623,
+              "name": "Kel'el Ware",
+              "proTeam": "MIL",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 27.9,
+              "avgLast15": 32.6,
+              "avgProjected": 36.7,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "buy-low",
+            "positional-need"
+          ],
+          "whyForYou": "Buy low on Kel'el Ware: 27.9 a game but projected 36.7, with 36.4 over the last 30 days. Another C for one of your extra guards.",
+          "whyTheyAccept": "Yotam has Tyrese Haliburton, Ty Jerome and Coby White OUT and lots of C. Fred VanVleet gives them a guard with 4 games this week.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Barak Miller",
+      "teamName": "Team Miller",
+      "seed": 7,
+      "record": {
+        "wins": 4,
+        "losses": 6,
+        "ties": 0
+      },
+      "pointsFor": 12301,
+      "diagnosis": {
+        "summary": "4-6, and the injury list is long: Stephen Curry, Pascal Siakam, Damian Lillard and Brandon Ingram are all OUT. Your guards are the problem, with only Donovan Mitchell healthy. Domantas Sabonis (35.2 vs a 46.7 projection) and Joel Embiid (36.7 vs 45.4) are below their numbers, while Jaden McDaniels is above his (37.1 vs 29.7). You're near the playoff line, so you need help now: trade a big for healthy guards.",
+        "flags": [
+          "playoff-push",
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Yoav Coracos",
+          "partnerTeamName": "Team Mamba Forever",
+          "give": [
+            {
+              "playerId": 4431671,
+              "name": "Jaden McDaniels",
+              "proTeam": "MIN",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 37.1,
+              "avgLast15": 33.3,
+              "avgProjected": 29.7,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            },
+            {
+              "playerId": 4433192,
+              "name": "Tari Eason",
+              "proTeam": "HOU",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 26.2,
+              "avgLast15": 34.7,
+              "avgProjected": 23.2,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4395725,
+              "name": "Tyler Herro",
+              "proTeam": "MIL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32.8,
+              "avgLast15": 15,
+              "avgProjected": 38.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "buy-low",
+            "consolidation",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on McDaniels (37.1 vs a 29.7 projection) and buy low on Tyler Herro: 32.8 a game but projected 38.8. Two forwards for a PG/SG while Curry and Lillard are OUT.",
+          "whyTheyAccept": "Yoav has LeBron James and Paolo Banchero OUT and needs forwards. McDaniels is rank 35 on the season and Tari Eason is 34.7 over the last 15 days, while Herro is at 15.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        },
+        {
+          "partnerOwner": "Amir Ben Izhak",
+          "partnerTeamName": "Libi’s Legacy",
+          "give": [
+            {
+              "playerId": 3059318,
+              "name": "Joel Embiid",
+              "proTeam": "PHI",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 36.7,
+              "avgLast15": 34.5,
+              "avgProjected": 45.4,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3078576,
+              "name": "Derrick White",
+              "proTeam": "BOS",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32,
+              "avgLast15": 40,
+              "avgProjected": 37,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 3995,
+              "name": "Jrue Holiday",
+              "proTeam": "POR",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 29.7,
+              "avgLast15": 32.4,
+              "avgProjected": 28.1,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "depth",
+            "injury-cover"
+          ],
+          "whyForYou": "Two healthy guards for Embiid. Derrick White is 40 over the last 15 days and Jrue Holiday 34.5 over the last 7. They fill the holes Curry and Lillard left.",
+          "whyTheyAccept": "Amir has Wembanyama and Naz Reid OUT and no C. Embiid is projected 45.4 with 15 playoff games.",
+          "dropsNeeded": {
+            "you": 1,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Ilay Mendel",
+          "partnerTeamName": "King Ozniyon",
+          "give": [
+            {
+              "playerId": 4395628,
+              "name": "Zion Williamson",
+              "proTeam": "NOP",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 40.1,
+              "avgLast15": 33.6,
+              "avgProjected": 40,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4433627,
+              "name": "Keyonte George",
+              "proTeam": "UTA",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 33,
+              "avgProjected": 36.8,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            },
+            {
+              "playerId": 4278039,
+              "name": "Nickeil Alexander-Walker",
+              "proTeam": "ATL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.1,
+              "avgLast15": 30.4,
+              "avgProjected": 34.1,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "depth",
+            "injury-cover"
+          ],
+          "whyForYou": "Zion for two guards. Keyonte George is 42.5 over the last 7 days and Nickeil Alexander-Walker is projected 34.1. You still have Sabonis and Embiid at PF/C.",
+          "whyTheyAccept": "Ilay has too many guards and is thin at forward. Zion is rank 23 on the season with 15 playoff games, 8 of them in round 1.",
+          "dropsNeeded": {
+            "you": 1,
+            "partner": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Yuval Halevy",
+      "teamName": "League's American Problem",
+      "seed": 8,
+      "record": {
+        "wins": 4,
+        "losses": 6,
+        "ties": 0
+      },
+      "pointsFor": 12021,
+      "diagnosis": {
+        "summary": "4-6, with Anthony Edwards and Jalen Duren OUT. Tyrese Maxey is carrying you (42 a game). Jaylen Brown is at 33 vs a 38.6 projection and 22.6 over the last 15 days. You have plenty of guards (Dyson Daniels, Ryan Rollins, Brandin Podziemski, Ayo Dosunmu, Jeremiah Fears) but thin forwards. Daniels is rank 26 on the season but projected rank 70, a sell high. You're near the playoff line, so you need help now.",
+        "flags": [
+          "playoff-push",
+          "injuries",
+          "too-much-depth"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Yotam Goldin",
+          "partnerTeamName": "PlottKe",
+          "give": [
+            {
+              "playerId": 4869342,
+              "name": "Dyson Daniels",
+              "proTeam": "ATL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 39,
+              "avgLast15": 41.3,
+              "avgProjected": 35.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3064514,
+              "name": "Julius Randle",
+              "proTeam": "BKN",
+              "positions": [
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 34.5,
+              "avgLast15": 32.3,
+              "avgProjected": 37,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "positional-need"
+          ],
+          "whyForYou": "Sell high on Dyson Daniels: rank 26 on the season, but projected only 35.7. Julius Randle is a PF projected 37 and scoring 34.5 a game, the forward you're missing.",
+          "whyTheyAccept": "Yotam has Haliburton, Ty Jerome and Coby White OUT and needs guards. Daniels is scoring 39 a game, 41.3 over the last 15 days.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Barak Miller",
+          "partnerTeamName": "Team Miller",
+          "give": [
+            {
+              "playerId": 4709138,
+              "name": "Brandin Podziemski",
+              "proTeam": "GSW",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33.2,
+              "avgLast15": 35.8,
+              "avgProjected": 30.8,
+              "gamesRestOfRegularSeason": 27,
+              "gamesPlayoffs": 15
+            },
+            {
+              "playerId": 4397002,
+              "name": "Ayo Dosunmu",
+              "proTeam": "MIN",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33.4,
+              "avgLast15": 33.3,
+              "avgProjected": 30.4,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3155942,
+              "name": "Domantas Sabonis",
+              "proTeam": "SAC",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 36,
+              "avgProjected": 46.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "buy-low",
+            "consolidation",
+            "positional-need"
+          ],
+          "whyForYou": "Buy low on Domantas Sabonis: 35.2 a game but projected 46.7, rank 12. A PF/C to cover for Duren, for two of your extra guards.",
+          "whyTheyAccept": "Barak has Curry and Lillard OUT. Podziemski is 38.8 over the last 7 days and Dosunmu has 4 games this week. Two healthy guards right away.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Dor Gelless",
+      "teamName": "Flint Tropics 70's Show",
+      "seed": 9,
+      "record": {
+        "wins": 3,
+        "losses": 7,
+        "ties": 0
+      },
+      "pointsFor": 11717,
+      "diagnosis": {
+        "summary": "3-7 and 13564 points allowed, the most in the league. Jalen Johnson, Scottie Barnes, Darryn Peterson and John Collins are all OUT, and you're streaming pickups to fill games. James Harden is hot (45.5 over the last 15 days) and Bam Adebayo is steady at 40.4. You're below the playoff line with 8 of 10 teams getting in, so you need healthy points now, not stars on IR.",
+        "flags": [
+          "playoff-push",
+          "injuries"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Nir Zele",
+          "partnerTeamName": "Slotzki",
+          "give": [
+            {
+              "playerId": 4433134,
+              "name": "Scottie Barnes",
+              "proTeam": "TOR",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "OUT",
+              "avgSeason": 50.6,
+              "avgLast15": 40,
+              "avgProjected": 43.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 6583,
+              "name": "Anthony Davis",
+              "proTeam": "WAS",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 47.9,
+              "avgLast15": 47.3,
+              "avgProjected": 49.6,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "injury-cover"
+          ],
+          "whyForYou": "Barnes is OUT, and Anthony Davis is ACTIVE, scoring 47.9 a game and projected rank 8, with 14 playoff games. Points now, when you need them to climb.",
+          "whyTheyAccept": "Nir has too many PF/C and no wing. Barnes was scoring 50.6 a game (rank 7) and plays SG/SF.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Dor Barda",
+          "partnerTeamName": "Nordau Peaky Blinder🚬",
+          "give": [
+            {
+              "playerId": 4066261,
+              "name": "Bam Adebayo",
+              "proTeam": "MIA",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 40.4,
+              "avgLast15": 37,
+              "avgProjected": 39.6,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 5124612,
+              "name": "VJ Edgecombe",
+              "proTeam": "PHI",
+              "positions": [
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 33.4,
+              "avgLast15": 30,
+              "avgProjected": 33.7,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            },
+            {
+              "playerId": 4066383,
+              "name": "Miles Bridges",
+              "proTeam": "PHX",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.7,
+              "avgLast15": 32.3,
+              "avgProjected": 33.9,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "depth",
+            "injury-cover",
+            "playoff-schedule"
+          ],
+          "whyForYou": "Bam for two healthy starters: VJ Edgecombe (33.4 a game) and Miles Bridges (31.7). Each has 15 playoff games vs 13 for Bam, and they fill the spots your injured players left.",
+          "whyTheyAccept": "Dor Barda has too many guards and a thin frontcourt. Bam is a PF/C at rank 22 on the season.",
+          "dropsNeeded": {
+            "you": 1,
+            "partner": 0
+          }
+        }
+      ]
+    },
+    {
+      "owner": "Yotam Goldin",
+      "teamName": "PlottKe",
+      "seed": 10,
+      "record": {
+        "wins": 1,
+        "losses": 9,
+        "ties": 0
+      },
+      "pointsFor": 11241,
+      "diagnosis": {
+        "summary": "1-9 and last, but 8 of 10 make the playoffs, so it's not over. The guards are wrecked: Tyrese Haliburton, Ty Jerome, Coby White and Donte DiVincenzo are OUT, and Kawhi Leonard too. At C you have too many: Walker Kessler, Rudy Gobert, Donovan Clingan, Kel'el Ware. Cedric Coward is scoring 35.2 a game vs a 29.7 projection, a sell high. Trade a big for a healthy guard and keep pushing.",
+        "flags": [
+          "playoff-push",
+          "injuries",
+          "too-much-depth"
+        ]
+      },
+      "trades": [
+        {
+          "partnerOwner": "Amir Ben Izhak",
+          "partnerTeamName": "Libi’s Legacy",
+          "give": [
+            {
+              "playerId": 5105623,
+              "name": "Kel'el Ware",
+              "proTeam": "MIL",
+              "positions": [
+                "C"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 27.9,
+              "avgLast15": 32.6,
+              "avgProjected": 36.7,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 13
+            }
+          ],
+          "get": [
+            {
+              "playerId": 2991230,
+              "name": "Fred VanVleet",
+              "proTeam": "HOU",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 31.5,
+              "avgLast15": 30.5,
+              "avgProjected": 33.4,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "positional-need",
+            "injury-cover"
+          ],
+          "whyForYou": "Ware is one of four C on your roster. Fred VanVleet is a PG/SG scoring 31.5 a game with 4 games this week and 14 playoff games, filling in while your guards are OUT.",
+          "whyTheyAccept": "Amir has Wembanyama and Naz Reid OUT and no C. Ware is projected 36.7 and scoring 36.4 over the last 30 days.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Yuval Halevy",
+          "partnerTeamName": "League's American Problem",
+          "give": [
+            {
+              "playerId": 3064514,
+              "name": "Julius Randle",
+              "proTeam": "BKN",
+              "positions": [
+                "PF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 34.5,
+              "avgLast15": 32.3,
+              "avgProjected": 37,
+              "gamesRestOfRegularSeason": 28,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 4869342,
+              "name": "Dyson Daniels",
+              "proTeam": "ATL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 39,
+              "avgLast15": 41.3,
+              "avgProjected": 35.7,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "angles": [
+            "positional-need",
+            "injury-cover"
+          ],
+          "whyForYou": "Dyson Daniels is scoring 39 a game (rank 26) and 41.3 over the last 15 days. A healthy PG/SG for a team whose guards are on IR.",
+          "whyTheyAccept": "Yuval has lots of guards and thin forwards. Julius Randle is a PF projected 37, rank 61 on projection.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 0
+          }
+        },
+        {
+          "partnerOwner": "Amir Ben Izhak",
+          "partnerTeamName": "Libi’s Legacy",
+          "give": [
+            {
+              "playerId": 4903027,
+              "name": "Cedric Coward",
+              "proTeam": "MEM",
+              "positions": [
+                "SG",
+                "SF"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 35.2,
+              "avgLast15": 37.8,
+              "avgProjected": 29.7,
+              "gamesRestOfRegularSeason": 26,
+              "gamesPlayoffs": 15
+            },
+            {
+              "playerId": 4712849,
+              "name": "Anthony Black",
+              "proTeam": "ORL",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 32,
+              "avgLast15": 33.7,
+              "avgProjected": 28.2,
+              "gamesRestOfRegularSeason": 30,
+              "gamesPlayoffs": 14
+            }
+          ],
+          "get": [
+            {
+              "playerId": 3907497,
+              "name": "Dejounte Murray",
+              "proTeam": "PHX",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "injuryStatus": "ACTIVE",
+              "avgSeason": 22.5,
+              "avgLast15": 14.3,
+              "avgProjected": 39,
+              "gamesRestOfRegularSeason": 29,
+              "gamesPlayoffs": 15
+            }
+          ],
+          "angles": [
+            "sell-high",
+            "buy-low",
+            "consolidation",
+            "playoff-schedule"
+          ],
+          "whyForYou": "Sell high on Cedric Coward (35.2 vs a 29.7 projection, only 2 games this week) and buy low on Dejounte Murray: 22.5 a game but projected 39, with 15 playoff games. Anthony Black comes along as the sweetener.",
+          "whyTheyAccept": "Amir needs points now with Wembanyama OUT. Coward is rank 44 on the season and Black is scoring 32 a game, while Murray is at 14.3 over the last 15 days.",
+          "dropsNeeded": {
+            "you": 0,
+            "partner": 1
+          }
+        }
+      ]
+    }
+  ]
+}

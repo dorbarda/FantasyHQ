@@ -27,23 +27,30 @@ function Bar({ luck, scale }: { luck: number; scale: number }) {
   );
 }
 
+/** Luck now minus luck a week ago: green up, red down, gray when it shows 0.0. */
+function Change({ team }: { team: TeamAnalysis }) {
+  if (team.lastWeekLuck === null) return <span className="text-muted">–</span>;
+  const text = signed(team.luck - team.lastWeekLuck);
+  const color = text === '0.0' ? 'text-muted' : text.startsWith('+') ? 'text-positive-strong' : 'text-negative';
+  return <b className={`font-semibold ${color}`}>{text}</b>;
+}
+
 export default function LuckSheet({ teams }: { teams: TeamAnalysis[] }) {
   const sorted = [...teams].sort((a, b) => b.luck - a.luck);
   const scale = Math.max(1, ...teams.map(t => Math.abs(t.luck))) * 2.1;
-  const before = (t: TeamAnalysis) => (t.lastWeekLuck === null ? '–' : signed(t.lastWeekLuck));
-  const cols = 'grid grid-cols-[minmax(0,1fr)_40px_70px_minmax(96px,0.9fr)_56px] items-center gap-x-2 px-3.5';
+  const cols = 'grid grid-cols-[minmax(0,1fr)_40px_70px_minmax(96px,0.9fr)_84px] items-center gap-x-2 px-3.5';
   return (
     <Sheet
       id="luck"
       title="Who has been lucky"
       say={`Wins you got, minus wins you deserved. Deserved = if you had played all ${teams.length - 1} others every week.`}
-      foot="Mustard = more wins than deserved. Teal = fewer."
+      foot="Mustard = more wins than deserved. Teal = fewer. Change: green = luckier than a week ago, red = less lucky."
     >
       {/* Desktop and tablet */}
       <div className="hidden sm:block tabular-nums">
         <div className={`${cols} h-9 bg-surface-secondary text-[13px] font-semibold leading-tight text-foreground-strong`}>
           <span>Team</span><span className="text-right">Won</span><span className="text-right">Deserved</span>
-          <span className="text-center">Luck now, in wins</span><span className="text-right">A week ago</span>
+          <span className="text-center">Luck now, in wins</span><span className="text-right">Change from week ago</span>
         </div>
         {sorted.map(t => (
           <div key={t.teamId} className={`${cols} min-h-[54px] border-t border-border py-1.5 text-[15px]`}>
@@ -51,7 +58,7 @@ export default function LuckSheet({ teams }: { teams: TeamAnalysis[] }) {
             <span className="text-right">{t.wins}</span>
             <span className="text-right">{t.expectedWins.toFixed(1)}</span>
             <Bar luck={t.luck} scale={scale} />
-            <span className="text-right text-foreground-tertiary">{before(t)}</span>
+            <span className="text-right"><Change team={t} /></span>
           </div>
         ))}
       </div>
@@ -65,7 +72,7 @@ export default function LuckSheet({ teams }: { teams: TeamAnalysis[] }) {
             </div>
             <p className="mt-1.5 flex justify-between gap-2 text-[14px] text-foreground-secondary">
               <span>Won <b>{t.wins}</b>, deserved <b>{t.expectedWins.toFixed(1)}</b></span>
-              <span>A week ago <b>{before(t)}</b></span>
+              <span className="whitespace-nowrap">Week change <Change team={t} /></span>
             </p>
           </div>
         ))}

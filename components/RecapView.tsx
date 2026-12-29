@@ -3,10 +3,12 @@ import OwnerAvatar from './OwnerAvatar';
 import RecapCard from './RecapCard';
 import RecapHighlights from './RecapHighlights';
 import RecapTopPlayers from './RecapTopPlayers';
+import RecapPickups from './RecapPickups';
+import RecapNegativeGames from './RecapNegativeGames';
 import RecapSeasonHighlights from './RecapSeasonHighlights';
 import type { WeeklyRecap } from '@/lib/recap';
 import type { Highlight } from '@/lib/highlightly';
-import type { WeeklyTopPlayer } from '@/lib/types';
+import type { NegativeGame, WeekPickups, WeeklyTopPlayer } from '@/lib/types';
 
 /**
  * The whole recap for one week. Laid out to be screenshotted on a phone: the
@@ -20,6 +22,8 @@ export default function RecapView({
   nextWeek,
   highlights = [],
   topPlayers = [],
+  pickups = null,
+  negativeGames = null,
 }: {
   recap: WeeklyRecap;
   seasonLabel: string;
@@ -29,6 +33,10 @@ export default function RecapView({
   highlights?: Highlight[];
   /** Week's top 10 players by total points (all games) — empty renders nothing. */
   topPlayers?: WeeklyTopPlayer[];
+  /** Pickup points per manager and the best pickup — null renders nothing. */
+  pickups?: WeekPickups | null;
+  /** Starters' games below zero — null renders nothing. */
+  negativeGames?: (NegativeGame & { day: string })[] | null;
 }) {
   return (
     <div className="min-h-screen bg-background px-4 sm:px-6 lg:px-8 py-6">
@@ -65,6 +73,10 @@ export default function RecapView({
 
         {/* Top 10 players — renders nothing on older snapshots */}
         <RecapTopPlayers players={topPlayers} />
+
+        <RecapPickups pickups={pickups} />
+
+        <RecapNegativeGames games={negativeGames} />
 
         {/* Highlights — renders nothing when there are no usable clips */}
         <RecapHighlights clips={highlights} />

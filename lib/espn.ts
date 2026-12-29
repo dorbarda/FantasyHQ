@@ -14,6 +14,7 @@ import { computeFP, extractSeasonStats, extractPerGameStats } from './scoring';
 
 import { CURRENT_SEASON } from './season';
 import { NON_SCORING_SLOTS, countStartersOnDay, dayStatLine } from './lineup';
+import { addsFromTransactions, negativeGames, weekPickups, type RosterDay } from './pickups';
 import { loadScheduleSeason } from './schedule-data';
 import { weeksOf } from './espn-schedule';
 import { projectRestOfWeek } from './week-projections';
@@ -734,6 +735,64 @@ async function buildDepthData(
     }
   });
 
+  // Pickups also need the day before each week (who was already on the roster)
+  // and the transactions of all those days.
+  const periodsWithEve = completedPeriods.map(period => {
+    const sps = getScoringPeriods(period);
+    return { period, sps, eve: isDailyLeague && sps[0] > 1 ? sps[0] - 1 : null };
+  });
+  const rosterDays = new Map<number, RosterDay>();
+  for (const [j, { sp }] of tasks.entries()) {
+    const r = results[j];
+    if (r.status !== 'fulfilled') continue;
+    rosterDays.set(sp, {
+      scoringPeriodId: sp,
+      teams: Object.fromEntries(((r.value.teams || []) as any[]).map(t => [t.id, t.roster?.entries || []])),
+    });
+  }
+  const txDays = [...new Set(periodsWithEve.flatMap(w => [...(w.eve ? [w.eve] : []), ...w.sps]))];
+  const eves = periodsWithEve.flatMap(w => (w.eve && !rosterDays.has(w.eve) ? [w.eve] : []));
+  const [eveResults, txResults] = await Promise.all([
+    Promise.allSettled(eves.map(sp => espnFetch(`?view=mRoster&view=mTeam&scoringPeriodId=${sp}`))),
+    Promise.allSettled(txDays.map(sp => espnFetch(`?view=mTransactions2&scoringPeriodId=${sp}`))),
+  ]);
+  eveResults.forEach((r, j) => {
+    if (r.status !== 'fulfilled') return;
+    rosterDays.set(eves[j], {
+      scoringPeriodId: eves[j],
+      teams: Object.fromEntries(((r.value.teams || []) as any[]).map(t => [t.id, t.roster?.entries || []])),
+    });
+  });
+  const txBySp = new Map<number, any[]>();
+  txResults.forEach((r, j) => {
+    if (r.status === 'fulfilled') txBySp.set(txDays[j], r.value.transactions || []);
+  });
+
+  // A week with any day missing is left out: no table beats a wrong one.
+  const pickupsByWeek = periodsWithEve.flatMap(({ period, sps, eve }) => {
+    const needed = eve ? [eve, ...sps] : sps;
+    if (!isDailyLeague || needed.some(sp => !rosterDays.has(sp) || !txBySp.has(sp))) return [];
+    const scores: Record<number, number> = {};
+    for (const m of completed.filter((m: any) => m.matchupPeriodId === period)) {
+      for (const side of [m.home, m.away]) if (side?.teamId) scores[side.teamId] = side.totalPoints || 0;
+    }
+    return [{
+      matchupPeriod: period,
+      ...weekPickups({
+        before: eve ? rosterDays.get(eve)! : null,
+        days: sps.map(sp => rosterDays.get(sp)!),
+        adds: addsFromTransactions(needed.flatMap(sp => txBySp.get(sp)!)),
+        teams: teamMeta, scores, proTeams: PRO_TEAMS,
+      }),
+    }];
+  });
+  const negativeGamesByWeek = periodsWithEve
+    .filter(({ sps }) => sps.every(sp => rosterDays.has(sp)))
+    .map(({ period, sps }) => ({
+      matchupPeriod: period,
+      games: negativeGames(sps.map(sp => rosterDays.get(sp)!), teamMeta, PRO_TEAMS),
+    }));
+
   const rows: MatchupDepthRow[] = [];
 
   for (const m of completed) {
@@ -847,7 +906,7 @@ async function buildDepthData(
     ? Math.max(...completedPeriods.map(p => getScoringPeriods(p).length))
     : 7;
 
-  return { rows, daysPerMatchup, currentMatchupPeriod, completedPeriods, topPlayersByWeek, benchGamesByWeek };
+  return { rows, daysPerMatchup, currentMatchupPeriod, completedPeriods, topPlayersByWeek, benchGamesByWeek, pickupsByWeek, negativeGamesByWeek };
 }
 
 export async function getMatchupDepth(): Promise<MatchupDepthData> {

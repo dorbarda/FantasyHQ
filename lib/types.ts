@@ -167,12 +167,54 @@ export interface BenchGame {
   scoringPeriodId: number;
 }
 
+/** What one manager's pickups gave him in a matchup week (lib/pickups.ts). */
+export interface PickupTeam {
+  ownerName: string;
+  teamName: string;
+  /** Free-agent and waiver adds that joined the roster during the week. */
+  pickups: number;
+  /** Games those players played as starters. */
+  games: number;
+  points: number;
+  /** points ÷ games; null when none played. */
+  avgPoints: number | null;
+  /** Percent of the team's score. */
+  share: number;
+}
+
+/** One picked-up player's week as a starter for the manager who added him. */
+export interface PickupPlayer {
+  playerId: number;
+  playerName: string;
+  proTeam: string;
+  ownerName: string;
+  teamName: string;
+  points: number;
+  games: number;
+}
+
+export interface WeekPickups {
+  /** Every manager, most pickup points first. */
+  teams: PickupTeam[];
+  /** The week's best pickup by total points; more than one only on a tie. */
+  best: PickupPlayer[];
+}
+
+/** One game a starter finished with a negative score. */
+export interface NegativeGame extends BenchGame {
+  playerId: number;
+}
+
 export interface MatchupDepthData {
   rows: MatchupDepthRow[];
   /** Top 10 players per completed week, by total points (all games). Absent on older snapshots. */
   topPlayersByWeek?: { matchupPeriod: number; players: WeeklyTopPlayer[] }[];
   /** Biggest single games left on a bench (slot 12), top 3 per week. Absent on older snapshots. */
   benchGamesByWeek?: { matchupPeriod: number; games: BenchGame[] }[];
+  /** Pickup points per week. A week is missing when ESPN didn't return all its days. */
+  pickupsByWeek?: ({ matchupPeriod: number } & WeekPickups)[];
+  /** Starters' games below zero, per week. Absent on older snapshots. */
+  negativeGamesByWeek?: { matchupPeriod: number; games: NegativeGame[] }[];
   daysPerMatchup: number;     // usually 7
   currentMatchupPeriod: number;
   completedPeriods: number[];

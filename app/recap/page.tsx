@@ -1,6 +1,6 @@
 import RecapView from '@/components/RecapView';
 import { computeWeeklyRecap, listRecapWeeks, latestRecapWeek } from '@/lib/recap';
-import { loadRecapRows, loadRecapContext, loadTopPlayersForWeek } from '@/lib/recap-data';
+import { loadRecapRows, loadRecapContext, loadTopPlayersForWeek, loadPickupsForWeek, loadNegativeGamesForWeek } from '@/lib/recap-data';
 import { loadHighlightsForWeek } from '@/lib/highlights-data';
 import { CURRENT_SEASON_LABEL } from '@/lib/season';
 
@@ -33,6 +33,8 @@ export default async function LatestRecapPage() {
       nextWeek={idx > 0 ? weeks[idx - 1] : null}
       highlights={loadHighlightsForWeek(week)}
       topPlayers={await loadTopPlayersForWeek(week)}
+      pickups={await loadPickupsForWeek(week)}
+      negativeGames={await loadNegativeGamesForWeek(week)}
     />
   );
 }

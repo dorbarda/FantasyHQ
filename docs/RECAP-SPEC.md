@@ -222,3 +222,26 @@ page, above the matchup grid, so it is seen without hunting.
   subtitle beneath (e.g. עשה לו גלס / "biggest blowout"), so the reference
   still reads for anyone who misses the joke.
 - Award names and scope are settled. Nothing blocks starting.
+
+## 8. Pickup points and negative games (Dor, 2026-12-29)
+
+Three blocks under Top 10 Players, built in `lib/pickups.ts`, stored in the
+`matchup-depth` snapshot (`pickupsByWeek`, `negativeGamesByWeek`):
+
+- **Pickup of the week** — the picked-up player with the most points. Ties all show.
+- **Pickup points** — per manager: total, points per game, games, number of
+  pickups and share of the team's score. Sorted by total.
+- **Negative games** — every game a starter finished below zero, worst first.
+
+Rules:
+- A pickup is a free agent or waiver add that joined the roster during the
+  matchup. Trades and earlier weeks' pickups don't count.
+- Points count from the first roster day until he is dropped or the week ends,
+  and only as a starter: bench and IR are left out.
+- The daily rosters decide the first day, not the transaction time: ESPN tags
+  an add made after the day's games with that day, but it takes effect the next.
+- A week with any roster or transaction day missing is left out, not guessed.
+
+Approaches: rebuild from daily rosters (chosen, matches official scores) vs.
+transactions alone (wrong first day for late adds) vs. a live fetch per page
+view (slow, breaks when the cookies expire).

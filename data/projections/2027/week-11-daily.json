@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "week": 11,
-  "updatedAt": "2026-12-31T11:40:16.991Z",
+  "updatedAt": "2027-01-01T03:01:51.908Z",
   "days": [
     {
       "date": "2026-12-28",
@@ -14,6 +14,10 @@
     {
       "date": "2026-12-30",
       "scoringPeriodId": 72
+    },
+    {
+      "date": "2026-12-31",
+      "scoringPeriodId": 73
     }
   ],
   "teams": {
@@ -29,6 +33,10 @@
       {
         "played": 5,
         "points": 175
+      },
+      {
+        "played": 8,
+        "points": 217
       }
     ],
     "2": [
@@ -43,6 +51,10 @@
       {
         "played": 4,
         "points": 128
+      },
+      {
+        "played": 7,
+        "points": 264
       }
     ],
     "3": [
@@ -57,6 +69,10 @@
       {
         "played": 3,
         "points": 79
+      },
+      {
+        "played": 9,
+        "points": 268
       }
     ],
     "4": [
@@ -71,6 +87,10 @@
       {
         "played": 8,
         "points": 261
+      },
+      {
+        "played": 8,
+        "points": 240
       }
     ],
     "5": [
@@ -85,6 +105,10 @@
       {
         "played": 5,
         "points": 147
+      },
+      {
+        "played": 7,
+        "points": 214
       }
     ],
     "6": [
@@ -99,6 +123,10 @@
       {
         "played": 6,
         "points": 178
+      },
+      {
+        "played": 6,
+        "points": 189
       }
     ],
     "8": [
@@ -113,6 +141,10 @@
       {
         "played": 1,
         "points": 23
+      },
+      {
+        "played": 8,
+        "points": 221
       }
     ],
     "9": [
@@ -127,6 +159,10 @@
       {
         "played": 4,
         "points": 112
+      },
+      {
+        "played": 7,
+        "points": 254
       }
     ],
     "10": [
@@ -141,6 +177,10 @@
       {
         "played": 5,
         "points": 174
+      },
+      {
+        "played": 6,
+        "points": 141
       }
     ],
     "11": [
@@ -155,6 +195,10 @@
       {
         "played": 9,
         "points": 299
+      },
+      {
+        "played": 5,
+        "points": 171
       }
     ]
   },
@@ -165,7 +209,8 @@
       "homeWinProb": [
         0.096,
         0.519,
-        0.273
+        0.273,
+        null
       ],
       "dayMoves": [
         {
@@ -176,7 +221,8 @@
         {
           "5": 1,
           "6": 2
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -214,14 +260,16 @@
       "homeWinProb": [
         0.149,
         0.057,
-        0.474
+        0.474,
+        null
       ],
       "dayMoves": [
         null,
         null,
         {
           "2": 1
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -269,7 +317,8 @@
       "homeWinProb": [
         0.895,
         0.989,
-        0.995
+        0.995,
+        null
       ],
       "dayMoves": [
         {
@@ -282,7 +331,8 @@
         {
           "1": 2,
           "11": 2
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -320,7 +370,8 @@
       "homeWinProb": [
         0.602,
         0,
-        0
+        0,
+        null
       ],
       "dayMoves": [
         {
@@ -332,7 +383,8 @@
         {
           "4": 1,
           "10": 1
-        }
+        },
+        null
       ],
       "changes": [
         {
@@ -382,7 +434,8 @@
       "homeWinProb": [
         0,
         0,
-        0
+        0,
+        null
       ],
       "dayMoves": [
         {
@@ -395,7 +448,8 @@
         },
         {
           "9": 1
-        }
+        },
+        null
       ]
     }
   ],
